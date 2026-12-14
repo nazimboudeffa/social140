@@ -4,13 +4,13 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { getUserByHandle } from "@/lib/users";
+import { getPublicProfileByHandleOrId } from "@/lib/users";
 
 export const dynamic = "force-dynamic";
 
 export default async function UserProfilePage({ params }: { params: Promise<{ handle: string }> }) {
   const { handle } = await params;
-  const user = await getUserByHandle(handle).catch(() => null);
+  const user = await getPublicProfileByHandleOrId(handle).catch(() => null);
   if (!user) notFound();
 
   const session = await auth();
