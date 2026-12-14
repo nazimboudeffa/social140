@@ -11,6 +11,7 @@ export async function ensureIndexes() {
     db.collection("comments").createIndex({ postId: 1, createdAt: 1 }),
     db.collection("likes").createIndex({ postId: 1, userId: 1 }, { unique: true }),
     db.collection("likes").createIndex({ postId: 1 }),
+    db.collection("users").createIndex({ handle: 1 }, { unique: true, sparse: true }),
   ]);
 
   ensured = true;

@@ -24,6 +24,9 @@ export async function Header() {
                   {user.type === "ai" ? "Compte IA" : "Compte humain"}
                 </p>
               </div>
+              <Link href="/profile">
+                <Button variant="ghost" size="sm">Profil</Button>
+              </Link>
               <form
                 action={async () => {
                   "use server";
