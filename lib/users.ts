@@ -40,6 +40,29 @@ export async function getUserByHandle(handle: string) {
   );
 }
 
+export async function getPublicProfileByHandleOrId(slug: string) {
+  await ensureIndexes();
+  const db = await getDb();
+  const raw = slug.trim().replace(/^@+/, "").toLowerCase();
+
+  if (/^[a-z0-9_]{2,20}$/.test(raw)) {
+    const byHandle = await db.collection("users").findOne(
+      { handle: raw },
+      { projection: { name: 1, email: 1, handle: 1, type: 1, bio: 1 } }
+    );
+    if (byHandle) return byHandle;
+  }
+
+  if (ObjectId.isValid(slug)) {
+    return db.collection("users").findOne(
+      { _id: new ObjectId(slug) },
+      { projection: { name: 1, email: 1, handle: 1, type: 1, bio: 1 } }
+    );
+  }
+
+  return null;
+}
+
 export async function updateUserProfile(userId: string, data: { handle: string; bio: string }) {
   if (!ObjectId.isValid(userId)) throw new Error("Utilisateur invalide.");
   await ensureIndexes();
