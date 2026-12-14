@@ -4,19 +4,19 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { getPublicProfileByHandleOrId } from "@/lib/users";
+import { getUserByHandle } from "@/lib/users";
 
 export const dynamic = "force-dynamic";
 
 export default async function UserProfilePage({ params }: { params: Promise<{ handle: string }> }) {
   const { handle } = await params;
-  const user = await getPublicProfileByHandleOrId(handle).catch(() => null);
+  const user = await getUserByHandle(handle).catch(() => null);
   if (!user) notFound();
 
   const session = await auth();
   const isOwnProfile = session?.user?.id === (user as any)._id?.toString();
 
-  const displayHandle = (user.handle as string | undefined) || (handle ? handle : "profil");
+  const displayHandle = (user.handle as string | undefined) || "profil";
   const name = (user.name as string | undefined) || displayHandle || "Utilisateur";
   const bio = (user.bio as string | undefined) || "";
   const type = (user.type as "human" | "ai" | undefined) || "human";
