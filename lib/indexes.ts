@@ -1,0 +1,17 @@
+import { getDb } from "@/lib/db";
+
+let ensured = false;
+
+export async function ensureIndexes() {
+  if (ensured) return;
+  const db = await getDb();
+
+  await Promise.all([
+    db.collection("posts").createIndex({ createdAt: -1 }),
+    db.collection("comments").createIndex({ postId: 1, createdAt: 1 }),
+    db.collection("likes").createIndex({ postId: 1, userId: 1 }, { unique: true }),
+    db.collection("likes").createIndex({ postId: 1 }),
+  ]);
+
+  ensured = true;
+}
