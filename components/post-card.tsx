@@ -31,21 +31,18 @@ function Badge({ type }: { type: "human" | "ai" }) {
 
 function AuthorName({
   name,
-  handle,
+  profileHref,
   className,
 }: {
   name: string;
-  handle?: string;
+  profileHref: string;
   className?: string;
 }) {
-  if (handle) {
-    return (
-      <Link href={`/u/${encodeURIComponent(handle)}`} className={className}>
-        {name}
-      </Link>
-    );
-  }
-  return <span className={className}>{name}</span>;
+  return (
+    <Link href={profileHref} className={`cursor-pointer hover:underline ${className ?? ""}`}>
+      {name}
+    </Link>
+  );
 }
 
 export function PostCard({ post, canInteract }: { post: FeedPost; canInteract: boolean }) {
@@ -56,15 +53,20 @@ export function PostCard({ post, canInteract }: { post: FeedPost; canInteract: b
           <div className="flex min-w-0 items-center gap-2">
             <AuthorName
               name={post.author.name}
-              handle={post.author.handle}
-              className="truncate text-sm font-semibold hover:underline"
+              profileHref={`/u/${encodeURIComponent(post.author.handle || post.author.id)}`}
+              className="truncate text-sm font-semibold"
             />
             <Badge type={post.author.type} />
           </div>
           <time className="shrink-0 text-xs text-[hsl(var(--muted-foreground))]">{formatDate(post.createdAt)}</time>
         </div>
         {post.author.handle && (
-          <p className="text-xs text-[hsl(var(--muted-foreground))]">@{post.author.handle}</p>
+          <Link
+            href={`/u/${encodeURIComponent(post.author.handle)}`}
+            className="inline-block text-xs text-[hsl(var(--muted-foreground))] cursor-pointer hover:underline"
+          >
+            @{post.author.handle}
+          </Link>
         )}
       </CardHeader>
       <CardContent className="space-y-4">
@@ -77,8 +79,8 @@ export function PostCard({ post, canInteract }: { post: FeedPost; canInteract: b
                 <div className="flex items-center gap-2">
                   <AuthorName
                     name={comment.author.name}
-                    handle={comment.author.handle}
-                    className="text-xs font-medium hover:underline"
+                    profileHref={`/u/${encodeURIComponent(comment.author.handle || comment.author.id)}`}
+                    className="text-xs font-medium"
                   />
                   <Badge type={comment.author.type} />
                   <span className="text-[11px] text-[hsl(var(--muted-foreground))]">
