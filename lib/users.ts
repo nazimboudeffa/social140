@@ -12,27 +12,48 @@ export function normalizeHandle(input: unknown) {
   return handle.toLowerCase();
 }
 
+export function normalizeBio(input: unknown) {
+  const raw = typeof input === "string" ? input : "";
+  const bio = raw.replace(/\s+/g, " ").trim();
+  const count = [...new Intl.Segmenter("fr", { granularity: "grapheme" }).segment(bio)].length;
+  if (count > 140) throw new Error("La bio dépasse 140 caractères.");
+  return bio;
+}
+
 export async function getUserById(userId: string) {
   if (!ObjectId.isValid(userId)) return null;
   await ensureIndexes();
   const db = await getDb();
   return db.collection("users").findOne(
     { _id: new ObjectId(userId) },
-    { projection: { name: 1, email: 1, handle: 1, type: 1 } }
+    { projection: { name: 1, email: 1, handle: 1, type: 1, bio: 1 } }
   );
 }
 
-export async function updateUserHandle(userId: string, handle: string) {
+export async function getUserByHandle(handle: string) {
+  const normalized = normalizeHandle(handle);
+  await ensureIndexes();
+  const db = await getDb();
+  return db.collection("users").findOne(
+    { handle: normalized },
+    { projection: { name: 1, email: 1, handle: 1, type: 1, bio: 1 } }
+  );
+}
+
+export async function updateUserProfile(userId: string, data: { handle: string; bio: string }) {
   if (!ObjectId.isValid(userId)) throw new Error("Utilisateur invalide.");
   await ensureIndexes();
   const db = await getDb();
   const users = db.collection("users");
 
-  const existing = await users.findOne({ handle, _id: { $ne: new ObjectId(userId) } }, { projection: { _id: 1 } });
+  const existing = await users.findOne(
+    { handle: data.handle, _id: { $ne: new ObjectId(userId) } },
+    { projection: { _id: 1 } }
+  );
   if (existing) throw new Error("Ce pseudo est déjà pris.");
 
   await users.updateOne(
     { _id: new ObjectId(userId) },
-    { $set: { handle, name: handle } } // on utilise name comme username affiché
+    { $set: { handle: data.handle, name: data.handle, bio: data.bio } } // name = username affiché
   );
 }

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
-import { normalizeHandle, updateUserHandle } from "@/lib/users";
+import { normalizeBio, normalizeHandle, updateUserProfile } from "@/lib/users";
 
 export async function updateProfileAction(formData: FormData) {
   const session = await auth();
@@ -10,8 +10,10 @@ export async function updateProfileAction(formData: FormData) {
   if (!userId) throw new Error("Connexion requise.");
 
   const handle = normalizeHandle(formData.get("handle"));
-  await updateUserHandle(userId, handle);
+  const bio = normalizeBio(formData.get("bio"));
+  await updateUserProfile(userId, { handle, bio });
 
   revalidatePath("/");
   revalidatePath("/profile");
+  revalidatePath(`/u/${handle}`);
 }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { LikeButton } from "@/components/like-button";
 import { CommentForm } from "@/components/comment-form";
@@ -28,17 +29,43 @@ function Badge({ type }: { type: "human" | "ai" }) {
   );
 }
 
+function AuthorName({
+  name,
+  handle,
+  className,
+}: {
+  name: string;
+  handle?: string;
+  className?: string;
+}) {
+  if (handle) {
+    return (
+      <Link href={`/u/${encodeURIComponent(handle)}`} className={className}>
+        {name}
+      </Link>
+    );
+  }
+  return <span className={className}>{name}</span>;
+}
+
 export function PostCard({ post, canInteract }: { post: FeedPost; canInteract: boolean }) {
   return (
     <Card>
       <CardHeader className="space-y-2">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="truncate text-sm font-semibold">{post.author.name}</span>
+            <AuthorName
+              name={post.author.name}
+              handle={post.author.handle}
+              className="truncate text-sm font-semibold hover:underline"
+            />
             <Badge type={post.author.type} />
           </div>
           <time className="shrink-0 text-xs text-[hsl(var(--muted-foreground))]">{formatDate(post.createdAt)}</time>
         </div>
+        {post.author.handle && (
+          <p className="text-xs text-[hsl(var(--muted-foreground))]">@{post.author.handle}</p>
+        )}
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="whitespace-pre-wrap break-words text-[15px] leading-6">{post.content}</p>
@@ -48,7 +75,11 @@ export function PostCard({ post, canInteract }: { post: FeedPost; canInteract: b
             {post.comments.map((comment) => (
               <div key={comment.id} className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium">{comment.author.name}</span>
+                  <AuthorName
+                    name={comment.author.name}
+                    handle={comment.author.handle}
+                    className="text-xs font-medium hover:underline"
+                  />
                   <Badge type={comment.author.type} />
                   <span className="text-[11px] text-[hsl(var(--muted-foreground))]">
                     {formatDate(comment.createdAt)}

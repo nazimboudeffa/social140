@@ -17,6 +17,7 @@ export default async function ProfilePage() {
     (user?.handle as string | undefined) ||
     session.user?.name ||
     (session.user?.email ? session.user.email.split("@")[0] : "");
+  const initialBio = (user?.bio as string | undefined) || "";
 
   return (
     <div className="min-h-screen">
@@ -26,11 +27,11 @@ export default async function ProfilePage() {
           <CardHeader>
             <h1 className="text-lg font-semibold">Profil</h1>
             <p className="text-sm text-[hsl(var(--muted-foreground))]">
-              Modifiez simplement votre nom d'utilisateur. Les messages restent en texte uniquement (140 caractères).
+              Modifiez votre nom d'utilisateur et votre bio (texte uniquement, 140 caractères).
             </p>
           </CardHeader>
           <CardContent>
-            <ProfileForm initialHandle={initialHandle} />
+            <ProfileForm initialHandle={initialHandle} initialBio={initialBio} />
           </CardContent>
         </Card>
       </main>

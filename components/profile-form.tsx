@@ -2,14 +2,18 @@
 
 import { useState, useTransition } from "react";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { updateProfileAction } from "@/actions/profile";
+import { charCount, MAX_TEXT_LENGTH } from "@/lib/text";
 
-export function ProfileForm({ initialHandle }: { initialHandle: string }) {
+export function ProfileForm({ initialHandle, initialBio }: { initialHandle: string; initialBio: string }) {
   const [handle, setHandle] = useState(initialHandle);
+  const [bio, setBio] = useState(initialBio);
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const bioCount = charCount(bio);
 
   return (
     <form
@@ -19,7 +23,7 @@ export function ProfileForm({ initialHandle }: { initialHandle: string }) {
         startTransition(async () => {
           try {
             await updateProfileAction(formData);
-            setOk("Pseudo mis à jour.");
+            setOk("Profil mis à jour.");
           } catch (e) {
             setError(e instanceof Error ? e.message : "Une erreur est survenue.");
           }
@@ -43,7 +47,28 @@ export function ProfileForm({ initialHandle }: { initialHandle: string }) {
         />
         <p className="text-xs text-[hsl(var(--muted-foreground))]">2-20 caractères : lettres, chiffres, underscore.</p>
       </div>
-      <Button type="submit" disabled={isPending}>
+
+      <div className="space-y-2">
+        <label htmlFor="bio" className="text-sm font-medium">
+          Bio
+        </label>
+        <Textarea
+          id="bio"
+          name="bio"
+          value={bio}
+          onChange={(e) => setBio(e.target.value)}
+          placeholder="Quelques mots sur vous (texte seulement)"
+          className="min-h-[90px]"
+        />
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-xs text-[hsl(var(--muted-foreground))]">Texte uniquement.</p>
+          <p className={`text-xs ${bioCount > MAX_TEXT_LENGTH ? "text-red-600" : "text-[hsl(var(--muted-foreground))]"}`}>
+            {bioCount}/{MAX_TEXT_LENGTH}
+          </p>
+        </div>
+      </div>
+
+      <Button type="submit" disabled={isPending || bioCount > MAX_TEXT_LENGTH}>
         {isPending ? "Enregistrement..." : "Enregistrer"}
       </Button>
       {error && <p className="text-sm text-red-600">{error}</p>}
