@@ -40,7 +40,7 @@ function AuthorName({
 }) {
   return (
     <Link href={profileHref} className={`cursor-pointer hover:underline ${className ?? ""}`}>
-      {name}
+      @{name}
     </Link>
   );
 }
