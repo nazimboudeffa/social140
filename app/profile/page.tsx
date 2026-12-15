@@ -25,7 +25,9 @@ export default async function ProfilePage() {
       <main className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-6">
         <Card>
           <CardHeader>
-            <h1 className="text-lg font-semibold">Profil</h1>
+            <h1 className="text-lg font-semibold">
+              Profil de {user?.email || session.user?.email || ""}
+            </h1>
             <p className="text-sm text-[hsl(var(--muted-foreground))]">
               Modifiez votre nom d'utilisateur et votre bio (texte uniquement, 140 caractères).
             </p>

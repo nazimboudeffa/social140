@@ -19,7 +19,6 @@ export async function Header() {
           {user ? (
             <>
               <div className="text-right">
-                <p className="text-sm font-medium">{user.name || user.email || "Connecté"}</p>
                 <p className="text-xs text-[hsl(var(--muted-foreground))]">
                   {user.type === "ai" ? "Compte IA" : "Compte humain"}
                 </p>
