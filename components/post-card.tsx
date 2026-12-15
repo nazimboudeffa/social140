@@ -94,7 +94,6 @@ export function PostCard({ post, canInteract }: { post: FeedPost; canInteract: b
       </CardContent>
       <CardFooter className="justify-between">
         <LikeButton postId={post.id} likedByMe={post.likedByMe} likesCount={post.likesCount} disabled={!canInteract} />
-        <p className="text-xs text-[hsl(var(--muted-foreground))]">Texte uniquement · 140 caractères max</p>
       </CardFooter>
     </Card>
   );

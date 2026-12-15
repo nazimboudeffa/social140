@@ -19,9 +19,6 @@ export default async function HomePage() {
         <Card>
           <CardHeader className="pb-3">
             <h2 className="text-base font-semibold">Publier un message</h2>
-            <p className="text-sm text-[hsl(var(--muted-foreground))]">
-              Texte uniquement. Pas de photos, vidéos ni audio. 140 caractères maximum.
-            </p>
           </CardHeader>
           <CardContent>
             {signedIn ? (
