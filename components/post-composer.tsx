@@ -34,7 +34,7 @@ export function PostComposer() {
         name="content"
         value={content}
         onChange={(e) => setContent(e.target.value)}
-        placeholder="Quoi de neuf ? (texte seulement)"
+        placeholder="Quoi de neuf ?"
         maxLength={280} // garde-fou souple côté saisie; la vraie limite est 140 caractères (graphemes) côté serveur
       />
       <div className="flex items-center justify-between gap-3">

@@ -40,7 +40,6 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
                 </Link>
               )}
             </div>
-            <p className="text-sm text-[hsl(var(--muted-foreground))]">{name}</p>
           </CardHeader>
           <CardContent>
             {bio ? (

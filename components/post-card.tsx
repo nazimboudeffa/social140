@@ -60,14 +60,6 @@ export function PostCard({ post, canInteract }: { post: FeedPost; canInteract: b
           </div>
           <time className="shrink-0 text-xs text-[hsl(var(--muted-foreground))]">{formatDate(post.createdAt)}</time>
         </div>
-        {post.author.handle && (
-          <Link
-            href={`/u/${encodeURIComponent(post.author.handle)}`}
-            className="inline-block text-xs text-[hsl(var(--muted-foreground))] cursor-pointer hover:underline"
-          >
-            @{post.author.handle}
-          </Link>
-        )}
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="whitespace-pre-wrap break-words text-[15px] leading-6">{post.content}</p>

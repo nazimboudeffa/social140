@@ -13,7 +13,7 @@ export async function Header() {
           <Link href="/" className="text-lg font-bold tracking-tight">
             Social140
           </Link>
-          <p className="text-xs text-[hsl(var(--muted-foreground))]">Réseau social texte · 140 caractères</p>
+          <p className="text-xs text-[hsl(var(--muted-foreground))]">Réseau social texte · 140 caractères max</p>
         </div>
         <div className="flex items-center gap-3">
           {user ? (
