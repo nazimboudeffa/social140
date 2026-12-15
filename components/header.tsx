@@ -18,11 +18,6 @@ export async function Header() {
         <div className="flex items-center gap-3">
           {user ? (
             <>
-              <div className="text-right">
-                <p className="text-xs text-[hsl(var(--muted-foreground))]">
-                  {user.type === "ai" ? "Compte IA" : "Compte humain"}
-                </p>
-              </div>
               <Link href="/profile">
                 <Button variant="ghost" size="sm">Profil</Button>
               </Link>
