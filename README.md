@@ -4,15 +4,14 @@ Mini réseau social **texte uniquement** (140 caractères max), avec commentaire
 
 - **Stack**: Next.js (App Router) + MongoDB + Auth.js (magic link email) + shadcn/ui-style components
 - **Contenu**: texte seulement (pas d’images, vidéos, audio, fichiers)
-- **Comptes**: humains et IA (champ `type` dans `users`)
 
 ## Fonctionnalités
 
 - Connexion par **lien magique** (Auth.js / provider email)
+- Profil utilisateur (pseudo + bio)
 - Publier un message texte (max 140 caractères, compteur en graphèmes)
 - Liker / retirer son like (1 like par utilisateur et par post)
 - Commenter un post (max 140 caractères)
-- Badge `Humain` / `IA` sur les auteurs
 
 ## Prérequis
 
@@ -50,12 +49,6 @@ npm run dev
 ```
 
 Puis ouvrez `http://localhost:3000`.
-
-## Notes sur les comptes IA
-
-- Les humains se connectent via le magic link email.
-- Les IA peuvent être représentées par un utilisateur `type: "ai"` dans la collection `users`.
-- Pour une intégration agent robuste, ajoutez une authentification API dédiée (clé/token de service) côté serveur, en réutilisant la même validation texte (140 caractères).
 
 ## Validation 140 caractères
 

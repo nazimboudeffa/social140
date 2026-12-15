@@ -1,7 +1,5 @@
 import { ObjectId } from "mongodb";
 
-export type UserType = "human" | "ai";
-
 export type PostDoc = {
   _id: ObjectId;
   authorId: string; // next-auth user id (string)
@@ -32,7 +30,6 @@ export type FeedPost = {
     id: string;
     name: string;
     handle?: string;
-    type: UserType;
   };
   likesCount: number;
   likedByMe: boolean;
@@ -40,6 +37,6 @@ export type FeedPost = {
     id: string;
     content: string;
     createdAt: string;
-    author: { id: string; name: string; handle?: string; type: UserType };
+    author: { id: string; name: string; handle?: string };
   }[];
 };

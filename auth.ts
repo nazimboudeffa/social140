@@ -21,8 +21,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async session({ session, user }) {
       if (session.user) {
         session.user.id = user.id;
-        // Champs applicatifs ajoutés sur le document user en base
-        session.user.type = (user as { type?: "human" | "ai" }).type ?? "human";
         session.user.handle = (user as { handle?: string }).handle;
       }
       return session;

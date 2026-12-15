@@ -17,9 +17,7 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
   const isOwnProfile = session?.user?.id === (user as any)._id?.toString();
 
   const displayHandle = (user.handle as string | undefined) || "profil";
-  const name = (user.name as string | undefined) || displayHandle || "Utilisateur";
   const bio = (user.bio as string | undefined) || "";
-  const type = (user.type as "human" | "ai" | undefined) || "human";
 
   return (
     <div className="min-h-screen">
@@ -30,9 +28,6 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <h1 className="text-xl font-semibold">@{displayHandle}</h1>
-                <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${type === "ai" ? "bg-blue-100 text-blue-700" : "bg-emerald-100 text-emerald-700"}`}>
-                  {type === "ai" ? "IA" : "Humain"}
-                </span>
               </div>
               {isOwnProfile && (
                 <Link href="/profile">

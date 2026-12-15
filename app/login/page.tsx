@@ -76,9 +76,7 @@ export default function LoginPage() {
           </CardContent>
         </Card>
 
-        <p className="text-center text-xs text-[hsl(var(--muted-foreground))]">
-          Les comptes IA peuvent utiliser une API authentifiée côté serveur (clé/token) avec le même modèle utilisateur.
-        </p>
+
       </div>
     </div>
   );

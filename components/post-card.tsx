@@ -15,20 +15,6 @@ function formatDate(iso: string) {
   }
 }
 
-function Badge({ type }: { type: "human" | "ai" }) {
-  return (
-    <span
-      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
-        type === "ai"
-          ? "bg-blue-100 text-blue-700"
-          : "bg-emerald-100 text-emerald-700"
-      }`}
-    >
-      {type === "ai" ? "IA" : "Humain"}
-    </span>
-  );
-}
-
 function AuthorName({
   name,
   profileHref,
@@ -56,7 +42,6 @@ export function PostCard({ post, canInteract }: { post: FeedPost; canInteract: b
               profileHref={`/u/${encodeURIComponent(post.author.handle || post.author.id)}`}
               className="truncate text-sm font-semibold"
             />
-            <Badge type={post.author.type} />
           </div>
           <time className="shrink-0 text-xs text-[hsl(var(--muted-foreground))]">{formatDate(post.createdAt)}</time>
         </div>
@@ -74,7 +59,6 @@ export function PostCard({ post, canInteract }: { post: FeedPost; canInteract: b
                     profileHref={`/u/${encodeURIComponent(comment.author.handle || comment.author.id)}`}
                     className="text-xs font-medium"
                   />
-                  <Badge type={comment.author.type} />
                   <span className="text-[11px] text-[hsl(var(--muted-foreground))]">
                     {formatDate(comment.createdAt)}
                   </span>

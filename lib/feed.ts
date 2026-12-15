@@ -1,14 +1,13 @@
 import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/db";
 import { ensureIndexes } from "@/lib/indexes";
-import type { FeedPost, UserType } from "@/lib/types";
+import type { FeedPost } from "@/lib/types";
 
 type UserRecord = {
   _id?: unknown;
   name?: string | null;
   email?: string | null;
   handle?: string;
-  type?: UserType;
 };
 
 function displayName(u?: UserRecord) {
@@ -49,7 +48,7 @@ export async function getFeed(currentUserId?: string): Promise<FeedPost[]> {
       ? db
           .collection("users")
           .find({ _id: { $in: authorObjectIds } })
-          .project({ name: 1, email: 1, handle: 1, type: 1 })
+          .project({ name: 1, email: 1, handle: 1 })
           .toArray()
       : Promise.resolve([]),
     db
@@ -99,7 +98,6 @@ export async function getFeed(currentUserId?: string): Promise<FeedPost[]> {
           id: String(c.authorId),
           name: displayName(ca),
           handle: ca?.handle,
-          type: (ca?.type as UserType) ?? "human",
         },
       };
     });
@@ -112,7 +110,6 @@ export async function getFeed(currentUserId?: string): Promise<FeedPost[]> {
         id: String(p.authorId),
         name: displayName(author),
         handle: author?.handle,
-        type: (author?.type as UserType) ?? "human",
       },
       likesCount: likeCountByPost.get(String(p._id)) ?? 0,
       likedByMe: likedSet.has(String(p._id)),
