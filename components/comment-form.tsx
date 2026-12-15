@@ -34,7 +34,7 @@ export function CommentForm({ postId, disabled }: { postId: string; disabled?: b
         name="content"
         value={content}
         onChange={(e) => setContent(e.target.value)}
-        placeholder="Ajouter un commentaire (140 caractères max)"
+        placeholder="Ajouter un commentaire"
         className="min-h-[70px]"
         disabled={disabled}
       />
