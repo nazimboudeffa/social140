@@ -43,7 +43,7 @@ export function VisualPicker({
       ? resolveAvatar(AUTO_CHOICE, seasonTheme.id)
       : resolveBanner(AUTO_CHOICE, seasonTheme.id);
 
-  const optionsFor = (theme: VisualTheme) => (kind === "avatar" ? theme.avatars : [theme.banner]);
+  const optionsFor = (theme: VisualTheme) => (kind === "avatar" ? theme.avatars : theme.banners);
 
   return (
     <div className="space-y-3">

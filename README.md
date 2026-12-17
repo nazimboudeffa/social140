@@ -11,7 +11,7 @@ Mini réseau social **texte uniquement** (140 caractères max), avec commentaire
 - Profil utilisateur (pseudo + bio) avec ses messages et ses commentaires
 - Profils publics consultables sur `/u/<pseudo>`
 - Pseudos réservés interdits (liste dans `lib/reserved-usernames.ts`, contrôlée côté client et serveur)
-- Avatar et bannière prédéfinis, regroupés par thème saisonnier, avec choix « Auto » selon la saison
+- Avatar et bannière prédéfinis, regroupés par thème (default, chats, saisons), avec choix « Auto » selon la saison
 - Publier un message texte (max 140 caractères, compteur en graphèmes)
 - Liker / retirer son like (1 like par utilisateur et par post)
 - Commenter un post (max 140 caractères, partage le quota quotidien)
@@ -58,12 +58,13 @@ Puis ouvrez `http://localhost:3000`.
 
 ## Avatar et bannière
 
-Les visuels fournis sont des SVG locaux, gratuits et remplaçables :
+Les visuels fournis sont des SVG locaux, gratuits et remplaçables, rangés par thème :
 
-- `public/visuals/avatars/` : 2 avatars par saison ;
-- `public/visuals/banners/` : 1 bannière par saison.
+- `public/visuals/default/` : thème par défaut, sélectionné pour les nouveaux profils (2 avatars, 2 bannières) ;
+- `public/visuals/cats/` : thème chats (2 avatars, 2 bannières) ;
+- `public/visuals/seasons/` : hiver / printemps / été / automne (2 avatars par saison, 1 bannière par saison).
 
-Les thèmes, les libellés et les chemins sont définis dans `lib/profile-visuals.ts`. Remplacez simplement les fichiers en gardant les mêmes noms, ou mettez à jour les `src` pour utiliser vos propres images. Le choix **Auto** affiche le thème de la saison en cours (hiver / printemps / été / automne).
+Les thèmes, les libellés et les chemins sont définis dans `lib/profile-visuals.ts`. Remplacez simplement les fichiers en gardant les mêmes noms, ou mettez à jour les `src` pour utiliser vos propres images. Le choix **Auto** affiche le thème de la saison en cours ; sans choix explicite, les nouveaux profils utilisent le thème **Par défaut**.
 
 ## Conditions d’utilisation
 

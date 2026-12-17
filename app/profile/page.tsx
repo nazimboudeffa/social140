@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ProfileForm } from "@/components/profile-form";
 import { ProfileActivity } from "@/components/profile-activity";
 import { canUserPostToday } from "@/lib/daily-limit";
-import { getCurrentTheme } from "@/lib/profile-visuals";
+import { DEFAULT_AVATAR_ID, DEFAULT_BANNER_ID, getCurrentTheme } from "@/lib/profile-visuals";
 import { getUserById } from "@/lib/users";
 
 export const dynamic = "force-dynamic";
@@ -21,8 +21,8 @@ export default async function ProfilePage() {
     session.user?.name ||
     (session.user?.email ? session.user.email.split("@")[0] : "");
   const initialBio = (user?.bio as string | undefined) || "";
-  const initialAvatarId = (user?.avatarId as string | undefined) || "auto";
-  const initialBannerId = (user?.bannerId as string | undefined) || "auto";
+  const initialAvatarId = (user?.avatarId as string | undefined) || DEFAULT_AVATAR_ID;
+  const initialBannerId = (user?.bannerId as string | undefined) || DEFAULT_BANNER_ID;
   const seasonThemeId = getCurrentTheme().id;
   const canCommentToday = await canUserPostToday(userId);
 
