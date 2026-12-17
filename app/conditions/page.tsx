@@ -21,7 +21,15 @@ export default function ConditionsPage() {
           </CardHeader>
           <CardContent className="space-y-5 text-sm leading-6">
             <section className="space-y-1">
-              <h2 className="font-semibold">1. Un seul message par jour</h2>
+              <h2 className="font-semibold">Comptes utilisateurs</h2>
+              <p>
+                Pour des raisons architecturales et sécuritaires, vous ne pouvez pas supprimer votre compte.
+                Vos messages, commentaires et likes resteront associés à votre compte même si vous ne pouvez pas le supprimer.
+                Vous pouvez modifier votre profil et vos informations personnelles à tout moment.
+              </p>
+            </section>
+            <section className="space-y-1">
+              <h2 className="font-semibold">Un seul message par jour</h2>
               <p>
                 Chaque utilisateur peut publier <strong>un seul message par jour</strong>, qu&apos;il s&apos;agisse
                 d&apos;un post ou d&apos;un commentaire. Les deux types de messages partagent le même quota :
@@ -35,7 +43,7 @@ export default function ConditionsPage() {
             </section>
 
             <section className="space-y-1">
-              <h2 className="font-semibold">2. Texte uniquement, 140 caractères</h2>
+              <h2 className="font-semibold">Texte uniquement, 140 caractères</h2>
               <p>
                 Les posts et les commentaires sont limités à 140 caractères (comptés en graphèmes, pour bien
                 gérer les emojis et les accents). Seul le texte est autorisé : pas d&apos;images, de vidéos,
@@ -48,14 +56,14 @@ export default function ConditionsPage() {
             </section>
 
             <section className="space-y-1">
-              <h2 className="font-semibold">3. Likes</h2>
+              <h2 className="font-semibold">Likes</h2>
               <p>
                 Chaque utilisateur peut mettre un seul like par post et peut le retirer à tout moment.
               </p>
             </section>
 
             <section className="space-y-1">
-              <h2 className="font-semibold">4. Contenus autorisés</h2>
+              <h2 className="font-semibold">Contenus autorisés</h2>
               <p>
                 Vous vous engagez à publier des contenus licites et respectueux : pas de harcèlement,
                 d&apos;insultes, de propos haineux, de spam ou de diffusion d&apos;informations personnelles
@@ -64,7 +72,7 @@ export default function ConditionsPage() {
             </section>
 
             <section className="space-y-1">
-              <h2 className="font-semibold">5. Conservation des messages</h2>
+              <h2 className="font-semibold">Conservation des messages</h2>
               <p>
                 Vous pouvez supprimer vos propres messages et commentaires à tout moment, mais vous ne pouvez
                 pas les modifier. Supprimer un post supprime aussi ses commentaires et ses likes.
@@ -74,14 +82,6 @@ export default function ConditionsPage() {
                 supprimés également.
               </p>
             </section>
-
-            <section className="space-y-1">
-              <h2 className="font-semibold">6. Comptes utilisateurs</h2>
-              <p>
-                Pour des raisons architecturales et sécuritaires, vous ne pouvez pas supprimer votre compte.
-              </p>
-            </section>
-
             <p className="pt-2 text-xs text-[hsl(var(--muted-foreground))]">
               <Link href="/" className="underline">
                 Retour au fil
