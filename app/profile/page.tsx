@@ -3,8 +3,6 @@ import { auth } from "@/auth";
 import { Header } from "@/components/header";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ProfileForm } from "@/components/profile-form";
-import { ProfileActivity } from "@/components/profile-activity";
-import { canUserPostToday } from "@/lib/daily-limit";
 import { DEFAULT_AVATAR_ID, DEFAULT_BANNER_ID, getCurrentTheme } from "@/lib/profile-visuals";
 import { getUserById } from "@/lib/users";
 
@@ -24,7 +22,6 @@ export default async function ProfilePage() {
   const initialAvatarId = (user?.avatarId as string | undefined) || DEFAULT_AVATAR_ID;
   const initialBannerId = (user?.bannerId as string | undefined) || DEFAULT_BANNER_ID;
   const seasonThemeId = getCurrentTheme().id;
-  const canCommentToday = await canUserPostToday(userId);
 
   return (
     <div className="min-h-screen">
@@ -33,7 +30,7 @@ export default async function ProfilePage() {
         <Card>
           <CardHeader>
             <h1 className="text-lg font-semibold">
-              Profil de {user?.email || session.user?.email || ""}
+              {user?.email || session.user?.email || ""}
             </h1>
             <p className="text-sm text-[hsl(var(--muted-foreground))]">
               Modifiez votre nom d&apos;utilisateur, votre bio, votre avatar et votre bannière.
@@ -49,13 +46,6 @@ export default async function ProfilePage() {
             />
           </CardContent>
         </Card>
-
-        <ProfileActivity
-          userId={userId}
-          currentUserId={userId}
-          canInteract
-          canCommentToday={canCommentToday}
-        />
       </main>
     </div>
   );

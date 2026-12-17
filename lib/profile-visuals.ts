@@ -58,40 +58,40 @@ export const VISUAL_THEMES: VisualTheme[] = [
     label: "Hiver",
     period: "Décembre – Février",
     avatars: [
-      { id: "hiver-1", label: "Flocon", src: "/visuals/seasons/avatars/hiver-1.svg" },
-      { id: "hiver-2", label: "Bonhomme", src: "/visuals/seasons/avatars/hiver-2.svg" },
+      { id: "hiver-1", label: "Flocon", src: "/visuals/winter/avatars/hiver-1.svg" },
+      { id: "hiver-2", label: "Bonhomme", src: "/visuals/winter/avatars/hiver-2.svg" },
     ],
-    banners: [{ id: "hiver", label: "Hiver", src: "/visuals/seasons/banners/hiver.svg" }],
+    banners: [{ id: "hiver", label: "Hiver", src: "/visuals/winter/banners/hiver.svg" }],
   },
   {
     id: "printemps",
     label: "Printemps",
     period: "Mars – Mai",
     avatars: [
-      { id: "printemps-1", label: "Floraison", src: "/visuals/seasons/avatars/printemps-1.svg" },
-      { id: "printemps-2", label: "Papillon", src: "/visuals/seasons/avatars/printemps-2.svg" },
+      { id: "printemps-1", label: "Floraison", src: "/visuals/spring/avatars/printemps-1.svg" },
+      { id: "printemps-2", label: "Papillon", src: "/visuals/spring/avatars/printemps-2.svg" },
     ],
-    banners: [{ id: "printemps", label: "Printemps", src: "/visuals/seasons/banners/printemps.svg" }],
+    banners: [{ id: "printemps", label: "Printemps", src: "/visuals/spring/banners/printemps.svg" }],
   },
   {
     id: "ete",
     label: "Été",
     period: "Juin – Août",
     avatars: [
-      { id: "ete-1", label: "Soleil", src: "/visuals/seasons/avatars/ete-1.svg" },
-      { id: "ete-2", label: "Vague", src: "/visuals/seasons/avatars/ete-2.svg" },
+      { id: "ete-1", label: "Soleil", src: "/visuals/summer/avatars/ete-1.svg" },
+      { id: "ete-2", label: "Vague", src: "/visuals/summer/avatars/ete-2.svg" },
     ],
-    banners: [{ id: "ete", label: "Été", src: "/visuals/seasons/banners/ete.svg" }],
+    banners: [{ id: "ete", label: "Été", src: "/visuals/summer/banners/ete.svg" }],
   },
   {
     id: "automne",
     label: "Automne",
     period: "Septembre – Novembre",
     avatars: [
-      { id: "automne-1", label: "Feuille", src: "/visuals/seasons/avatars/automne-1.svg" },
-      { id: "automne-2", label: "Citrouille", src: "/visuals/seasons/avatars/automne-2.svg" },
+      { id: "automne-1", label: "Feuille", src: "/visuals/autumn/avatars/automne-1.svg" },
+      { id: "automne-2", label: "Citrouille", src: "/visuals/autumn/avatars/automne-2.svg" },
     ],
-    banners: [{ id: "automne", label: "Automne", src: "/visuals/seasons/banners/automne.svg" }],
+    banners: [{ id: "automne", label: "Automne", src: "/visuals/autumn/banners/automne.svg" }],
   },
 ];
 
