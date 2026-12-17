@@ -75,6 +75,13 @@ export default function ConditionsPage() {
               </p>
             </section>
 
+            <section className="space-y-1">
+              <h2 className="font-semibold">6. Comptes utilisateurs</h2>
+              <p>
+                Pour des raisons architecturales et sécuritaires, vous ne pouvez pas supprimer votre compte.
+              </p>
+            </section>
+
             <p className="pt-2 text-xs text-[hsl(var(--muted-foreground))]">
               <Link href="/" className="underline">
                 Retour au fil
