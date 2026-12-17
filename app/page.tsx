@@ -1,7 +1,6 @@
 import { auth } from "@/auth";
 import { getFeed } from "@/lib/feed";
-import { getDb } from "@/lib/db";
-import { hasUsedDailyMessage } from "@/lib/daily-limit";
+import { canUserPostToday } from "@/lib/daily-limit";
 import { Header } from "@/components/header";
 import { PostComposer } from "@/components/post-composer";
 import { PostCard } from "@/components/post-card";
@@ -15,16 +14,7 @@ export default async function HomePage() {
   const posts = await getFeed(userId).catch(() => []);
   const signedIn = !!userId;
 
-  let canPostToday = false;
-  if (userId) {
-    try {
-      const db = await getDb();
-      canPostToday = !(await hasUsedDailyMessage(db, userId));
-    } catch {
-      // En cas d'indisponibilité, l'action serveur reste la source de vérité.
-      canPostToday = true;
-    }
-  }
+  const canPostToday = userId ? await canUserPostToday(userId) : false;
 
   return (
     <div className="min-h-screen">

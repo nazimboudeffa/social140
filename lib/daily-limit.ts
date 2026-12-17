@@ -1,4 +1,5 @@
 import type { Db } from "mongodb";
+import { getDb } from "@/lib/db";
 
 export const DAILY_MESSAGE_LIMIT = 1;
 
@@ -72,4 +73,14 @@ export async function reserveDailyMessage(db: Db, userId: string, now = new Date
 /** Libère la réservation si l'insertion du post/commentaire a échoué. */
 export async function releaseDailyMessage(db: Db, userId: string, day: string) {
   await db.collection(COLLECTION).deleteOne({ userId, day });
+}
+
+/** État affiché dans l'UI ; l'action serveur reste toujours la source de vérité. */
+export async function canUserPostToday(userId: string) {
+  try {
+    const db = await getDb();
+    return !(await hasUsedDailyMessage(db, userId));
+  } catch {
+    return true;
+  }
 }

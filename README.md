@@ -8,7 +8,8 @@ Mini réseau social **texte uniquement** (140 caractères max), avec commentaire
 ## Fonctionnalités
 
 - Connexion par **lien magique** (Auth.js / provider email)
-- Profil utilisateur (pseudo + bio)
+- Profil utilisateur (pseudo + bio) avec ses messages et ses commentaires
+- Profils publics consultables sur `/u/<pseudo>`
 - Publier un message texte (max 140 caractères, compteur en graphèmes)
 - Liker / retirer son like (1 like par utilisateur et par post)
 - Commenter un post (max 140 caractères, partage le quota quotidien)

@@ -3,6 +3,8 @@ import { auth } from "@/auth";
 import { Header } from "@/components/header";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ProfileForm } from "@/components/profile-form";
+import { ProfileActivity } from "@/components/profile-activity";
+import { canUserPostToday } from "@/lib/daily-limit";
 import { getUserById } from "@/lib/users";
 
 export const dynamic = "force-dynamic";
@@ -18,6 +20,7 @@ export default async function ProfilePage() {
     session.user?.name ||
     (session.user?.email ? session.user.email.split("@")[0] : "");
   const initialBio = (user?.bio as string | undefined) || "";
+  const canCommentToday = await canUserPostToday(userId);
 
   return (
     <div className="min-h-screen">
@@ -36,6 +39,13 @@ export default async function ProfilePage() {
             <ProfileForm initialHandle={initialHandle} initialBio={initialBio} />
           </CardContent>
         </Card>
+
+        <ProfileActivity
+          userId={userId}
+          currentUserId={userId}
+          canInteract
+          canCommentToday={canCommentToday}
+        />
       </main>
     </div>
   );

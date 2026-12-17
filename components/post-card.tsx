@@ -2,18 +2,8 @@ import Link from "next/link";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { LikeButton } from "@/components/like-button";
 import { CommentForm } from "@/components/comment-form";
+import { formatDate } from "@/lib/utils";
 import type { FeedPost } from "@/lib/types";
-
-function formatDate(iso: string) {
-  try {
-    return new Intl.DateTimeFormat("fr-FR", {
-      dateStyle: "short",
-      timeStyle: "short",
-    }).format(new Date(iso));
-  } catch {
-    return iso;
-  }
-}
 
 function AuthorName({
   name,
@@ -41,7 +31,7 @@ export function PostCard({
   canCommentToday?: boolean;
 }) {
   return (
-    <Card>
+    <Card id={`post-${post.id}`} className="scroll-mt-4">
       <CardHeader className="space-y-2">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">

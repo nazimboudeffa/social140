@@ -1,4 +1,4 @@
-import { ObjectId } from "mongodb";
+import { ObjectId, type Db } from "mongodb";
 import { getDb } from "@/lib/db";
 import { ensureIndexes } from "@/lib/indexes";
 import type { FeedPost } from "@/lib/types";
@@ -10,6 +10,19 @@ type UserRecord = {
   handle?: string;
 };
 
+export type ProfileComment = {
+  id: string;
+  content: string;
+  createdAt: string;
+  post: {
+    id: string;
+    content: string;
+    authorId: string;
+    authorHandle?: string;
+    authorName: string;
+  } | null;
+};
+
 function displayName(u?: UserRecord) {
   if (!u) return "Utilisateur";
   if (u.name && u.name.trim()) return u.name;
@@ -18,17 +31,7 @@ function displayName(u?: UserRecord) {
   return "Utilisateur";
 }
 
-export async function getFeed(currentUserId?: string): Promise<FeedPost[]> {
-  await ensureIndexes();
-  const db = await getDb();
-
-  const posts = await db
-    .collection("posts")
-    .find({})
-    .sort({ createdAt: -1 })
-    .limit(50)
-    .toArray();
-
+async function hydratePosts(db: Db, posts: any[], currentUserId?: string): Promise<FeedPost[]> {
   if (posts.length === 0) return [];
 
   const postIds = posts.map((p) => p._id as ObjectId);
@@ -114,6 +117,102 @@ export async function getFeed(currentUserId?: string): Promise<FeedPost[]> {
       likesCount: likeCountByPost.get(String(p._id)) ?? 0,
       likedByMe: likedSet.has(String(p._id)),
       comments: postComments,
+    };
+  });
+}
+
+export async function getFeed(currentUserId?: string): Promise<FeedPost[]> {
+  await ensureIndexes();
+  const db = await getDb();
+
+  const posts = await db
+    .collection("posts")
+    .find({})
+    .sort({ createdAt: -1 })
+    .limit(50)
+    .toArray();
+
+  return hydratePosts(db, posts, currentUserId);
+}
+
+export async function getPostsByAuthor(authorId: string, currentUserId?: string, limit = 50): Promise<FeedPost[]> {
+  if (!ObjectId.isValid(authorId)) return [];
+
+  await ensureIndexes();
+  const db = await getDb();
+  const posts = await db
+    .collection("posts")
+    .find({ authorId })
+    .sort({ createdAt: -1 })
+    .limit(limit)
+    .toArray();
+
+  return hydratePosts(db, posts, currentUserId);
+}
+
+export async function getCommentsByAuthor(authorId: string, limit = 50): Promise<ProfileComment[]> {
+  if (!ObjectId.isValid(authorId)) return [];
+
+  await ensureIndexes();
+  const db = await getDb();
+  const comments = await db
+    .collection("comments")
+    .find({ authorId })
+    .sort({ createdAt: -1 })
+    .limit(limit)
+    .toArray();
+
+  if (comments.length === 0) return [];
+
+  const postIds = Array.from(new Set(comments.map((c) => String(c.postId))))
+    .filter(ObjectId.isValid)
+    .map((id) => new ObjectId(id));
+
+  const posts = postIds.length > 0
+    ? await db
+        .collection("posts")
+        .find({ _id: { $in: postIds } })
+        .project({ content: 1, authorId: 1 })
+        .toArray()
+    : [];
+
+  const authorObjectIds = Array.from(new Set(posts.map((p) => String(p.authorId))))
+    .filter(ObjectId.isValid)
+    .map((id) => new ObjectId(id));
+
+  const users = authorObjectIds.length > 0
+    ? await db
+        .collection("users")
+        .find({ _id: { $in: authorObjectIds } })
+        .project({ name: 1, email: 1, handle: 1 })
+        .toArray()
+    : [];
+
+  const usersById = new Map<string, UserRecord>();
+  for (const u of users as any[]) {
+    const id = u._id ? String(u._id) : u.id ? String(u.id) : undefined;
+    if (id) usersById.set(id, u);
+  }
+
+  const postsById = new Map(posts.map((p) => [String(p._id), p as any]));
+
+  return comments.map((c: any) => {
+    const post = postsById.get(String(c.postId));
+    const postAuthor = post ? usersById.get(String(post.authorId)) : undefined;
+
+    return {
+      id: String(c._id),
+      content: String(c.content),
+      createdAt: new Date(c.createdAt).toISOString(),
+      post: post
+        ? {
+            id: String(post._id),
+            content: String(post.content),
+            authorId: String(post.authorId),
+            authorHandle: postAuthor?.handle,
+            authorName: displayName(postAuthor),
+          }
+        : null,
     };
   });
 }

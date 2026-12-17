@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { ProfileActivity } from "@/components/profile-activity";
+import { canUserPostToday } from "@/lib/daily-limit";
 import { getPublicProfileByHandleOrId } from "@/lib/users";
 
 export const dynamic = "force-dynamic";
@@ -14,7 +16,10 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
   if (!user) notFound();
 
   const session = await auth();
-  const isOwnProfile = session?.user?.id === (user as any)._id?.toString();
+  const currentUserId = session?.user?.id;
+  const userId = (user as any)._id?.toString() ?? "";
+  const isOwnProfile = currentUserId === userId;
+  const canCommentToday = currentUserId ? await canUserPostToday(currentUserId) : false;
 
   const displayHandle = (user.handle as string | undefined) || "profil";
   const bio = (user.bio as string | undefined) || "";
@@ -44,6 +49,13 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
             )}
           </CardContent>
         </Card>
+
+        <ProfileActivity
+          userId={userId}
+          currentUserId={currentUserId}
+          canInteract={!!currentUserId}
+          canCommentToday={canCommentToday}
+        />
       </main>
     </div>
   );
