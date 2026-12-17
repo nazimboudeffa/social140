@@ -126,9 +126,6 @@ export function ProfileForm({
       <div className="space-y-3">
         <div>
           <p className="text-sm font-medium">Avatar</p>
-          <p className="text-xs text-[hsl(var(--muted-foreground))]">
-            « Auto » suit le thème de la saison en cours.
-          </p>
         </div>
         <VisualPicker
           kind="avatar"
@@ -141,9 +138,6 @@ export function ProfileForm({
       <div className="space-y-3">
         <div>
           <p className="text-sm font-medium">Bannière</p>
-          <p className="text-xs text-[hsl(var(--muted-foreground))]">
-            « Auto » suit le thème de la saison en cours.
-          </p>
         </div>
         <VisualPicker
           kind="banner"

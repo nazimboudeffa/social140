@@ -59,28 +59,7 @@ export function VisualPicker({
     <div className="space-y-4">
       <input type="hidden" name={inputName} value={value} />
 
-      <button
-        type="button"
-        onClick={() => onChange(AUTO_CHOICE)}
-        aria-pressed={value === AUTO_CHOICE}
-        className={`${optionClass(value === AUTO_CHOICE)} w-full flex-row justify-start sm:w-auto sm:min-w-64`}
-      >
-        <span
-          className={shape}
-          style={thumbStyle(autoPreview.src)}
-          role="img"
-          aria-label={`Aperçu automatique ${autoPreview.label}`}
-        />
-        <span className="text-left">
-          <span className="block text-sm font-semibold">Automatique</span>
-          <span className="block text-xs text-[hsl(var(--muted-foreground))]">
-            {seasonTheme.label} · saison actuelle
-          </span>
-        </span>
-      </button>
-
       <div>
-        <p className="mb-2 text-xs font-medium text-[hsl(var(--muted-foreground))]">Collections</p>
         <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Collections de visuels">
         {VISUAL_THEMES.map((theme) => (
           <button
