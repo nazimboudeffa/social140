@@ -1,7 +1,7 @@
 "use client";
 
 import { useTransition, useState } from "react";
-import { Heart } from "lucide-react";
+import { ThumbsUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toggleLikeAction } from "@/actions/social";
 
@@ -40,10 +40,10 @@ export function LikeButton({
           size="sm"
           disabled={disabled || isPending}
           aria-pressed={likedByMe}
-          aria-label={likedByMe ? "Retirer le like" : "Aimer"}
+          aria-label={likedByMe ? "Retirer mon j’aime" : "J’aime"}
           className="gap-2"
         >
-          <Heart className={`h-4 w-4 ${likedByMe ? "fill-current" : ""}`} />
+          <ThumbsUp className={`h-4 w-4 ${likedByMe ? "fill-current" : ""}`} />
           <span>{likesCount}</span>
         </Button>
       </form>
