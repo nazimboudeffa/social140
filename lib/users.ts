@@ -30,7 +30,7 @@ export async function getUserById(userId: string) {
   const db = await getDb();
   return db.collection("users").findOne(
     { _id: new ObjectId(userId) },
-    { projection: { name: 1, email: 1, handle: 1, bio: 1 } }
+    { projection: { name: 1, email: 1, handle: 1, bio: 1, avatarId: 1, bannerId: 1 } }
   );
 }
 
@@ -40,7 +40,7 @@ export async function getUserByHandle(handle: string) {
   const db = await getDb();
   return db.collection("users").findOne(
     { handle: normalized },
-    { projection: { name: 1, email: 1, handle: 1, bio: 1 } }
+    { projection: { name: 1, email: 1, handle: 1, bio: 1, avatarId: 1, bannerId: 1 } }
   );
 }
 
@@ -52,7 +52,7 @@ export async function getPublicProfileByHandleOrId(slug: string) {
   if (/^[a-z0-9_]{2,20}$/.test(raw)) {
     const byHandle = await db.collection("users").findOne(
       { handle: raw },
-      { projection: { name: 1, email: 1, handle: 1, bio: 1 } }
+      { projection: { name: 1, email: 1, handle: 1, bio: 1, avatarId: 1, bannerId: 1 } }
     );
     if (byHandle) return byHandle;
   }
@@ -60,14 +60,17 @@ export async function getPublicProfileByHandleOrId(slug: string) {
   if (ObjectId.isValid(slug)) {
     return db.collection("users").findOne(
       { _id: new ObjectId(slug) },
-      { projection: { name: 1, email: 1, handle: 1, bio: 1 } }
+      { projection: { name: 1, email: 1, handle: 1, bio: 1, avatarId: 1, bannerId: 1 } }
     );
   }
 
   return null;
 }
 
-export async function updateUserProfile(userId: string, data: { handle: string; bio: string }) {
+export async function updateUserProfile(
+  userId: string,
+  data: { handle: string; bio: string; avatarId: string; bannerId: string }
+) {
   if (!ObjectId.isValid(userId)) throw new Error("Utilisateur invalide.");
   await ensureIndexes();
   const db = await getDb();
@@ -81,6 +84,14 @@ export async function updateUserProfile(userId: string, data: { handle: string; 
 
   await users.updateOne(
     { _id: new ObjectId(userId) },
-    { $set: { handle: data.handle, name: data.handle, bio: data.bio } } // name = username affiché
+    {
+      $set: {
+        handle: data.handle,
+        name: data.handle, // name = username affiché
+        bio: data.bio,
+        avatarId: data.avatarId,
+        bannerId: data.bannerId,
+      },
+    }
   );
 }

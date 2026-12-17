@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="Bannière été">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ea580c"/>
+      <stop offset="1" stop-color="#fde047"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#g)"/>
+  <circle cx="960" cy="90" r="150" fill="#ffffff" opacity="0.18"/>
+  <circle cx="1090" cy="230" r="90" fill="#ffffff" opacity="0.12"/>
+  <circle cx="740" cy="220" r="65" fill="#ffffff" opacity="0.12"/>
+  <text x="64" y="190" font-size="86" font-family="system-ui, sans-serif" font-weight="700" fill="#ffffff" opacity="0.95">Été</text>
+</svg>

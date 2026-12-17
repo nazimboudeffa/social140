@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { normalizeBio, normalizeHandle, updateUserProfile } from "@/lib/users";
+import { normalizeVisualChoice } from "@/lib/profile-visuals";
 
 export async function updateProfileAction(formData: FormData) {
   const session = await auth();
@@ -11,7 +12,9 @@ export async function updateProfileAction(formData: FormData) {
 
   const handle = normalizeHandle(formData.get("handle"));
   const bio = normalizeBio(formData.get("bio"));
-  await updateUserProfile(userId, { handle, bio });
+  const avatarId = normalizeVisualChoice(formData.get("avatarId"), "avatar");
+  const bannerId = normalizeVisualChoice(formData.get("bannerId"), "banner");
+  await updateUserProfile(userId, { handle, bio, avatarId, bannerId });
 
   revalidatePath("/");
   revalidatePath("/profile");

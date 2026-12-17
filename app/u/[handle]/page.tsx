@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ProfileActivity } from "@/components/profile-activity";
 import { canUserPostToday } from "@/lib/daily-limit";
+import { getCurrentTheme, resolveAvatar, resolveBanner } from "@/lib/profile-visuals";
 import { getPublicProfileByHandleOrId } from "@/lib/users";
 
 export const dynamic = "force-dynamic";
@@ -24,14 +25,40 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
   const displayHandle = (user.handle as string | undefined) || "profil";
   const bio = (user.bio as string | undefined) || "";
 
+  const seasonThemeId = getCurrentTheme().id;
+  const avatar = resolveAvatar((user as any).avatarId, seasonThemeId);
+  const banner = resolveBanner((user as any).bannerId, seasonThemeId);
+  const bannerStyle = {
+    backgroundImage: `url("${banner.src}")`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  };
+  const avatarStyle = {
+    backgroundImage: `url("${avatar.src}")`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  };
+
   return (
     <div className="min-h-screen">
       <Header />
       <main className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-6">
         <Card>
+          <div
+            className="h-28 rounded-t-xl"
+            style={bannerStyle}
+            role="img"
+            aria-label={`Bannière ${banner.label}`}
+          />
           <CardHeader className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-3">
+                <div
+                  className="-mt-10 h-16 w-16 shrink-0 rounded-full border-4 border-white"
+                  style={avatarStyle}
+                  role="img"
+                  aria-label={`Avatar ${avatar.label}`}
+                />
                 <h1 className="text-xl font-semibold">@{displayHandle}</h1>
               </div>
               {isOwnProfile && (

@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ProfileForm } from "@/components/profile-form";
 import { ProfileActivity } from "@/components/profile-activity";
 import { canUserPostToday } from "@/lib/daily-limit";
+import { getCurrentTheme } from "@/lib/profile-visuals";
 import { getUserById } from "@/lib/users";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +21,9 @@ export default async function ProfilePage() {
     session.user?.name ||
     (session.user?.email ? session.user.email.split("@")[0] : "");
   const initialBio = (user?.bio as string | undefined) || "";
+  const initialAvatarId = (user?.avatarId as string | undefined) || "auto";
+  const initialBannerId = (user?.bannerId as string | undefined) || "auto";
+  const seasonThemeId = getCurrentTheme().id;
   const canCommentToday = await canUserPostToday(userId);
 
   return (
@@ -32,11 +36,17 @@ export default async function ProfilePage() {
               Profil de {user?.email || session.user?.email || ""}
             </h1>
             <p className="text-sm text-[hsl(var(--muted-foreground))]">
-              Modifiez votre nom d'utilisateur et votre bio (texte uniquement, 140 caractères).
+              Modifiez votre nom d&apos;utilisateur, votre bio, votre avatar et votre bannière.
             </p>
           </CardHeader>
           <CardContent>
-            <ProfileForm initialHandle={initialHandle} initialBio={initialBio} />
+            <ProfileForm
+              initialHandle={initialHandle}
+              initialBio={initialBio}
+              initialAvatarId={initialAvatarId}
+              initialBannerId={initialBannerId}
+              seasonThemeId={seasonThemeId}
+            />
           </CardContent>
         </Card>
 
