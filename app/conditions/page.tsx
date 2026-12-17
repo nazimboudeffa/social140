@@ -63,7 +63,7 @@ export default function ConditionsPage() {
             </section>
 
             <section className="space-y-1">
-              <h2 className="font-semibold">Comptes utilisateurs</h2>
+              <h2 className="font-semibold">Abonnements</h2>
               <p>
                 Chaque utilisateur ne peut s'abonner qu'à un nombre limité d'autres utilisateurs et peut se désabonner à tout moment.
                 Cette limite est de 7 abonnements par utilisateur.
