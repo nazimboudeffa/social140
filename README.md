@@ -12,6 +12,7 @@ Mini réseau social **texte uniquement** (140 caractères max), avec commentaire
 - Profils publics consultables sur `/u/<pseudo>`
 - Abonnement à 7 profils maximum, avec gestion des abonnements depuis la page de modification du profil
 - Les 50 derniers messages des profils suivis sont visibles uniquement sur son propre profil
+- Les profils regroupent chronologiquement messages et commentaires, ainsi que les messages des abonnements pour leur propriétaire ; l'activité s'affiche par 10 éléments, parmi les 50 plus récents de chaque catégorie
 - Pseudos réservés interdits (liste dans `lib/reserved-usernames.ts`, contrôlée côté client et serveur)
 - Avatar et bannière prédéfinis, regroupés par thème (default, chats, saisons), avec choix « Auto » selon la saison
 - Publier un message texte (max 140 caractères, compteur en graphèmes)
@@ -58,15 +59,15 @@ npm run dev
 
 Puis ouvrez `http://localhost:3000`.
 
-## Tests des abonnements
+## Tests
 
 Avec Node.js 22.18 ou plus récent :
 
 ```bash
-node --experimental-strip-types --test tests/following.test.mjs
+node --experimental-strip-types --test tests/following.test.mjs tests/profile-activity.test.mjs
 ```
 
-Ces tests utilisent une base simulée ; la limite est également vérifiée par une mise à jour atomique dans MongoDB.
+Les tests des abonnements utilisent une base simulée ; la limite est également vérifiée par une mise à jour atomique dans MongoDB.
 
 ## Avatar et bannière
 
