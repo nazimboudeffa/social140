@@ -78,7 +78,11 @@ export default function LoginPage() {
 
         <p className="text-center text-xs text-[hsl(var(--muted-foreground))]">
           En continuant, vous acceptez les{" "}
-          <Link href="/conditions" className="underline underline-offset-2">
+          <Link
+            href="/conditions"
+            className="underline decoration-solid underline-offset-2"
+            style={{ textDecoration: "underline" }}
+          >
             conditions d&apos;utilisation
           </Link>
           .
