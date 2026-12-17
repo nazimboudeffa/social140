@@ -20,7 +20,10 @@ export async function Header() {
         </Link>
 
         {user ? (
-          <HeaderMenu logoutAction={logoutAction} />
+          <HeaderMenu
+            logoutAction={logoutAction}
+            profileHref={user.id ? `/u/${encodeURIComponent(user.handle || user.id)}` : undefined}
+          />
         ) : (
           <Link href="/login">
             <Button size="sm">Se connecter</Button>

@@ -5,7 +5,13 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function HeaderMenu({ logoutAction }: { logoutAction: () => Promise<void> }) {
+export function HeaderMenu({
+  logoutAction,
+  profileHref,
+}: {
+  logoutAction: () => Promise<void>;
+  profileHref?: string;
+}) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -46,9 +52,16 @@ export function HeaderMenu({ logoutAction }: { logoutAction: () => Promise<void>
 
       {open && (
         <div className="absolute right-0 top-full z-50 mt-2 w-48 rounded-lg border bg-white p-2 shadow-lg">
+          {profileHref && (
+            <Link href={profileHref} onClick={() => setOpen(false)}>
+              <Button variant="ghost" size="sm" className="w-full justify-start">
+                Voir mon profil
+              </Button>
+            </Link>
+          )}
           <Link href="/profile" onClick={() => setOpen(false)}>
             <Button variant="ghost" size="sm" className="w-full justify-start">
-              Profil
+              Modifier mon profil
             </Button>
           </Link>
           <Link href="/conditions" onClick={() => setOpen(false)}>
