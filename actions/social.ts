@@ -45,7 +45,7 @@ export async function createPostAction(formData: FormData) {
     console.error("Erreur lors du nettoyage des anciens posts:", err);
   }
 
-  revalidatePath("/");
+  revalidatePath("/", "layout");
 }
 
 export async function toggleLikeAction(formData: FormData) {
@@ -69,7 +69,7 @@ export async function toggleLikeAction(formData: FormData) {
     }
   }
 
-  revalidatePath("/");
+  revalidatePath("/", "layout");
 }
 
 export async function createCommentAction(formData: FormData) {
@@ -101,5 +101,56 @@ export async function createCommentAction(formData: FormData) {
     throw error;
   }
 
-  revalidatePath("/");
+  revalidatePath("/", "layout");
+}
+
+export async function deletePostAction(formData: FormData) {
+  const userId = await requireUserId();
+  const postIdRaw = String(formData.get("postId") || "");
+  if (!ObjectId.isValid(postIdRaw)) throw new Error("Post invalide.");
+
+  const postId = new ObjectId(postIdRaw);
+  await ensureIndexes();
+  const db = await getDb();
+
+  const post = await db.collection("posts").findOne(
+    { _id: postId },
+    { projection: { authorId: 1 } }
+  );
+  if (!post) throw new Error("Post introuvable.");
+  if (String(post.authorId) !== userId) {
+    throw new Error("Vous ne pouvez supprimer que vos propres messages.");
+  }
+
+  // On supprime d'abord le post: createCommentAction vérifie son existence avant d'ajouter un commentaire.
+  await db.collection("posts").deleteOne({ _id: postId });
+  await Promise.all([
+    db.collection("comments").deleteMany({ postId }),
+    db.collection("likes").deleteMany({ postId }),
+  ]);
+
+  revalidatePath("/", "layout");
+}
+
+export async function deleteCommentAction(formData: FormData) {
+  const userId = await requireUserId();
+  const commentIdRaw = String(formData.get("commentId") || "");
+  if (!ObjectId.isValid(commentIdRaw)) throw new Error("Commentaire invalide.");
+
+  const commentId = new ObjectId(commentIdRaw);
+  await ensureIndexes();
+  const db = await getDb();
+
+  const comment = await db.collection("comments").findOne(
+    { _id: commentId },
+    { projection: { authorId: 1 } }
+  );
+  if (!comment) throw new Error("Commentaire introuvable.");
+  if (String(comment.authorId) !== userId) {
+    throw new Error("Vous ne pouvez supprimer que vos propres commentaires.");
+  }
+
+  await db.collection("comments").deleteOne({ _id: commentId });
+
+  revalidatePath("/", "layout");
 }

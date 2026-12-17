@@ -44,7 +44,13 @@ export default async function HomePage() {
             </Card>
           ) : (
             posts.map((post) => (
-              <PostCard key={post.id} post={post} canInteract={signedIn} canCommentToday={canPostToday} />
+              <PostCard
+                key={post.id}
+                post={post}
+                canInteract={signedIn}
+                canCommentToday={canPostToday}
+                currentUserId={userId}
+              />
             ))
           )}
         </div>

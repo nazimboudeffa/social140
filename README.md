@@ -13,6 +13,7 @@ Mini réseau social **texte uniquement** (140 caractères max), avec commentaire
 - Publier un message texte (max 140 caractères, compteur en graphèmes)
 - Liker / retirer son like (1 like par utilisateur et par post)
 - Commenter un post (max 140 caractères, partage le quota quotidien)
+- Supprimer ses propres messages et commentaires (sans les modifier)
 - Limite à **1 message par jour et par utilisateur** (post ou commentaire confondus)
 - Conditions d’utilisation consultables sur `/conditions`
 

@@ -18,6 +18,7 @@ export async function ProfileActivity({
     getPostsByAuthor(userId, currentUserId).catch(() => []),
     getCommentsByAuthor(userId).catch(() => []),
   ]);
+  const canDelete = canInteract && currentUserId === userId;
 
   return (
     <div className="space-y-6">
@@ -39,6 +40,7 @@ export async function ProfileActivity({
               post={post}
               canInteract={canInteract}
               canCommentToday={canCommentToday}
+              currentUserId={currentUserId}
             />
           ))
         )}
@@ -56,7 +58,9 @@ export async function ProfileActivity({
             </CardContent>
           </Card>
         ) : (
-          comments.map((comment) => <ProfileCommentCard key={comment.id} comment={comment} />)
+          comments.map((comment) => (
+            <ProfileCommentCard key={comment.id} comment={comment} canDelete={canDelete} />
+          ))
         )}
       </section>
     </div>

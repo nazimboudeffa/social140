@@ -62,6 +62,9 @@ export default function ConditionsPage() {
             <section className="space-y-1">
               <h2 className="font-semibold">5. Conservation des messages</h2>
               <p>
+                Vous pouvez supprimer vos propres messages et commentaires à tout moment, mais vous ne pouvez
+                pas les modifier. Supprimer un post supprime aussi ses commentaires et ses likes.
+
                 Pour garder le fil lisible, les posts les plus anciens peuvent être supprimés automatiquement
                 lorsque le nombre maximal de messages est dépassé. Leurs commentaires et likes sont alors
                 supprimés également.

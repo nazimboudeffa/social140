@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { LikeButton } from "@/components/like-button";
 import { CommentForm } from "@/components/comment-form";
+import { DeleteButton } from "@/components/delete-button";
+import { deleteCommentAction, deletePostAction } from "@/actions/social";
 import { formatDate } from "@/lib/utils";
 import type { FeedPost } from "@/lib/types";
 
@@ -25,11 +27,15 @@ export function PostCard({
   post,
   canInteract,
   canCommentToday = true,
+  currentUserId,
 }: {
   post: FeedPost;
   canInteract: boolean;
   canCommentToday?: boolean;
+  currentUserId?: string;
 }) {
+  const isPostAuthor = !!currentUserId && currentUserId === post.author.id;
+
   return (
     <Card id={`post-${post.id}`} className="scroll-mt-4">
       <CardHeader className="space-y-2">
@@ -41,7 +47,17 @@ export function PostCard({
               className="truncate text-sm font-semibold"
             />
           </div>
-          <time className="shrink-0 text-xs text-[hsl(var(--muted-foreground))]">{formatDate(post.createdAt)}</time>
+          <div className="flex shrink-0 items-center gap-1">
+            <time className="text-xs text-[hsl(var(--muted-foreground))]">{formatDate(post.createdAt)}</time>
+            {isPostAuthor && (
+              <DeleteButton
+                action={deletePostAction}
+                fieldName="postId"
+                id={post.id}
+                confirmMessage="Supprimer ce message ?"
+              />
+            )}
+          </div>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -51,15 +67,26 @@ export function PostCard({
           <div className="space-y-3 rounded-lg bg-[hsl(var(--muted))] p-3">
             {post.comments.map((comment) => (
               <div key={comment.id} className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <AuthorName
-                    name={comment.author.name}
-                    profileHref={`/u/${encodeURIComponent(comment.author.handle || comment.author.id)}`}
-                    className="text-xs font-medium"
-                  />
-                  <span className="text-[11px] text-[hsl(var(--muted-foreground))]">
-                    {formatDate(comment.createdAt)}
-                  </span>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <AuthorName
+                      name={comment.author.name}
+                      profileHref={`/u/${encodeURIComponent(comment.author.handle || comment.author.id)}`}
+                      className="text-xs font-medium"
+                    />
+                    <span className="text-[11px] text-[hsl(var(--muted-foreground))]">
+                      {formatDate(comment.createdAt)}
+                    </span>
+                  </div>
+                  {currentUserId === comment.author.id && (
+                    <DeleteButton
+                      action={deleteCommentAction}
+                      fieldName="commentId"
+                      id={comment.id}
+                      label=""
+                      confirmMessage="Supprimer ce commentaire ?"
+                    />
+                  )}
                 </div>
                 <p className="whitespace-pre-wrap break-words text-sm">{comment.content}</p>
               </div>

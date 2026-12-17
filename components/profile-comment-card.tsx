@@ -1,9 +1,17 @@
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
+import { DeleteButton } from "@/components/delete-button";
+import { deleteCommentAction } from "@/actions/social";
 import { formatDate } from "@/lib/utils";
 import type { ProfileComment } from "@/lib/feed";
 
-export function ProfileCommentCard({ comment }: { comment: ProfileComment }) {
+export function ProfileCommentCard({
+  comment,
+  canDelete = false,
+}: {
+  comment: ProfileComment;
+  canDelete?: boolean;
+}) {
   return (
     <Card>
       <CardContent className="space-y-2 pt-5">
@@ -35,6 +43,18 @@ export function ProfileCommentCard({ comment }: { comment: ProfileComment }) {
         )}
 
         <p className="whitespace-pre-wrap break-words text-sm">{comment.content}</p>
+
+        {canDelete && (
+          <div className="flex justify-end pt-1">
+            <DeleteButton
+              action={deleteCommentAction}
+              fieldName="commentId"
+              id={comment.id}
+              label=""
+              confirmMessage="Supprimer ce commentaire ?"
+            />
+          </div>
+        )}
       </CardContent>
     </Card>
   );
