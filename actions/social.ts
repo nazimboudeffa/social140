@@ -7,6 +7,7 @@ import { getDb } from "@/lib/db";
 import { ensureIndexes } from "@/lib/indexes";
 import { validateText } from "@/lib/text";
 import { pruneOldPosts } from "@/lib/retention";
+import { releaseDailyMessage, reserveDailyMessage } from "@/lib/daily-limit";
 
 async function requireUserId() {
   const session = await auth();
@@ -23,11 +24,19 @@ export async function createPostAction(formData: FormData) {
 
   await ensureIndexes();
   const db = await getDb();
-  await db.collection("posts").insertOne({
-    authorId: userId,
-    content,
-    createdAt: new Date(),
-  });
+  const now = new Date();
+  const day = await reserveDailyMessage(db, userId, now);
+
+  try {
+    await db.collection("posts").insertOne({
+      authorId: userId,
+      content,
+      createdAt: now,
+    });
+  } catch (error) {
+    await releaseDailyMessage(db, userId, day).catch(() => {});
+    throw error;
+  }
 
   // Limite la taille du fil: supprime les posts les plus anciens au-delà du seuil.
   try {
@@ -77,12 +86,20 @@ export async function createCommentAction(formData: FormData) {
   const post = await db.collection("posts").findOne({ _id: postId }, { projection: { _id: 1 } });
   if (!post) throw new Error("Post introuvable.");
 
-  await db.collection("comments").insertOne({
-    postId,
-    authorId: userId,
-    content,
-    createdAt: new Date(),
-  });
+  const now = new Date();
+  const day = await reserveDailyMessage(db, userId, now);
+
+  try {
+    await db.collection("comments").insertOne({
+      postId,
+      authorId: userId,
+      content,
+      createdAt: now,
+    });
+  } catch (error) {
+    await releaseDailyMessage(db, userId, day).catch(() => {});
+    throw error;
+  }
 
   revalidatePath("/");
 }

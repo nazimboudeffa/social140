@@ -31,7 +31,15 @@ function AuthorName({
   );
 }
 
-export function PostCard({ post, canInteract }: { post: FeedPost; canInteract: boolean }) {
+export function PostCard({
+  post,
+  canInteract,
+  canCommentToday = true,
+}: {
+  post: FeedPost;
+  canInteract: boolean;
+  canCommentToday?: boolean;
+}) {
   return (
     <Card>
       <CardHeader className="space-y-2">
@@ -70,9 +78,15 @@ export function PostCard({ post, canInteract }: { post: FeedPost; canInteract: b
         )}
 
         <div className="pt-1">
-          <CommentForm postId={post.id} disabled={!canInteract} />
-          {!canInteract && (
+          <CommentForm postId={post.id} disabled={!canInteract || !canCommentToday} />
+          {!canInteract ? (
             <p className="mt-2 text-xs text-[hsl(var(--muted-foreground))]">Connectez-vous pour commenter.</p>
+          ) : (
+            !canCommentToday && (
+              <p className="mt-2 text-xs text-amber-700">
+                Vous avez déjà utilisé votre message du jour (post ou commentaire).
+              </p>
+            )
           )}
         </div>
       </CardContent>

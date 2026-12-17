@@ -11,7 +11,9 @@ Mini réseau social **texte uniquement** (140 caractères max), avec commentaire
 - Profil utilisateur (pseudo + bio)
 - Publier un message texte (max 140 caractères, compteur en graphèmes)
 - Liker / retirer son like (1 like par utilisateur et par post)
-- Commenter un post (max 140 caractères)
+- Commenter un post (max 140 caractères, partage le quota quotidien)
+- Limite à **1 message par jour et par utilisateur** (post ou commentaire confondus)
+- Conditions d’utilisation consultables sur `/conditions`
 
 ## Prérequis
 
@@ -49,6 +51,17 @@ npm run dev
 ```
 
 Puis ouvrez `http://localhost:3000`.
+
+## Conditions d’utilisation
+
+Elles sont affichées dans l’application sur `/conditions` et imposent notamment :
+
+- **un seul message par jour et par utilisateur**, qu’il s’agisse d’un post ou d’un commentaire (les deux partagent le même quota) ;
+- réinitialisation du quota à **minuit UTC** ;
+- texte uniquement, 140 caractères max, un like par utilisateur et par post ;
+- contenus licites et respectueux.
+
+La limite quotidienne est appliquée côté serveur (`lib/daily-limit.ts` + index unique sur `dailyMessages`) : toute tentative de deuxième message le même jour est refusée.
 
 ## Validation 140 caractères
 

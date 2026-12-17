@@ -1,5 +1,7 @@
 import { auth } from "@/auth";
 import { getFeed } from "@/lib/feed";
+import { getDb } from "@/lib/db";
+import { hasUsedDailyMessage } from "@/lib/daily-limit";
 import { Header } from "@/components/header";
 import { PostComposer } from "@/components/post-composer";
 import { PostCard } from "@/components/post-card";
@@ -9,8 +11,20 @@ export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const session = await auth();
-  const posts = await getFeed(session?.user?.id).catch(() => []);
-  const signedIn = !!session?.user?.id;
+  const userId = session?.user?.id;
+  const posts = await getFeed(userId).catch(() => []);
+  const signedIn = !!userId;
+
+  let canPostToday = false;
+  if (userId) {
+    try {
+      const db = await getDb();
+      canPostToday = !(await hasUsedDailyMessage(db, userId));
+    } catch {
+      // En cas d'indisponibilité, l'action serveur reste la source de vérité.
+      canPostToday = true;
+    }
+  }
 
   return (
     <div className="min-h-screen">
@@ -22,7 +36,7 @@ export default async function HomePage() {
           </CardHeader>
           <CardContent>
             {signedIn ? (
-              <PostComposer />
+              <PostComposer disabled={!canPostToday} />
             ) : (
               <p className="text-sm text-[hsl(var(--muted-foreground))]">
                 Connectez-vous avec un lien magique pour publier, liker et commenter.
@@ -39,7 +53,9 @@ export default async function HomePage() {
               </CardContent>
             </Card>
           ) : (
-            posts.map((post) => <PostCard key={post.id} post={post} canInteract={signedIn} />)
+            posts.map((post) => (
+              <PostCard key={post.id} post={post} canInteract={signedIn} canCommentToday={canPostToday} />
+            ))
           )}
         </div>
       </main>

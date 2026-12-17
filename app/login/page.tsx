@@ -76,7 +76,13 @@ export default function LoginPage() {
           </CardContent>
         </Card>
 
-
+        <p className="text-center text-xs text-[hsl(var(--muted-foreground))]">
+          En continuant, vous acceptez les{" "}
+          <Link href="/conditions" className="underline">
+            conditions d&apos;utilisation
+          </Link>
+          .
+        </p>
       </div>
     </div>
   );

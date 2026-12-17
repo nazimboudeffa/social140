@@ -1,0 +1,81 @@
+import Link from "next/link";
+import { Header } from "@/components/header";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+
+export const metadata = {
+  title: "Conditions d'utilisation · Social140",
+  description: "Les règles d'utilisation de Social140.",
+};
+
+export default function ConditionsPage() {
+  return (
+    <div className="min-h-screen">
+      <Header />
+      <main className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-6">
+        <Card>
+          <CardHeader className="space-y-1">
+            <h1 className="text-lg font-semibold">Conditions d&apos;utilisation</h1>
+            <p className="text-sm text-[hsl(var(--muted-foreground))]">
+              En utilisant Social140, vous acceptez les règles ci-dessous.
+            </p>
+          </CardHeader>
+          <CardContent className="space-y-5 text-sm leading-6">
+            <section className="space-y-1">
+              <h2 className="font-semibold">1. Un seul message par jour</h2>
+              <p>
+                Chaque utilisateur peut publier <strong>un seul message par jour</strong>, qu&apos;il s&apos;agisse
+                d&apos;un post ou d&apos;un commentaire. Les deux types de messages partagent le même quota :
+                après avoir publié un post, vous ne pouvez pas commenter le même jour, et inversement.
+              </p>
+              <p className="text-[hsl(var(--muted-foreground))]">
+                Le quota est calculé par journée calendaire UTC et est réinitialisé à minuit UTC. Cette limite
+                est appliquée techniquement : tout message supplémentaire envoyé avant la réinitialisation est
+                refusé.
+              </p>
+            </section>
+
+            <section className="space-y-1">
+              <h2 className="font-semibold">2. Texte uniquement, 140 caractères</h2>
+              <p>
+                Les posts et les commentaires sont limités à 140 caractères (comptés en graphèmes, pour bien
+                gérer les emojis et les accents). Seul le texte est autorisé : pas d&apos;images, de vidéos,
+                d&apos;audios ni de fichiers.
+              </p>
+            </section>
+
+            <section className="space-y-1">
+              <h2 className="font-semibold">3. Likes</h2>
+              <p>
+                Chaque utilisateur peut mettre un seul like par post et peut le retirer à tout moment.
+              </p>
+            </section>
+
+            <section className="space-y-1">
+              <h2 className="font-semibold">4. Contenus autorisés</h2>
+              <p>
+                Vous vous engagez à publier des contenus licites et respectueux : pas de harcèlement,
+                d&apos;insultes, de propos haineux, de spam ou de diffusion d&apos;informations personnelles
+                appartenant à autrui.
+              </p>
+            </section>
+
+            <section className="space-y-1">
+              <h2 className="font-semibold">5. Conservation des messages</h2>
+              <p>
+                Pour garder le fil lisible, les posts les plus anciens peuvent être supprimés automatiquement
+                lorsque le nombre maximal de messages est dépassé. Leurs commentaires et likes sont alors
+                supprimés également.
+              </p>
+            </section>
+
+            <p className="pt-2 text-xs text-[hsl(var(--muted-foreground))]">
+              <Link href="/" className="underline">
+                Retour au fil
+              </Link>
+            </p>
+          </CardContent>
+        </Card>
+      </main>
+    </div>
+  );
+}

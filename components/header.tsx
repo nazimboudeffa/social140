@@ -16,6 +16,9 @@ export async function Header() {
           <p className="text-xs text-[hsl(var(--muted-foreground))]">Réseau social texte · 140 caractères max</p>
         </div>
         <div className="flex items-center gap-3">
+          <Link href="/conditions">
+            <Button variant="ghost" size="sm">Conditions</Button>
+          </Link>
           {user ? (
             <>
               <Link href="/profile">
