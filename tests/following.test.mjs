@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { ObjectId } from "mongodb";
-import { getFollowedProfiles, setFollowing } from "../lib/following.ts";
+import { getFollowedPosts, getFollowedProfiles, setFollowing } from "../lib/following.ts";
 
 function fakeDb(ids) {
   const users = new Map(ids.map((id) => [id, { _id: new ObjectId(id) }]));
@@ -85,4 +85,75 @@ test("refuse son propre compte et les profils inexistants, et conserve les abonn
   }]);
   assert.equal((await setFollowing(db, user, target, false)).error, null);
   assert.deepEqual(await getFollowedProfiles(db, user), []);
+});
+
+test("les messages des abonnements ne sont jamais chargés pour un visiteur", async () => {
+  const owner = new ObjectId().toHexString();
+  const visitor = new ObjectId().toHexString();
+  const db = { collection() { throw new Error("La base ne doit pas être consultée"); } };
+  assert.deepEqual(await getFollowedPosts(db, owner, visitor), []);
+  assert.deepEqual(await getFollowedPosts(db, owner), []);
+});
+
+test("seuls les 50 messages les plus récents des abonnements sont chargés", async () => {
+  const owner = new ObjectId().toHexString();
+  const followed = [new ObjectId().toHexString(), new ObjectId().toHexString()];
+  const stranger = new ObjectId().toHexString();
+  const posts = Array.from({ length: 60 }, (_, index) => ({
+    authorId: index % 2 ? followed[0] : followed[1],
+    createdAt: new Date(index * 1000),
+  }));
+  posts.push({ authorId: stranger, createdAt: new Date(100000) });
+  posts.push({ authorId: owner, createdAt: new Date(101000) });
+  const db = {
+    collection(name) {
+      if (name === "users") {
+        return {
+          async findOne(filter) {
+            assert.equal(filter._id.toHexString(), owner);
+            return { followingIds: followed };
+          },
+        };
+      }
+      assert.equal(name, "posts");
+      return {
+        find(filter) {
+          assert.deepEqual(filter, { authorId: { $in: followed } });
+          return {
+            sort(order) {
+              assert.deepEqual(order, { createdAt: -1 });
+              return {
+                limit(limit) {
+                  assert.equal(limit, 50);
+                  return {
+                    async toArray() {
+                      return posts.filter((post) => followed.includes(post.authorId))
+                        .sort((a, b) => b.createdAt - a.createdAt)
+                        .slice(0, limit);
+                    },
+                  };
+                },
+              };
+            },
+          };
+        },
+      };
+    },
+  };
+  const result = await getFollowedPosts(db, owner, owner);
+  assert.equal(result.length, 50);
+  assert.equal(result[0].createdAt.getTime(), 59000);
+  assert.equal(result[49].createdAt.getTime(), 10000);
+  assert.ok(result.every((post) => followed.includes(post.authorId)));
+});
+
+test("aucune requête de messages lorsqu'aucun profil n'est suivi", async () => {
+  const owner = new ObjectId().toHexString();
+  const db = {
+    collection(name) {
+      assert.equal(name, "users");
+      return { async findOne() { return {}; } };
+    },
+  };
+  assert.deepEqual(await getFollowedPosts(db, owner, owner), []);
 });

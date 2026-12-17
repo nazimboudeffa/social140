@@ -19,6 +19,19 @@ export async function getFollowingIds(db: Db, userId: string): Promise<string[]>
   return user.followingIds ?? [];
 }
 
+export async function getFollowedPosts(db: Db, userId: string, currentUserId?: string) {
+  if (!currentUserId || currentUserId !== userId) return [];
+
+  const followingIds = await getFollowingIds(db, userId);
+  if (followingIds.length === 0) return [];
+
+  return db.collection("posts")
+    .find({ authorId: { $in: followingIds } })
+    .sort({ createdAt: -1 })
+    .limit(50)
+    .toArray();
+}
+
 export async function getFollowedProfiles(db: Db, userId: string) {
   const ids = await getFollowingIds(db, userId);
   const users = await db.collection<FollowingUser>("users")

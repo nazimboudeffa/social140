@@ -11,6 +11,7 @@ Mini réseau social **texte uniquement** (140 caractères max), avec commentaire
 - Profil utilisateur (pseudo + bio) avec ses messages et ses commentaires
 - Profils publics consultables sur `/u/<pseudo>`
 - Abonnement à 7 profils maximum, avec gestion des abonnements depuis la page de modification du profil
+- Les 50 derniers messages des profils suivis sont visibles uniquement sur son propre profil
 - Pseudos réservés interdits (liste dans `lib/reserved-usernames.ts`, contrôlée côté client et serveur)
 - Avatar et bannière prédéfinis, regroupés par thème (default, chats, saisons), avec choix « Auto » selon la saison
 - Publier un message texte (max 140 caractères, compteur en graphèmes)

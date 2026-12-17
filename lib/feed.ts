@@ -1,6 +1,7 @@
 import { ObjectId, type Db } from "mongodb";
 import { getDb } from "@/lib/db";
 import { ensureIndexes } from "@/lib/indexes";
+import { getFollowedPosts } from "@/lib/following";
 import type { FeedPost } from "@/lib/types";
 
 type UserRecord = {
@@ -147,6 +148,15 @@ export async function getPostsByAuthor(authorId: string, currentUserId?: string,
     .limit(limit)
     .toArray();
 
+  return hydratePosts(db, posts, currentUserId);
+}
+
+export async function getPostsByFollowing(userId: string, currentUserId?: string): Promise<FeedPost[]> {
+  if (!currentUserId || currentUserId !== userId) return [];
+
+  await ensureIndexes();
+  const db = await getDb();
+  const posts = await getFollowedPosts(db, userId, currentUserId);
   return hydratePosts(db, posts, currentUserId);
 }
 
