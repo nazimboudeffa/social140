@@ -5,7 +5,10 @@ import { Header } from "@/components/header";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ProfileActivity } from "@/components/profile-activity";
+import { FollowButton } from "@/components/follow-button";
 import { canUserPostToday } from "@/lib/daily-limit";
+import { getDb } from "@/lib/db";
+import { getFollowingIds } from "@/lib/following";
 import { getCurrentTheme, resolveAvatar, resolveBanner } from "@/lib/profile-visuals";
 import { getPublicProfileByHandleOrId } from "@/lib/users";
 
@@ -21,6 +24,9 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
   const userId = (user as any)._id?.toString() ?? "";
   const isOwnProfile = currentUserId === userId;
   const canCommentToday = currentUserId ? await canUserPostToday(currentUserId) : false;
+  const isFollowing = currentUserId && !isOwnProfile
+    ? (await getFollowingIds(await getDb(), currentUserId)).includes(userId)
+    : false;
 
   const displayHandle = (user.handle as string | undefined) || "profil";
   const bio = (user.bio as string | undefined) || "";
@@ -61,9 +67,15 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
                 />
                 <h1 className="text-xl font-semibold">@{displayHandle}</h1>
               </div>
-              {isOwnProfile && (
+              {isOwnProfile ? (
                 <Link href="/profile">
                   <Button size="sm" variant="outline">Modifier</Button>
+                </Link>
+              ) : currentUserId ? (
+                <FollowButton userId={userId} following={isFollowing} />
+              ) : (
+                <Link href="/login">
+                  <Button size="sm">S&apos;abonner</Button>
                 </Link>
               )}
             </div>

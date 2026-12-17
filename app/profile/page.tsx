@@ -1,8 +1,12 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { auth } from "@/auth";
 import { Header } from "@/components/header";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ProfileForm } from "@/components/profile-form";
+import { FollowButton } from "@/components/follow-button";
+import { getDb } from "@/lib/db";
+import { getFollowedProfiles, MAX_FOLLOWING } from "@/lib/following";
 import { DEFAULT_AVATAR_ID, DEFAULT_BANNER_ID, getCurrentTheme } from "@/lib/profile-visuals";
 import { getUserById } from "@/lib/users";
 
@@ -14,6 +18,7 @@ export default async function ProfilePage() {
   if (!userId) redirect("/login");
 
   const user = await getUserById(userId);
+  const following = await getFollowedProfiles(await getDb(), userId);
   const initialHandle =
     (user?.handle as string | undefined) ||
     session.user?.name ||
@@ -44,6 +49,32 @@ export default async function ProfilePage() {
               initialBannerId={initialBannerId}
               seasonThemeId={seasonThemeId}
             />
+            <section className="mt-8 space-y-3 border-t pt-5">
+              <h2 className="text-sm font-semibold">Abonnements ({following.length}/{MAX_FOLLOWING})</h2>
+              {following.length === 0 ? (
+                <p className="text-sm text-[hsl(var(--muted-foreground))]">
+                  Vous ne suivez encore aucun profil.
+                </p>
+              ) : (
+                <ul className="space-y-3">
+                  {following.map((profile) => (
+                    <li key={profile.id} className="flex items-center justify-between gap-3">
+                      {profile.available ? (
+                        <Link
+                          href={`/u/${encodeURIComponent(profile.handle || profile.id)}`}
+                          className="truncate text-sm font-medium hover:underline"
+                        >
+                          @{profile.name}
+                        </Link>
+                      ) : (
+                        <span className="text-sm text-[hsl(var(--muted-foreground))]">{profile.name}</span>
+                      )}
+                      <FollowButton userId={profile.id} following />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
           </CardContent>
         </Card>
       </main>

@@ -10,6 +10,7 @@ Mini réseau social **texte uniquement** (140 caractères max), avec commentaire
 - Connexion par **lien magique** (Auth.js / provider email)
 - Profil utilisateur (pseudo + bio) avec ses messages et ses commentaires
 - Profils publics consultables sur `/u/<pseudo>`
+- Abonnement à 7 profils maximum, avec gestion des abonnements depuis la page de modification du profil
 - Pseudos réservés interdits (liste dans `lib/reserved-usernames.ts`, contrôlée côté client et serveur)
 - Avatar et bannière prédéfinis, regroupés par thème (default, chats, saisons), avec choix « Auto » selon la saison
 - Publier un message texte (max 140 caractères, compteur en graphèmes)
@@ -55,6 +56,16 @@ npm run dev
 ```
 
 Puis ouvrez `http://localhost:3000`.
+
+## Tests des abonnements
+
+Avec Node.js 22.18 ou plus récent :
+
+```bash
+node --experimental-strip-types --test tests/following.test.mjs
+```
+
+Ces tests utilisent une base simulée ; la limite est également vérifiée par une mise à jour atomique dans MongoDB.
 
 ## Avatar et bannière
 
