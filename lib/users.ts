@@ -1,6 +1,7 @@
 import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/db";
 import { ensureIndexes } from "@/lib/indexes";
+import { isUsernameReserved } from "@/lib/reserved-usernames";
 
 export function normalizeHandle(input: unknown) {
   const raw = typeof input === "string" ? input.trim() : "";
@@ -8,6 +9,9 @@ export function normalizeHandle(input: unknown) {
   const handle = raw.replace(/^@+/, "");
   if (!/^[a-zA-Z0-9_]{2,20}$/.test(handle)) {
     throw new Error("Le pseudo doit faire 2-20 caractères (lettres, chiffres, _).");
+  }
+  if (isUsernameReserved(handle)) {
+    throw new Error("Ce nom d'utilisateur est réservé, choisissez-en un autre.");
   }
   return handle.toLowerCase();
 }

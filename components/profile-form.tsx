@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { updateProfileAction } from "@/actions/profile";
 import { charCount, MAX_TEXT_LENGTH } from "@/lib/text";
+import { isUsernameReserved } from "@/lib/reserved-usernames";
 
 export function ProfileForm({ initialHandle, initialBio }: { initialHandle: string; initialBio: string }) {
   const [handle, setHandle] = useState(initialHandle);
@@ -14,12 +15,17 @@ export function ProfileForm({ initialHandle, initialBio }: { initialHandle: stri
   const [ok, setOk] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const bioCount = charCount(bio);
+  const handleReserved = isUsernameReserved(handle);
 
   return (
     <form
       action={(formData) => {
         setError(null);
         setOk(null);
+        if (handleReserved) {
+          setError("Ce nom d'utilisateur est réservé, choisissez-en un autre.");
+          return;
+        }
         startTransition(async () => {
           try {
             await updateProfileAction(formData);
@@ -45,7 +51,13 @@ export function ProfileForm({ initialHandle, initialBio }: { initialHandle: stri
           maxLength={20}
           required
         />
-        <p className="text-xs text-[hsl(var(--muted-foreground))]">2-20 caractères : lettres, chiffres, underscore.</p>
+        {handleReserved ? (
+          <p className="text-xs text-red-600">Ce nom d&apos;utilisateur est réservé, choisissez-en un autre.</p>
+        ) : (
+          <p className="text-xs text-[hsl(var(--muted-foreground))]">
+            2-20 caractères : lettres, chiffres, underscore.
+          </p>
+        )}
       </div>
 
       <div className="space-y-2">
@@ -68,7 +80,7 @@ export function ProfileForm({ initialHandle, initialBio }: { initialHandle: stri
         </div>
       </div>
 
-      <Button type="submit" disabled={isPending || bioCount > MAX_TEXT_LENGTH}>
+      <Button type="submit" disabled={isPending || bioCount > MAX_TEXT_LENGTH || handleReserved}>
         {isPending ? "Enregistrement..." : "Enregistrer"}
       </Button>
       {error && <p className="text-sm text-red-600">{error}</p>}

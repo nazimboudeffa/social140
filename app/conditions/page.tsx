@@ -41,6 +41,10 @@ export default function ConditionsPage() {
                 gérer les emojis et les accents). Seul le texte est autorisé : pas d&apos;images, de vidéos,
                 d&apos;audios ni de fichiers.
               </p>
+              <p className="text-[hsl(var(--muted-foreground))]">
+                Certains pseudos sont réservés (admin, login, profile, conditions, etc.) et ne peuvent pas être
+                utilisés.
+              </p>
             </section>
 
             <section className="space-y-1">
