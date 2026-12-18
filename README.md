@@ -45,8 +45,6 @@ EMAIL_SERVER=smtp://user:pass@smtp.example.com:587
 EMAIL_FROM="Social140 <no-reply@example.com>"
 AUTH_URL=http://localhost:3000
 
-# Nombre max de posts conservés dans le fil (les plus anciens sont supprimés)
-MAX_FEED_POSTS=500
 ```
 
 > `AUTH_SECRET` doit être une valeur aléatoire longue en production.

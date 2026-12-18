@@ -87,10 +87,14 @@ export default function ConditionsPage() {
             <section className="space-y-1">
               <h2 className="font-semibold">Le fil oublie</h2>
               <p>
-                Social140 n’est pas une archive. Le fil conserve les 500
-                posts les plus récents ; au-delà, les posts les plus anciens
-                sont supprimés définitivement, avec leurs commentaires et
-                leurs likes. Écrivez pour aujourd’hui, dites l’essentiel.
+                Social140 n’est pas une archive. Le fil garde au maximum
+                140 messages par utilisateur actif — un utilisateur actif est
+                quelqu’un qui a publié dans les 30 derniers jours. Au-delà,
+                les messages les plus anciens sont supprimés définitivement,
+                avec leurs commentaires et leurs likes. Tant que vous
+                publiez, vos messages restent ; si vous partez longtemps, le
+                fil finit par vous oublier. Écrivez pour aujourd’hui, dites
+                l’essentiel.
               </p>
             </section>
 

@@ -6,7 +6,7 @@ import { auth } from "@/auth";
 import { getDb } from "@/lib/db";
 import { ensureIndexes } from "@/lib/indexes";
 import { validateText } from "@/lib/text";
-import { pruneOldPosts } from "@/lib/retention";
+import { pruneOldMessages } from "@/lib/retention";
 import { releaseDailyMessage, reserveDailyMessage } from "@/lib/daily-limit";
 
 async function requireUserId() {
@@ -38,11 +38,11 @@ export async function createPostAction(formData: FormData) {
     throw error;
   }
 
-  // Limite la taille du fil: supprime les posts les plus anciens au-delà du seuil.
+  // Le fil oublie : 140 messages par utilisateur actif, les plus anciens partent.
   try {
-    await pruneOldPosts(db);
+    await pruneOldMessages(db);
   } catch (err) {
-    console.error("Erreur lors du nettoyage des anciens posts:", err);
+    console.error("Erreur lors du nettoyage des anciens messages:", err);
   }
 
   revalidatePath("/", "layout");
@@ -99,6 +99,13 @@ export async function createCommentAction(formData: FormData) {
   } catch (error) {
     await releaseDailyMessage(db, userId, day).catch(() => {});
     throw error;
+  }
+
+  // Le fil oublie : un commentaire peut aussi faire dépasser le plafond.
+  try {
+    await pruneOldMessages(db);
+  } catch (err) {
+    console.error("Erreur lors du nettoyage des anciens messages:", err);
   }
 
   revalidatePath("/", "layout");
