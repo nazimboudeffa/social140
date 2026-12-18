@@ -6,7 +6,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { VisualPicker } from "@/components/visual-picker";
 import { updateProfileAction } from "@/actions/profile";
-import { charCount, MAX_BIO_LENGTH } from "@/lib/text";
+import { charCount } from "@/lib/text";
+import { HANDLE_MAX_LENGTH, MAX_BIO_LENGTH } from "@/lib/constants";
 import { isUsernameReserved } from "@/lib/reserved-usernames";
 import { resolveAvatar, resolveBanner } from "@/lib/profile-visuals";
 
@@ -91,7 +92,7 @@ export function ProfileForm({
           onChange={(e) => setHandle(e.target.value)}
           placeholder="ex: nazim_140"
           minLength={2}
-          maxLength={20}
+          maxLength={HANDLE_MAX_LENGTH}
           required
         />
         {handleReserved ? (

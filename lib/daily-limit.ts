@@ -1,9 +1,7 @@
 import type { Db } from "mongodb";
 import { getDb } from "@/lib/db";
+import { DAILY_MESSAGE_LIMIT, TOTAL_MESSAGE_LIMIT } from "./constants.ts";
 
-export const DAILY_MESSAGE_LIMIT = 1;
-
-export const TOTAL_MESSAGE_LIMIT = 140;
 
 const COLLECTION = "dailyMessages";
 

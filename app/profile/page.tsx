@@ -6,7 +6,8 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ProfileForm } from "@/components/profile-form";
 import { FollowButton } from "@/components/follow-button";
 import { getDb } from "@/lib/db";
-import { getFollowedProfiles, MAX_FOLLOWING } from "@/lib/following";
+import { getFollowedProfiles } from "@/lib/following";
+import { MAX_FOLLOWING } from "@/lib/constants";
 import { DEFAULT_AVATAR_ID, DEFAULT_BANNER_ID, getCurrentTheme } from "@/lib/profile-visuals";
 import { getUserById } from "@/lib/users";
 

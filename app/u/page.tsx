@@ -3,6 +3,7 @@ import { Header } from "@/components/header";
 import { Card, CardContent } from "@/components/ui/card";
 import { getMostActiveUsers } from "@/lib/active-users";
 import { getDb } from "@/lib/db";
+import { TOP_LIMIT } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +17,7 @@ export default async function UsersPage() {
         <div>
           <h1 className="text-xl font-semibold">Personnes les plus actives</h1>
           <p className="mt-1 text-sm text-[hsl(var(--muted-foreground))]">
-            Les 140 profils ayant publié le plus de messages encore disponibles.
+            Les {TOP_LIMIT} profils ayant publié le plus de messages encore disponibles.
           </p>
         </div>
         {users.length === 0 ? (

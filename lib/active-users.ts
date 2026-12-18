@@ -1,4 +1,5 @@
 import type { Db } from "mongodb";
+import { TOP_LIMIT } from "./constants.ts";
 
 export type ActiveUser = {
   id: string;
@@ -18,7 +19,7 @@ export async function getMostActiveUsers(db: Db): Promise<ActiveUser[]> {
     { $lookup: { from: "users", localField: "userId", foreignField: "_id", as: "user" } },
     { $unwind: "$user" },
     { $sort: { count: -1, _id: 1 } },
-    { $limit: 140 },
+    { $limit: TOP_LIMIT },
     {
       $project: {
         _id: 0,

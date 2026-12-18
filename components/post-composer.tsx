@@ -6,7 +6,8 @@ import { Info } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { createPostAction } from "@/actions/social";
-import { charCount, MAX_TEXT_LENGTH } from "@/lib/text";
+import { charCount } from "@/lib/text";
+import { MAX_TEXT_LENGTH } from "@/lib/constants";
 
 export function PostComposer({ limit }: { limit?: "daily-limit" | "total-limit" }) {
   const disabled = !!limit;

@@ -2,11 +2,12 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Card, CardContent } from "@/components/ui/card";
 import { getPopularHashtags } from "@/lib/feed";
+import { TOP_LIMIT } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
 export default async function HashtagsPage() {
-  const hashtags = await getPopularHashtags(140);
+  const hashtags = await getPopularHashtags(TOP_LIMIT);
 
   return (
     <div className="min-h-screen">
@@ -15,7 +16,7 @@ export default async function HashtagsPage() {
         <div>
           <h1 className="text-xl font-semibold">Hashtags populaires</h1>
           <p className="mt-1 text-sm text-[hsl(var(--muted-foreground))]">
-            Les 140 hashtags les plus utilisés dans les publications.
+            Les {TOP_LIMIT} hashtags les plus utilisés dans les publications.
           </p>
         </div>
         {hashtags.length === 0 ? (

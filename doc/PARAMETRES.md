@@ -1,31 +1,31 @@
 # Paramètres du produit
 
-Ce document indique où modifier les principaux paramètres de Social140 (limites, quotas, règles de profil). Les valeurs sont définies dans le code ; après modification, il faut aussi mettre à jour les textes affichés à l'utilisateur (conditions, libellés, README) pour rester cohérent.
+Ce document indique où modifier les principaux paramètres de Social140 (limites, quotas, règles de profil). **Toutes les valeurs sont centralisées dans `lib/constants.ts`** ; après modification, il faut aussi mettre à jour les textes affichés à l'utilisateur (conditions, libellés, README) pour rester cohérent.
 
 ## Référence rapide
 
 | Paramètre | Valeur actuelle | Fichier(s) principal(aux) | À mettre à jour aussi |
 |---|---:|---|---|
-| Longueur max d'un post/commentaire | 140 caractères (graphèmes) | `lib/text.ts` (`MAX_TEXT_LENGTH`) | `components/post-composer.tsx` (texte/garde-fou), `components/comment-form.tsx`, `app/conditions/page.tsx`, `README.md` |
-| Longueur max de la bio | 140 caractères (graphèmes) | `lib/text.ts` (`MAX_BIO_LENGTH`), appliquée par `lib/users.ts` (`normalizeBio`) | `components/profile-form.tsx` (compteur utilise `MAX_BIO_LENGTH`), `app/conditions/page.tsx` si mentionné |
-| Messages par jour (post ou commentaire) | 1 / jour / utilisateur | `lib/daily-limit.ts` (`DAILY_MESSAGE_LIMIT`) | `app/conditions/page.tsx`, `components/post-composer.tsx` (message), `README.md` |
-| Total max de messages présents par utilisateur | 140 (posts + commentaires) | `lib/daily-limit.ts` (`TOTAL_MESSAGE_LIMIT`) | `app/conditions/page.tsx`, `components/post-composer.tsx` (message), `lib/retention.ts` (utilise cette constante), `README.md` |
-| Nombre max d'abonnements | 7 profils | `lib/following.ts` (`MAX_FOLLOWING`) | `app/conditions/page.tsx`, `app/profile/page.tsx` (affichage), message d'erreur dans `lib/following.ts`, `README.md` |
-| Fenêtre « utilisateur actif » | 30 jours | `lib/retention.ts` (`ACTIVE_WINDOW_DAYS`) | `app/conditions/page.tsx`, `README.md` |
+| Longueur max d'un post/commentaire | 140 caractères (graphèmes) | `lib/constants.ts` (`MAX_TEXT_LENGTH`), appliquée par `lib/text.ts` | `components/post-composer.tsx` (texte/garde-fou), `components/comment-form.tsx`, `app/conditions/page.tsx`, `README.md` |
+| Longueur max de la bio | 140 caractères (graphèmes) | `lib/constants.ts` (`MAX_BIO_LENGTH`), appliquée par `lib/users.ts` (`normalizeBio`) | `components/profile-form.tsx` (compteur utilise `MAX_BIO_LENGTH`), `app/conditions/page.tsx` si mentionné |
+| Messages par jour (post ou commentaire) | 1 / jour / utilisateur | `lib/constants.ts` (`DAILY_MESSAGE_LIMIT`), appliquée par `lib/daily-limit.ts` | `app/conditions/page.tsx`, `components/post-composer.tsx` (message), `README.md` |
+| Total max de messages présents par utilisateur | 140 (posts + commentaires) | `lib/constants.ts` (`TOTAL_MESSAGE_LIMIT`), appliquée par `lib/daily-limit.ts` | `app/conditions/page.tsx`, `components/post-composer.tsx` (message), `lib/retention.ts` (utilise cette constante), `README.md` |
+| Nombre max d'abonnements | 7 profils | `lib/constants.ts` (`MAX_FOLLOWING`), appliquée par `lib/following.ts` | `app/conditions/page.tsx`, `app/profile/page.tsx` (affichage), message d'erreur dans `lib/following.ts`, `README.md` |
+| Fenêtre « utilisateur actif » | 30 jours | `lib/constants.ts` (`ACTIVE_WINDOW_DAYS`), appliquée par `lib/retention.ts` | `app/conditions/page.tsx`, `README.md` |
 | Capacité du fil global | `max(140, 140 * utilisateurs actifs)` | `lib/retention.ts` (`getFeedCapacity`) | `app/conditions/page.tsx`, `README.md` |
-| Nombre de posts récupérés pour le fil | 50 | `lib/feed.ts` (`getFeed`, `.limit(50)`) | `app/page.tsx` (`slice(0, 50)`) selon le rendu voulu |
-| Nombre d'éléments d'activité par catégorie (profil/mentions) | 50 | `lib/feed.ts` (valeurs par défaut `limit = 50`), `lib/following.ts` (`getFollowedPosts` limite 50), `lib/mentions.ts` (limite 50) | `README.md` (texte « 50 plus récents ») |
-| Pagination « Afficher plus » | 7 éléments affichés, +7 par clic (fil et profil) | `components/show-more.tsx` (`PAGE_SIZE`) | Texte du bouton/UX si besoin |
-| Nombre de profils « actifs » affichés | 140 | `lib/active-users.ts` (`$limit: 140`) | `app/u/page.tsx` (texte), `app/hashtag/page.tsx` par cohérence si souhaité |
-| Nombre de hashtags populaires affichés | 140 | `app/hashtag/page.tsx` (`getPopularHashtags(140)`) | `lib/feed.ts` (`getPopularHashtags` limite par défaut 140), texte de page |
-| Règles de pseudo | 2-20 caractères, `[a-zA-Z0-9_]`, minuscules | `lib/users.ts` (`normalizeHandle`) | `components/profile-form.tsx`, `lib/mentions.ts` (`mentionSearchPattern`), `README.md` |
+| Nombre de posts récupérés pour le fil | 50 | `lib/constants.ts` (`FEED_LIMIT`), appliquée par `lib/feed.ts` (`getFeed`) | `app/page.tsx` (`slice(0, FEED_LIMIT)`) selon le rendu voulu |
+| Nombre d'éléments d'activité par catégorie (profil/mentions) | 50 | `lib/constants.ts` (`FEED_LIMIT`), appliquée par `lib/feed.ts`, `lib/following.ts` et `lib/mentions.ts` | `README.md` (texte « 50 plus récents ») |
+| Pagination « Afficher plus » | 7 éléments affichés, +7 par clic (fil et profil) | `lib/constants.ts` (`PAGE_SIZE`), appliquée par `components/show-more.tsx` | Texte du bouton/UX si besoin |
+| Nombre de profils « actifs » affichés | 140 | `lib/constants.ts` (`TOP_LIMIT`), appliquée par `lib/active-users.ts` | `app/u/page.tsx` (texte), `app/hashtag/page.tsx` par cohérence si souhaité |
+| Nombre de hashtags populaires affichés | 140 | `lib/constants.ts` (`TOP_LIMIT`), appliquée par `app/hashtag/page.tsx` | `lib/feed.ts` (`getPopularHashtags`, limite par défaut `TOP_LIMIT`), texte de page |
+| Règles de pseudo | 2-20 caractères, `[a-zA-Z0-9_]`, minuscules | `lib/constants.ts` (`HANDLE_MIN_LENGTH`/`HANDLE_MAX_LENGTH`), appliquées par `lib/users.ts` (`normalizeHandle`) | `components/profile-form.tsx`, `lib/mentions.ts` (`mentionSearchPattern`), `README.md` |
 | Pseudos réservés | liste statique | `lib/reserved-usernames.ts` (`RESERVED_USERNAMES`) | `app/conditions/page.tsx` (exemples) |
 
 ## Détails par paramètre
 
 ### 1. Longueur des messages (posts et commentaires)
 
-- **Source de vérité (validation serveur)** : `lib/text.ts`
+- **Constante** : `lib/constants.ts`. **Validation serveur** : `lib/text.ts`
   - `MAX_TEXT_LENGTH = 140` : limite.
   - `charCount()` compte les **graphèmes** (pas les octets ni les `UTF-16` code units), ce qui gère correctement emojis/accents.
   - `validateText()` normalise les espaces, refuse le vide et refuse au-delà de la limite.
@@ -38,7 +38,7 @@ Ce document indique où modifier les principaux paramètres de Social140 (limite
 
 ### 2. Bio du profil
 
-- **Constante** : `lib/text.ts`, `MAX_BIO_LENGTH = 140`.
+- **Constante** : `lib/constants.ts`, `MAX_BIO_LENGTH = 140`.
 - **Validation serveur** : `lib/users.ts`, fonction `normalizeBio()`, qui utilise `MAX_BIO_LENGTH` et `charCount()` (graphèmes).
 - **UI** : `components/profile-form.tsx` utilise la même constante pour le compteur/bouton.
 
@@ -46,7 +46,7 @@ Le serveur et le formulaire partagent donc une seule source de vérité.
 
 ### 3. Quota quotidien (1 message par jour)
 
-- **Constante** : `lib/daily-limit.ts`, `DAILY_MESSAGE_LIMIT = 1`.
+- **Constante** : `lib/constants.ts`, `DAILY_MESSAGE_LIMIT = 1`, appliquée par `lib/daily-limit.ts`.
 - **Logique** :
   - `getUtcDayKey()` calcule la clé de jour en UTC (`YYYY-MM-DD`).
   - `reserveDailyMessage()` vérifie le total puis le quota quotidien, puis insère un marqueur dans la collection `dailyMessages`.
@@ -59,7 +59,7 @@ Le serveur et le formulaire partagent donc une seule source de vérité.
 
 ### 4. Limite totale par utilisateur (messages présents)
 
-- **Constante** : `lib/daily-limit.ts`, `TOTAL_MESSAGE_LIMIT = 140`.
+- **Constante** : `lib/constants.ts`, `TOTAL_MESSAGE_LIMIT = 140`, appliquée par `lib/daily-limit.ts`.
 - **Logique** : `hasReachedTotalLimit()` compte les documents dans `posts` + `comments` pour l'auteur. Les suppressions libèrent donc de la place.
 - **Effet** : `reserveDailyMessage()` refuse la publication quand le total est atteint (`TotalLimitError`).
 - **Couplage** : `lib/retention.ts` réutilise `TOTAL_MESSAGE_LIMIT` comme plancher/capacité par utilisateur actif.
@@ -68,8 +68,7 @@ Si vous changez cette valeur, vérifiez aussi la cohérence avec la rétention g
 
 ### 5. Rétention du fil / « le fil oublie »
 
-- **Fichier** : `lib/retention.ts`
-  - `ACTIVE_WINDOW_DAYS = 30` : fenêtre pour considérer un utilisateur comme actif.
+- **Constante** : `lib/constants.ts`, `ACTIVE_WINDOW_DAYS = 30`. **Logique** : `lib/retention.ts` : fenêtre pour considérer un utilisateur comme actif.
   - `getFeedCapacity()` : capacité = `max(TOTAL_MESSAGE_LIMIT, TOTAL_MESSAGE_LIMIT * utilisateursActifs)`.
   - `pruneOldMessages()` : supprime les messages les plus anciens (post ou commentaire) jusqu'à revenir sous la capacité. La suppression d'un post supprime aussi ses commentaires et likes.
 - **Déclenchement** : `actions/social.ts` appelle `pruneOldMessages()` après création d'un post ou d'un commentaire (best-effort, erreur seulement loggée).
@@ -77,7 +76,7 @@ Si vous changez cette valeur, vérifiez aussi la cohérence avec la rétention g
 
 ### 6. Abonnements (follow)
 
-- **Constante** : `lib/following.ts`, `MAX_FOLLOWING = 7`.
+- **Constante** : `lib/constants.ts`, `MAX_FOLLOWING = 7`, appliquée par `lib/following.ts`.
 - **Logique** :
   - `setFollowing()` empêche de se suivre soi-même, vérifie l'existence de la cible, et impose la limite via une mise à jour atomique MongoDB.
   - `getFollowedPosts()` ne renvoie les posts suivis que pour le propriétaire du profil (`currentUserId === userId`) et limite à 50.
@@ -89,22 +88,17 @@ Si vous changez cette valeur, vérifiez aussi la cohérence avec la rétention g
 
 Ces limites influencent le volume chargé/affiché (pas les règles métier de quota).
 
-- `app/page.tsx` : récupère le fil puis affiche `slice(0, 50)` éléments.
-- `lib/feed.ts` :
-  - `getFeed()` : 50 posts.
-  - `getPostsByAuthor()` : 50 par défaut.
-  - `getPostsByHashtag()` : 50 par défaut.
-  - `getCommentsByAuthor()` / `getRecentComments()` : 50 par défaut.
-  - `getPopularHashtags()` : 140 par défaut.
-- `lib/following.ts` : `getFollowedPosts()` limite à 50.
-- `lib/mentions.ts` : 50 posts + 50 commentaires de mentions.
-- `components/show-more.tsx` : `PAGE_SIZE = 7` (affichage progressif côté client, utilisé sur le fil et l'activité du profil).
-- `app/u/page.tsx` + `lib/active-users.ts` : top 140 profils actifs.
-- `app/hashtag/page.tsx` : top 140 hashtags.
+- `app/page.tsx` : récupère le fil puis affiche `slice(0, FEED_LIMIT)` éléments.
+- `lib/feed.ts` : `getFeed()`, `getPostsByAuthor()`, `getPostsByHashtag()`, `getCommentsByAuthor()` et `getRecentComments()` utilisent `FEED_LIMIT` (50) ; `getPopularHashtags()` utilise `TOP_LIMIT` (140).
+- `lib/following.ts` : `getFollowedPosts()` limite à `FEED_LIMIT`.
+- `lib/mentions.ts` : `FEED_LIMIT` posts + `FEED_LIMIT` commentaires de mentions.
+- `components/show-more.tsx` : `PAGE_SIZE = 7` (constante dans `lib/constants.ts`) (affichage progressif côté client, utilisé sur le fil et l'activité du profil).
+- `app/u/page.tsx` + `lib/active-users.ts` : top `TOP_LIMIT` profils actifs.
+- `app/hashtag/page.tsx` : top `TOP_LIMIT` hashtags.
 
 ### 8. Pseudo et pseudos réservés
 
-- **Règles de format** : `lib/users.ts`, `normalizeHandle()`.
+- **Règles de format** : `lib/users.ts`, `normalizeHandle()`, longueurs dans `lib/constants.ts`.
   - 2-20 caractères, lettres/chiffres/underscore, normalisé en minuscules.
   - La même contrainte est dupliquée dans `lib/mentions.ts` (`mentionSearchPattern`) pour la sécurité des regex de mention.
 - **Pseudos réservés** : `lib/reserved-usernames.ts` contient la liste `RESERVED_USERNAMES` et la fonction de test utilisée côté serveur.
@@ -121,7 +115,7 @@ Si vous ajoutez une nouvelle règle de quota/unicité, ajoutez l'index correspon
 
 ## Checklist après un changement de paramètre
 
-1. Modifier la constante/fonction source.
+1. Modifier la constante dans `lib/constants.ts`.
 2. Mettre à jour les messages d'erreur et l'UI (composeur, formulaires, pages).
 3. Mettre à jour `app/conditions/page.tsx` (contrat utilisateur).
 4. Mettre à jour `README.md` si la fonctionnalité est documentée.

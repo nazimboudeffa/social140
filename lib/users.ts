@@ -3,14 +3,18 @@ import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/db";
 import { ensureIndexes } from "@/lib/indexes";
 import { isUsernameReserved } from "@/lib/reserved-usernames";
-import { charCount, MAX_BIO_LENGTH } from "@/lib/text";
+import { charCount } from "@/lib/text";
+import { HANDLE_MAX_LENGTH, HANDLE_MIN_LENGTH, MAX_BIO_LENGTH } from "./constants.ts";
 
 export function normalizeHandle(input: unknown) {
   const raw = typeof input === "string" ? input.trim() : "";
-  // lettres/chiffres/underscore, 2-20 caractères
+  // lettres/chiffres/underscore, longueur bornée par les constantes
   const handle = raw.replace(/^@+/, "");
-  if (!/^[a-zA-Z0-9_]{2,20}$/.test(handle)) {
-    throw new Error("Le pseudo doit faire 2-20 caractères (lettres, chiffres, _).");
+  const pattern = new RegExp(`^[a-zA-Z0-9_]{${HANDLE_MIN_LENGTH},${HANDLE_MAX_LENGTH}}$`);
+  if (!pattern.test(handle)) {
+    throw new Error(
+      `Le pseudo doit faire ${HANDLE_MIN_LENGTH}-${HANDLE_MAX_LENGTH} caractères (lettres, chiffres, _).`
+    );
   }
   if (isUsernameReserved(handle)) {
     throw new Error("Ce nom d'utilisateur est réservé, choisissez-en un autre.");
@@ -52,7 +56,7 @@ export async function getPublicProfileByHandleOrId(slug: string) {
   const db = await getDb();
   const raw = slug.trim().replace(/^@+/, "").toLowerCase();
 
-  if (/^[a-z0-9_]{2,20}$/.test(raw)) {
+  if (new RegExp(`^[a-z0-9_]{${HANDLE_MIN_LENGTH},${HANDLE_MAX_LENGTH}}$`).test(raw)) {
     const byHandle = await db.collection("users").findOne(
       { handle: raw },
       { projection: { name: 1, email: 1, handle: 1, bio: 1, avatarId: 1, bannerId: 1 } }

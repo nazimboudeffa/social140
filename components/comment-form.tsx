@@ -4,7 +4,8 @@ import { useState, useTransition } from "react";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { createCommentAction } from "@/actions/social";
-import { charCount, MAX_TEXT_LENGTH } from "@/lib/text";
+import { charCount } from "@/lib/text";
+import { MAX_TEXT_LENGTH } from "@/lib/constants";
 
 export function CommentForm({ postId, disabled }: { postId: string; disabled?: boolean }) {
   const [content, setContent] = useState("");

@@ -7,6 +7,7 @@ import { PostComposer } from "@/components/post-composer";
 import { PostCard } from "@/components/post-card";
 import { ProfileCommentCard } from "@/components/profile-comment-card";
 import { ShowMore } from "@/components/show-more";
+import { FEED_LIMIT } from "@/lib/constants";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +19,7 @@ export default async function HomePage() {
     getFeed(userId).catch(() => []),
     getRecentComments().catch(() => []),
   ]);
-  const feed = mergeProfileActivity(posts, comments, []).slice(0, 50);
+  const feed = mergeProfileActivity(posts, comments, []).slice(0, FEED_LIMIT);
   const signedIn = !!userId;
 
   const postingStatus = userId ? await getPostingStatus(userId) : "ok";

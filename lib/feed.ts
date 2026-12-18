@@ -5,6 +5,7 @@ import { getFollowedPosts } from "@/lib/following";
 import { hashtagSearchPattern, isValidHashtag, rankPopularHashtags } from "@/lib/hashtags";
 import { getMentionedMessages } from "@/lib/mentions";
 import type { FeedPost } from "@/lib/types";
+import { FEED_LIMIT, TOP_LIMIT } from "./constants.ts";
 
 type UserRecord = {
   _id?: unknown;
@@ -104,13 +105,13 @@ export async function getFeed(currentUserId?: string): Promise<FeedPost[]> {
     .collection("posts")
     .find({})
     .sort({ createdAt: -1 })
-    .limit(50)
+    .limit(FEED_LIMIT)
     .toArray();
 
   return hydratePosts(db, posts, currentUserId);
 }
 
-export async function getPostsByAuthor(authorId: string, currentUserId?: string, limit = 50): Promise<FeedPost[]> {
+export async function getPostsByAuthor(authorId: string, currentUserId?: string, limit = FEED_LIMIT): Promise<FeedPost[]> {
   if (!ObjectId.isValid(authorId)) return [];
 
   await ensureIndexes();
@@ -128,7 +129,7 @@ export async function getPostsByAuthor(authorId: string, currentUserId?: string,
 export async function getPostsByHashtag(
   tag: string,
   currentUserId?: string,
-  limit = 50
+  limit = FEED_LIMIT
 ): Promise<FeedPost[]> {
   if (!isValidHashtag(tag)) return [];
 
@@ -144,7 +145,7 @@ export async function getPostsByHashtag(
   return hydratePosts(db, posts, currentUserId);
 }
 
-export async function getPopularHashtags(limit = 140) {
+export async function getPopularHashtags(limit = TOP_LIMIT) {
   await ensureIndexes();
   const db = await getDb();
   const counts = await db.collection("posts").aggregate<{ _id: string; count: number }>([
@@ -197,7 +198,7 @@ export async function getProfileMentions(userId: string, currentUserId: string |
   return { posts: feedPosts, comments: profileComments };
 }
 
-export async function getCommentsByAuthor(authorId: string, limit = 50): Promise<ProfileComment[]> {
+export async function getCommentsByAuthor(authorId: string, limit = FEED_LIMIT): Promise<ProfileComment[]> {
   if (!ObjectId.isValid(authorId)) return [];
 
   await ensureIndexes();
@@ -212,7 +213,7 @@ export async function getCommentsByAuthor(authorId: string, limit = 50): Promise
   return hydrateComments(db, comments);
 }
 
-export async function getRecentComments(limit = 50): Promise<ProfileComment[]> {
+export async function getRecentComments(limit = FEED_LIMIT): Promise<ProfileComment[]> {
   await ensureIndexes();
   const db = await getDb();
   const comments = await db

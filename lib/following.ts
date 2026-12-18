@@ -1,6 +1,5 @@
 import { ObjectId, type Db } from "mongodb";
-
-export const MAX_FOLLOWING = 7;
+import { FEED_LIMIT, MAX_FOLLOWING } from "./constants.ts";
 
 type FollowingUser = {
   _id: ObjectId;
@@ -28,7 +27,7 @@ export async function getFollowedPosts(db: Db, userId: string, currentUserId?: s
   return db.collection("posts")
     .find({ authorId: { $in: followingIds } })
     .sort({ createdAt: -1 })
-    .limit(50)
+    .limit(FEED_LIMIT)
     .toArray();
 }
 

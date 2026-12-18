@@ -1,7 +1,4 @@
-export const MAX_TEXT_LENGTH = 140;
-
-/** Longueur maximale de la bio du profil, en graphèmes. */
-export const MAX_BIO_LENGTH = 140;
+import { MAX_TEXT_LENGTH } from "./constants.ts";
 
 export function charCount(text: string) {
   return [...new Intl.Segmenter("fr", { granularity: "grapheme" }).segment(text)].length;

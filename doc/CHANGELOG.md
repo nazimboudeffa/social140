@@ -25,6 +25,7 @@ Historique des changements notables de Social140. Le projet n'a pas encore de ve
 - Correction de l'empilement du menu de navigation au-dessus de l'icône d'information.
 
 ### Technique
+- Constantes du produit centralisées dans `lib/constants.ts` (limites, quotas, rétention, affichage, pseudo).
 - Suppression de `lib/config.ts` et de l'ancien réglage `MAX_FEED_POSTS` devenu inutile.
 
 ## 2026-12-17

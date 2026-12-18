@@ -1,9 +1,7 @@
 // Rétention du fil : 140 messages par utilisateur actif (30 derniers jours).
 
 import type { Db } from "mongodb";
-import { TOTAL_MESSAGE_LIMIT } from "@/lib/daily-limit";
-
-export const ACTIVE_WINDOW_DAYS = 30;
+import { ACTIVE_WINDOW_DAYS, TOTAL_MESSAGE_LIMIT } from "./constants.ts";
 
 /**
  * Nombre d'utilisateurs actifs : auteurs distincts d'un post ou d'un
