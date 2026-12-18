@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { VisualPicker } from "@/components/visual-picker";
 import { updateProfileAction } from "@/actions/profile";
-import { charCount, MAX_TEXT_LENGTH } from "@/lib/text";
+import { charCount, MAX_BIO_LENGTH } from "@/lib/text";
 import { isUsernameReserved } from "@/lib/reserved-usernames";
 import { resolveAvatar, resolveBanner } from "@/lib/profile-visuals";
 
@@ -117,8 +117,8 @@ export function ProfileForm({
         />
         <div className="flex items-center justify-between gap-3">
           <p className="text-xs text-[hsl(var(--muted-foreground))]">Texte uniquement.</p>
-          <p className={`text-xs ${bioCount > MAX_TEXT_LENGTH ? "text-red-600" : "text-[hsl(var(--muted-foreground))]"}`}>
-            {bioCount}/{MAX_TEXT_LENGTH}
+          <p className={`text-xs ${bioCount > MAX_BIO_LENGTH ? "text-red-600" : "text-[hsl(var(--muted-foreground))]"}`}>
+            {bioCount}/{MAX_BIO_LENGTH}
           </p>
         </div>
       </div>
@@ -147,7 +147,7 @@ export function ProfileForm({
         />
       </div>
 
-      <Button type="submit" disabled={isPending || bioCount > MAX_TEXT_LENGTH || handleReserved}>
+      <Button type="submit" disabled={isPending || bioCount > MAX_BIO_LENGTH || handleReserved}>
         {isPending ? "Enregistrement..." : "Enregistrer"}
       </Button>
       {error && <p className="text-sm text-red-600">{error}</p>}

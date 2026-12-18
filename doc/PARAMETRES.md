@@ -7,7 +7,7 @@ Ce document indique où modifier les principaux paramètres de Social140 (limite
 | Paramètre | Valeur actuelle | Fichier(s) principal(aux) | À mettre à jour aussi |
 |---|---:|---|---|
 | Longueur max d'un post/commentaire | 140 caractères (graphèmes) | `lib/text.ts` (`MAX_TEXT_LENGTH`) | `components/post-composer.tsx` (texte/garde-fou), `components/comment-form.tsx`, `app/conditions/page.tsx`, `README.md` |
-| Longueur max de la bio | 140 caractères (graphèmes) | `lib/users.ts` (`normalizeBio`) | `components/profile-form.tsx` (compteur utilise `MAX_TEXT_LENGTH` de `lib/text.ts`), `app/conditions/page.tsx` si mentionné |
+| Longueur max de la bio | 140 caractères (graphèmes) | `lib/text.ts` (`MAX_BIO_LENGTH`), appliquée par `lib/users.ts` (`normalizeBio`) | `components/profile-form.tsx` (compteur utilise `MAX_BIO_LENGTH`), `app/conditions/page.tsx` si mentionné |
 | Messages par jour (post ou commentaire) | 1 / jour / utilisateur | `lib/daily-limit.ts` (`DAILY_MESSAGE_LIMIT`) | `app/conditions/page.tsx`, `components/post-composer.tsx` (message), `README.md` |
 | Total max de messages présents par utilisateur | 140 (posts + commentaires) | `lib/daily-limit.ts` (`TOTAL_MESSAGE_LIMIT`) | `app/conditions/page.tsx`, `components/post-composer.tsx` (message), `lib/retention.ts` (utilise cette constante), `README.md` |
 | Nombre max d'abonnements | 7 profils | `lib/following.ts` (`MAX_FOLLOWING`) | `app/conditions/page.tsx`, `app/profile/page.tsx` (affichage), message d'erreur dans `lib/following.ts`, `README.md` |
@@ -34,16 +34,15 @@ Ce document indique où modifier les principaux paramètres de Social140 (limite
   - `components/comment-form.tsx` : compteur + désactivation.
   - `components/profile-form.tsx` : le compteur bio réutilise `MAX_TEXT_LENGTH` importé depuis `lib/text.ts` (voir point bio).
 
-> Si vous changez la limite des messages, décidez si la bio doit suivre la même valeur. Aujourd'hui la bio réutilise `MAX_TEXT_LENGTH` côté formulaire, mais sa validation serveur dans `lib/users.ts` a aussi la valeur `140` en dur.
+> La bio a sa propre constante, `MAX_BIO_LENGTH` (voir ci-dessous) : changer la limite des messages ne change pas celle de la bio.
 
 ### 2. Bio du profil
 
-- **Validation serveur** : `lib/users.ts`, fonction `normalizeBio()`.
-  - La limite est actuellement écrite en dur (`> 140`).
-  - Le comptage utilise aussi les graphèmes.
-- **UI** : `components/profile-form.tsx` utilise `MAX_TEXT_LENGTH` (`lib/text.ts`) pour le compteur/bouton.
+- **Constante** : `lib/text.ts`, `MAX_BIO_LENGTH = 140`.
+- **Validation serveur** : `lib/users.ts`, fonction `normalizeBio()`, qui utilise `MAX_BIO_LENGTH` et `charCount()` (graphèmes).
+- **UI** : `components/profile-form.tsx` utilise la même constante pour le compteur/bouton.
 
-Pour un changement propre, aligner `normalizeBio()` et la constante utilisée par le formulaire (idéalement une constante partagée dédiée).
+Le serveur et le formulaire partagent donc une seule source de vérité.
 
 ### 3. Quota quotidien (1 message par jour)
 

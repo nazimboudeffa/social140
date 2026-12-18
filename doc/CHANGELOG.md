@@ -19,6 +19,7 @@ Historique des changements notables de Social140. Le projet n'a pas encore de ve
 - Génération d'un pseudo aléatoire pour les utilisateurs sans identifiant.
 
 ### Corrigé
+- Limite de bio : constante partagée `MAX_BIO_LENGTH` (`lib/text.ts`) utilisée par le serveur et le formulaire, au lieu d'un 140 en dur côté serveur.
 - Le formulaire de commentaire est masqué pour les utilisateurs non connectés.
 - Correction de l'empilement du menu de navigation au-dessus de l'icône d'information.
 

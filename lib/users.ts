@@ -3,6 +3,7 @@ import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/db";
 import { ensureIndexes } from "@/lib/indexes";
 import { isUsernameReserved } from "@/lib/reserved-usernames";
+import { charCount, MAX_BIO_LENGTH } from "@/lib/text";
 
 export function normalizeHandle(input: unknown) {
   const raw = typeof input === "string" ? input.trim() : "";
@@ -20,8 +21,9 @@ export function normalizeHandle(input: unknown) {
 export function normalizeBio(input: unknown) {
   const raw = typeof input === "string" ? input : "";
   const bio = raw.replace(/\s+/g, " ").trim();
-  const count = [...new Intl.Segmenter("fr", { granularity: "grapheme" }).segment(bio)].length;
-  if (count > 140) throw new Error("La bio dépasse 140 caractères.");
+  if (charCount(bio) > MAX_BIO_LENGTH) {
+    throw new Error(`La bio dépasse ${MAX_BIO_LENGTH} caractères.`);
+  }
   return bio;
 }
 
