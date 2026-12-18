@@ -82,15 +82,6 @@ export default function AboutPage() {
               <Link href="/conditions" className="underline">
                 Conditions d’utilisation
               </Link>
-              <a
-                href="https://github.com/nazimboudeffa/social140"
-                className="underline"
-              >
-                Code source sur GitHub
-              </a>
-              <a href="https://codewithadu.de/#soutien" className="underline">
-                Soutenir mes projets
-              </a>
             </p>
           </CardContent>
         </Card>
