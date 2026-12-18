@@ -80,6 +80,14 @@ export default function ConditionsPage() {
             </section>
 
             <section className="space-y-1">
+              <h2 className="font-semibold">Nombre de messages</h2>
+              <p>
+                Chaque utilisateur ne peut publier qu'un nombre limité de messages (posts et commentaires) en tout.
+                Cette limite est de 140 messages par utilisateur.
+              </p>
+            </section>
+
+            <section className="space-y-1">
               <h2 className="font-semibold">Contenus autorisés</h2>
               <p>
                 Vous vous engagez à publier des contenus licites et respectueux : pas de harcèlement,

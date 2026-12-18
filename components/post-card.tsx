@@ -102,7 +102,7 @@ export function PostCard({
             <CommentForm postId={post.id} disabled={!canCommentToday} />
             {!canCommentToday && (
               <p className="mt-2 text-xs text-amber-700">
-                Vous avez déjà utilisé votre message du jour (post ou commentaire).
+                Vous avez déjà utilisé votre message du jour ou atteint la limite de 140 messages.
               </p>
             )}
           </div>

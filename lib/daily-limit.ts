@@ -3,7 +3,25 @@ import { getDb } from "@/lib/db";
 
 export const DAILY_MESSAGE_LIMIT = 1;
 
+export const TOTAL_MESSAGE_LIMIT = 140;
+
 const COLLECTION = "dailyMessages";
+
+export class TotalLimitError extends Error {
+  constructor() {
+    super(`Vous avez atteint la limite de ${TOTAL_MESSAGE_LIMIT} messages (posts et commentaires confondus).`);
+    this.name = "TotalLimitError";
+  }
+}
+
+/** Vrai si l'utilisateur a atteint le quota total de posts + commentaires. */
+export async function hasReachedTotalLimit(db: Db, userId: string) {
+  const [posts, comments] = await Promise.all([
+    db.collection("posts").countDocuments({ authorId: userId }),
+    db.collection("comments").countDocuments({ authorId: userId }),
+  ]);
+  return posts + comments >= TOTAL_MESSAGE_LIMIT;
+}
 
 export class DailyLimitError extends Error {
   constructor() {
@@ -55,6 +73,9 @@ export async function hasUsedDailyMessage(db: Db, userId: string, now = new Date
  * { userId, day } empêche deux publications concurrentes le même jour.
  */
 export async function reserveDailyMessage(db: Db, userId: string, now = new Date()) {
+  if (await hasReachedTotalLimit(db, userId)) {
+    throw new TotalLimitError();
+  }
   if (await hasUsedDailyMessage(db, userId, now)) {
     throw new DailyLimitError();
   }
@@ -79,6 +100,7 @@ export async function releaseDailyMessage(db: Db, userId: string, day: string) {
 export async function canUserPostToday(userId: string) {
   try {
     const db = await getDb();
+    if (await hasReachedTotalLimit(db, userId)) return false;
     return !(await hasUsedDailyMessage(db, userId));
   } catch {
     return true;

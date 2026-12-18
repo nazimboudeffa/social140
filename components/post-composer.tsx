@@ -32,7 +32,7 @@ export function PostComposer({ disabled = false }: { disabled?: boolean }) {
     >
       {disabled && (
         <p className="text-sm text-amber-700">
-          Vous avez déjà publié votre message du jour, post ou commentaire. Réessayez demain à minuit UTC.
+          Vous ne pouvez pas publier pour le moment : 1 message par jour (réinitialisé à minuit UTC) et 140 messages au total (posts et commentaires).
         </p>
       )}
       <Textarea
