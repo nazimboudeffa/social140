@@ -130,12 +130,6 @@ export default function ConditionsPage() {
                 appartenant à autrui.
               </p>
             </section>
-
-            <p className="pt-2 text-xs text-[hsl(var(--muted-foreground))]">
-              <Link href="/" className="underline">
-                Retour au fil
-              </Link>
-            </p>
           </CardContent>
         </Card>
       </main>

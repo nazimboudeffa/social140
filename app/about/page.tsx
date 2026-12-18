@@ -76,9 +76,6 @@ export default function AboutPage() {
             </section>
 
             <p className="flex flex-wrap gap-x-4 gap-y-1 pt-2 text-xs text-[hsl(var(--muted-foreground))]">
-              <Link href="/" className="underline">
-                Retour au fil
-              </Link>
               <Link href="/conditions" className="underline">
                 Conditions d’utilisation
               </Link>
