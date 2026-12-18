@@ -13,7 +13,7 @@ export async function Header() {
   };
 
   return (
-    <header className="border-b bg-white/90 backdrop-blur">
+    <header className="relative z-20 border-b bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-2xl items-center justify-between gap-4 px-4 py-4">
         <Link href="/" className="text-lg font-bold tracking-tight">
           Social140
