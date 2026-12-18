@@ -46,14 +46,17 @@ export function PostCard({
               profileHref={`/u/${encodeURIComponent(post.author.handle || post.author.id)}`}
               className="truncate text-sm font-semibold"
             />
+            <time className="shrink-0 text-[11px] text-[hsl(var(--muted-foreground))]">
+              {formatDate(post.createdAt)}
+            </time>
           </div>
           <div className="flex shrink-0 items-center gap-1">
-            <time className="text-xs text-[hsl(var(--muted-foreground))]">{formatDate(post.createdAt)}</time>
             {isPostAuthor && (
               <DeleteButton
                 action={deletePostAction}
                 fieldName="postId"
                 id={post.id}
+                label=""
                 confirmMessage="Supprimer ce message ?"
               />
             )}
