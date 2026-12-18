@@ -60,8 +60,8 @@ export default function AboutPage() {
             <section className="space-y-2">
               <h2 className="font-semibold">Une expérience personnelle</h2>
               <p>
-                Social140 est une expérience personnelle, développée et
-                hébergée par Nazim, sans publicité et sans algorithme de
+                Social140 est une expérience personnelle, développée en open source et
+                hébergée sur un VPS OVH avec le PaaS DokPloy, sans publicité et sans algorithme de
                 recommandation. Le code est public sur GitHub, paramètres et
                 feuille de route compris.
               </p>
