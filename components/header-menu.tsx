@@ -74,9 +74,9 @@ export function HeaderMenu({
               Mon réseau
             </Button>
           </Link>
-          <Link href="/conditions" onClick={() => setOpen(false)}>
+          <Link href="/about" onClick={() => setOpen(false)}>
             <Button variant="ghost" size="sm" className="w-full justify-start">
-              Conditions
+              À propos
             </Button>
           </Link>
           <form
