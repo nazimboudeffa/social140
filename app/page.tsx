@@ -62,7 +62,6 @@ export default async function HomePage() {
                 <ProfileCommentCard
                   key={`comment-${item.id}`}
                   comment={item}
-                  showAuthor
                   canDelete={signedIn && userId === item.author.id}
                 />
               )

@@ -49,7 +49,7 @@ export async function ProfileActivity({
                 currentUserId={currentUserId}
               />
             ) : (
-              <ProfileCommentCard key={`comment-${item.id}`} comment={item} canDelete={canDelete} showAuthor />
+              <ProfileCommentCard key={`comment-${item.id}`} comment={item} canDelete={canDelete} />
             )
           )}
         </ShowMore>
