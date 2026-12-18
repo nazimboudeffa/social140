@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto";
 import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/db";
 import { ensureIndexes } from "@/lib/indexes";
@@ -65,6 +66,43 @@ export async function getPublicProfileByHandleOrId(slug: string) {
   }
 
   return null;
+}
+
+const HANDLE_ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789";
+
+export function generateRandomHandle() {
+  let suffix = "";
+  for (let i = 0; i < 6; i++) suffix += HANDLE_ALPHABET[randomInt(HANDLE_ALPHABET.length)];
+  return `user_${suffix}`;
+}
+
+/** Attribue un pseudo aléatoire unique (lettres + chiffres) à un utilisateur qui n'en a pas encore. */
+export async function ensureUserHandle(userId: string): Promise<string | undefined> {
+  if (!ObjectId.isValid(userId)) return undefined;
+  await ensureIndexes();
+  const db = await getDb();
+  const users = db.collection("users");
+  const _id = new ObjectId(userId);
+
+  for (let attempt = 0; attempt < 10; attempt++) {
+    const existing = await users.findOne({ _id }, { projection: { handle: 1 } });
+    if (!existing) return undefined;
+    if (existing.handle) return existing.handle as string;
+
+    const handle = generateRandomHandle();
+    if (isUsernameReserved(handle)) continue;
+    try {
+      const result = await users.updateOne(
+        { _id, handle: { $exists: false } },
+        { $set: { handle, name: handle } }
+      );
+      if (result.modifiedCount === 1) return handle;
+    } catch (error) {
+      // 11000 = pseudo déjà pris (index unique) : on retente avec un autre tirage.
+      if ((error as { code?: number }).code !== 11000) throw error;
+    }
+  }
+  return undefined;
 }
 
 export async function updateUserProfile(

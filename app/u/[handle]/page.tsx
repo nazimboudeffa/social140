@@ -28,7 +28,11 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
     ? (await getFollowingIds(await getDb(), currentUserId)).includes(userId)
     : false;
 
-  const displayHandle = (user.handle as string | undefined) || "profil";
+  const displayHandle =
+    (user.handle as string | undefined) ||
+    (user.name as string | undefined) ||
+    ((user.email as string | undefined)?.split("@")[0] ?? "") ||
+    "profil";
   const bio = (user.bio as string | undefined) || "";
 
   const seasonThemeId = getCurrentTheme().id;
