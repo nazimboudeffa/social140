@@ -23,6 +23,7 @@ Mini réseau social **texte uniquement** (140 caractères max), avec commentaire
 - Supprimer ses propres messages et commentaires (sans les modifier)
 - Limite à **1 message par jour et par utilisateur** (post ou commentaire confondus)
 - Conditions d’utilisation consultables sur `/conditions`
+- Page À propos consultable sur `/about`, avec un contenu provisoire
 
 ## Prérequis
 

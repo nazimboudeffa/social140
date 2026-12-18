@@ -19,16 +19,21 @@ export async function Header() {
           Social140
         </Link>
 
-        {user ? (
-          <HeaderMenu
-            logoutAction={logoutAction}
-            profileHref={user.id ? `/u/${encodeURIComponent(user.handle || user.id)}` : undefined}
-          />
-        ) : (
-          <Link href="/login">
-            <Button size="sm">Se connecter</Button>
+        <div className="flex items-center gap-4">
+          <Link href="/about" className="text-sm font-medium hover:underline">
+            À propos
           </Link>
-        )}
+          {user ? (
+            <HeaderMenu
+              logoutAction={logoutAction}
+              profileHref={user.id ? `/u/${encodeURIComponent(user.handle || user.id)}` : undefined}
+            />
+          ) : (
+            <Link href="/login">
+              <Button size="sm">Se connecter</Button>
+            </Link>
+          )}
+        </div>
       </div>
     </header>
   );
