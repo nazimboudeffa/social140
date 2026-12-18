@@ -1,0 +1,51 @@
+# Changelog
+
+Historique des changements notables de Social140. Le projet n'a pas encore de version publiée ; les entrées sont regroupées par date à partir de l'historique Git.
+
+## 2026-12-18
+
+### Ajouté
+- Page des personnes actives et affichage des mentions de pseudo sur le profil concerné (`@pseudo`) dans les posts/commentaires récents conservés.
+- Pages hashtags : consultation des messages par hashtag (`/hashtag/[tag]`) et classement des hashtags populaires (`/hashtag`).
+- Limite totale de 140 messages par utilisateur (posts et commentaires confondus), avec distinction claire entre limite quotidienne et limite totale dans l'interface.
+- Affichage des commentaires comme cartes séparées dans le fil et sur les profils.
+- Rétention du fil : capacité de 140 messages par utilisateur actif (activité sur les 30 derniers jours), avec suppression des messages les plus anciens au-delà du plafond.
+
+### Modifié
+- Mise à jour des conditions d'utilisation pour refléter les règles de quota, de rétention et de visibilité.
+- Affichage de la raison de blocage de publication sur sa propre ligne dans le composeur.
+- Le bouton de suppression d'un commentaire est déplacé dans l'en-tête de la carte.
+- Date du post affichée à côté du nom d'utilisateur ; bouton de suppression en icône seule.
+- Génération d'un pseudo aléatoire pour les utilisateurs sans identifiant.
+
+### Corrigé
+- Le formulaire de commentaire est masqué pour les utilisateurs non connectés.
+- Correction de l'empilement du menu de navigation au-dessus de l'icône d'information.
+
+### Technique
+- Suppression de `lib/config.ts` et de l'ancien réglage `MAX_FEED_POSTS` devenu inutile.
+
+## 2026-12-17
+
+### Ajouté
+- Abonnements à des profils (jusqu'à 7), avec gestion depuis la modification du profil et affichage privé des messages des abonnements sur son propre profil.
+- Activité de profil regroupée chronologiquement (messages et commentaires).
+- Sélection d'avatar et de bannière prédéfinis, organisés par thèmes (`default`, `cats`, `seasons`) avec option automatique selon la saison.
+- Pseudos réservés interdits (contrôle côté client et serveur).
+- Suppression par l'auteur de ses propres messages et commentaires.
+- Affichage des posts et commentaires créés sur les profils publics.
+- Page des conditions d'utilisation (`/conditions`) et règle « 1 message par jour » (post ou commentaire, remise à zéro à minuit UTC).
+- Icône pouce pour les likes (remplacement du cœur).
+- Menu burger en en-tête pour les utilisateurs connectés.
+
+### Modifié
+- Simplification du choix d'avatar/bannière et amélioration de la sélection visuelle.
+- Les comptes ne sont pas supprimables depuis l'application.
+
+### Corrigé
+- Liens de profil dans le menu d'en-tête.
+
+## 2026-12-15
+
+### Modifié
+- Nettoyage des libellés liés à l'IA et du type utilisateur.
