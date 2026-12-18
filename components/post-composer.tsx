@@ -44,9 +44,10 @@ export function PostComposer({ limit }: { limit?: "daily-limit" | "total-limit" 
           >
             <Info className="h-4 w-4" />
           </Link>
+          <br />
           {limit === "total-limit"
-            ? "(limite de 140 messages au total atteinte)."
-            : "(limite de1 message par jour, réinitialisé à minuit UTC)."}
+            ? "Limite de 140 messages au total atteinte."
+            : "Limite de 1 message par jour, réinitialisé à minuit UTC."}
         </p>
       )}
       <Textarea
