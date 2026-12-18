@@ -40,8 +40,8 @@ export function PostCard({
   return (
     <Card id={`post-${post.id}`} className="scroll-mt-4">
       <CardHeader className="space-y-2">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-2">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-2">
             <AuthorName
               name={post.author.name}
               profileHref={`/u/${encodeURIComponent(post.author.handle || post.author.id)}`}

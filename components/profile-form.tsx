@@ -68,15 +68,15 @@ export function ProfileForm({
       <div className="space-y-2">
         <p className="text-sm font-medium">Aperçu</p>
         <div className="overflow-hidden rounded-lg border">
-          <div className="h-20" style={previewStyle(banner.src)} role="img" aria-label={`Bannière ${banner.label}`} />
+          <div className="h-20 sm:h-24" style={previewStyle(banner.src)} role="img" aria-label={`Bannière ${banner.label}`} />
           <div className="flex items-center gap-3 px-3 pb-3">
             <div
-              className="-mt-6 h-14 w-14 shrink-0 rounded-full border-4 border-white"
+              className="-mt-6 h-12 w-12 shrink-0 rounded-full border-4 border-white sm:h-14 sm:w-14"
               style={previewStyle(avatar.src)}
               role="img"
               aria-label={`Avatar ${avatar.label}`}
             />
-            <p className="truncate text-sm font-semibold">@{handle.replace(/^@+/, "") || "vous"}</p>
+            <p className="min-w-0 truncate text-sm font-semibold">@{handle.replace(/^@+/, "") || "vous"}</p>
           </div>
         </div>
       </div>
@@ -116,9 +116,9 @@ export function ProfileForm({
           placeholder="Quelques mots sur vous (texte seulement)"
           className="min-h-[90px]"
         />
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <p className="text-xs text-[hsl(var(--muted-foreground))]">Texte uniquement.</p>
-          <p className={`text-xs ${bioCount > MAX_BIO_LENGTH ? "text-red-600" : "text-[hsl(var(--muted-foreground))]"}`}>
+          <p className={`ml-auto text-xs ${bioCount > MAX_BIO_LENGTH ? "text-red-600" : "text-[hsl(var(--muted-foreground))]"}`}>
             {bioCount}/{MAX_BIO_LENGTH}
           </p>
         </div>

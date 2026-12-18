@@ -35,7 +35,7 @@ export default async function ProfilePage() {
       <main className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-6">
         <Card>
           <CardHeader>
-            <h1 className="text-lg font-semibold">
+            <h1 className="break-all text-lg font-semibold sm:break-normal">
               {user?.email || session.user?.email || ""}
             </h1>
             <p className="text-sm text-[hsl(var(--muted-foreground))]">
@@ -59,18 +59,20 @@ export default async function ProfilePage() {
               ) : (
                 <ul className="space-y-3">
                   {following.map((profile) => (
-                    <li key={profile.id} className="flex items-center justify-between gap-3">
+                    <li key={profile.id} className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
                       {profile.available ? (
                         <Link
                           href={`/u/${encodeURIComponent(profile.handle || profile.id)}`}
-                          className="truncate text-sm font-medium hover:underline"
+                          className="min-w-0 flex-1 truncate text-sm font-medium hover:underline"
                         >
                           @{profile.name}
                         </Link>
                       ) : (
-                        <span className="text-sm text-[hsl(var(--muted-foreground))]">{profile.name}</span>
+                        <span className="min-w-0 flex-1 truncate text-sm text-[hsl(var(--muted-foreground))]">{profile.name}</span>
                       )}
-                      <FollowButton userId={profile.id} following />
+                      <div className="shrink-0">
+                        <FollowButton userId={profile.id} following />
+                      </div>
                     </li>
                   ))}
                 </ul>

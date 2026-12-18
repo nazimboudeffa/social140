@@ -16,8 +16,8 @@ export function ProfileCommentCard({
   return (
     <Card id={`comment-${comment.id}`} className="scroll-mt-4">
       <CardContent className="space-y-2 pt-5">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-2">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-2">
             <Link
               href={`/u/${encodeURIComponent(comment.author.handle || comment.author.id)}`}
               className="truncate text-sm font-semibold hover:underline"
@@ -29,13 +29,15 @@ export function ProfileCommentCard({
             </time>
           </div>
           {canDelete && (
-            <DeleteButton
-              action={deleteCommentAction}
-              fieldName="commentId"
-              id={comment.id}
-              label=""
-              confirmMessage="Supprimer ce commentaire ?"
-            />
+            <div className="shrink-0">
+              <DeleteButton
+                action={deleteCommentAction}
+                fieldName="commentId"
+                id={comment.id}
+                label=""
+                confirmMessage="Supprimer ce commentaire ?"
+              />
+            </div>
           )}
         </div>
 

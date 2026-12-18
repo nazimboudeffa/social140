@@ -37,7 +37,7 @@ export function VisualPicker({
   seasonThemeId: string;
 }) {
   const inputName = kind === "avatar" ? "avatarId" : "bannerId";
-  const shape = kind === "avatar" ? "h-16 w-16 rounded-full" : "h-16 w-28 rounded-lg";
+  const shape = kind === "avatar" ? "h-14 w-14 rounded-full sm:h-16 sm:w-16" : "h-14 w-full max-w-28 rounded-lg sm:h-16";
   const seasonTheme = VISUAL_THEMES.find((theme) => theme.id === seasonThemeId) ?? VISUAL_THEMES[0];
   const autoPreview =
     kind === "avatar"
