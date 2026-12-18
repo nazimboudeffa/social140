@@ -2,6 +2,7 @@ import { ObjectId, type Db } from "mongodb";
 import { getDb } from "@/lib/db";
 import { ensureIndexes } from "@/lib/indexes";
 import { getFollowedPosts } from "@/lib/following";
+import { hashtagSearchPattern, isValidHashtag } from "@/lib/hashtags";
 import type { FeedPost } from "@/lib/types";
 
 type UserRecord = {
@@ -116,6 +117,25 @@ export async function getPostsByAuthor(authorId: string, currentUserId?: string,
   const posts = await db
     .collection("posts")
     .find({ authorId })
+    .sort({ createdAt: -1 })
+    .limit(limit)
+    .toArray();
+
+  return hydratePosts(db, posts, currentUserId);
+}
+
+export async function getPostsByHashtag(
+  tag: string,
+  currentUserId?: string,
+  limit = 50
+): Promise<FeedPost[]> {
+  if (!isValidHashtag(tag)) return [];
+
+  await ensureIndexes();
+  const db = await getDb();
+  const posts = await db
+    .collection("posts")
+    .find({ content: { $regex: hashtagSearchPattern(tag) } })
     .sort({ createdAt: -1 })
     .limit(limit)
     .toArray();

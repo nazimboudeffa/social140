@@ -6,6 +6,7 @@ import { DeleteButton } from "@/components/delete-button";
 import { deletePostAction } from "@/actions/social";
 import { formatDate } from "@/lib/utils";
 import type { FeedPost } from "@/lib/types";
+import { HashtagText } from "@/components/hashtag-text";
 
 function AuthorName({
   name,
@@ -64,7 +65,9 @@ export function PostCard({
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
-        <p className="whitespace-pre-wrap break-words text-[15px] leading-6">{post.content}</p>
+        <p className="whitespace-pre-wrap break-words text-[15px] leading-6">
+          <HashtagText content={post.content} />
+        </p>
 
         {canInteract ? (
           <div className="pt-1">

@@ -4,6 +4,7 @@ import { DeleteButton } from "@/components/delete-button";
 import { deleteCommentAction } from "@/actions/social";
 import { formatDate } from "@/lib/utils";
 import type { ProfileComment } from "@/lib/feed";
+import { HashtagText } from "@/components/hashtag-text";
 
 export function ProfileCommentCard({
   comment,
@@ -60,7 +61,9 @@ export function ProfileCommentCard({
           </p>
         )}
 
-        <p className="whitespace-pre-wrap break-words text-sm">{comment.content}</p>
+        <p className="whitespace-pre-wrap break-words text-sm">
+          <HashtagText content={comment.content} />
+        </p>
       </CardContent>
     </Card>
   );
