@@ -8,7 +8,8 @@ import { ProfileActivity } from "@/components/profile-activity";
 import { FollowButton } from "@/components/follow-button";
 import { canUserPostToday } from "@/lib/daily-limit";
 import { getDb } from "@/lib/db";
-import { getFollowingIds } from "@/lib/following";
+import { getFollowedProfiles, getFollowingIds } from "@/lib/following";
+import { MAX_FOLLOWING } from "@/lib/constants";
 import { getCurrentTheme, resolveAvatar, resolveBanner } from "@/lib/profile-visuals";
 import { getPublicProfileByHandleOrId } from "@/lib/users";
 
@@ -23,10 +24,14 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
   const currentUserId = session?.user?.id;
   const userId = (user as any)._id?.toString() ?? "";
   const isOwnProfile = currentUserId === userId;
-  const canCommentToday = currentUserId ? await canUserPostToday(currentUserId) : false;
-  const isFollowing = currentUserId && !isOwnProfile
-    ? (await getFollowingIds(await getDb(), currentUserId)).includes(userId)
-    : false;
+  const db = await getDb();
+  const [canCommentToday, isFollowing, following] = await Promise.all([
+    currentUserId ? canUserPostToday(currentUserId) : Promise.resolve(false),
+    currentUserId && !isOwnProfile
+      ? getFollowingIds(db, currentUserId).then((ids) => ids.includes(userId))
+      : Promise.resolve(false),
+    getFollowedProfiles(db, userId),
+  ]);
 
   const displayHandle =
     (user.handle as string | undefined) ||
@@ -84,12 +89,42 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
               )}
             </div>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-5">
             {bio ? (
               <p className="whitespace-pre-wrap break-words text-sm leading-6">{bio}</p>
             ) : (
               <p className="text-sm text-[hsl(var(--muted-foreground))]">Aucune bio pour le moment.</p>
             )}
+
+            <section className="space-y-3 border-t pt-4">
+              <h2 className="text-sm font-semibold">
+                Abonnements ({following.length}/{MAX_FOLLOWING})
+              </h2>
+              {following.length === 0 ? (
+                <p className="text-sm text-[hsl(var(--muted-foreground))]">
+                  Aucun abonnement pour le moment.
+                </p>
+              ) : (
+                <ul className="flex flex-wrap gap-x-3 gap-y-2">
+                  {following.map((profile) => (
+                    <li key={profile.id}>
+                      {profile.available ? (
+                        <Link
+                          href={`/u/${encodeURIComponent(profile.handle || profile.id)}`}
+                          className="text-sm font-medium text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:underline"
+                        >
+                          @{profile.name}
+                        </Link>
+                      ) : (
+                        <span className="text-sm text-[hsl(var(--muted-foreground))]">
+                          {profile.name}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
           </CardContent>
         </Card>
 
