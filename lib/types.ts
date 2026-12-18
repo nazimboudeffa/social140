@@ -33,10 +33,4 @@ export type FeedPost = {
   };
   likesCount: number;
   likedByMe: boolean;
-  comments: {
-    id: string;
-    content: string;
-    createdAt: string;
-    author: { id: string; name: string; handle?: string };
-  }[];
 };

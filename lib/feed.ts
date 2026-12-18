@@ -15,6 +15,7 @@ export type ProfileComment = {
   id: string;
   content: string;
   createdAt: string;
+  author: { id: string; name: string; handle?: string };
   post: {
     id: string;
     content: string;
@@ -38,14 +39,7 @@ async function hydratePosts(db: Db, posts: any[], currentUserId?: string): Promi
   const postIds = posts.map((p) => p._id as ObjectId);
   const authorIds = Array.from(new Set(posts.map((p) => String(p.authorId))));
 
-  const comments = await db
-    .collection("comments")
-    .find({ postId: { $in: postIds } })
-    .sort({ createdAt: 1 })
-    .toArray();
-
-  const allAuthorIds = Array.from(new Set([...authorIds, ...comments.map((c) => String(c.authorId))]));
-  const authorObjectIds = allAuthorIds.filter(ObjectId.isValid).map((id) => new ObjectId(id));
+  const authorObjectIds = authorIds.filter(ObjectId.isValid).map((id) => new ObjectId(id));
 
   const [users, likeCounts, myLikes] = await Promise.all([
     authorObjectIds.length > 0
@@ -82,29 +76,8 @@ async function hydratePosts(db: Db, posts: any[], currentUserId?: string): Promi
 
   const likedSet = new Set((myLikes as any[]).map((l) => String(l.postId)));
 
-  const commentsByPost = new Map<string, any[]>();
-  for (const c of comments as any[]) {
-    const key = String(c.postId);
-    const arr = commentsByPost.get(key) ?? [];
-    arr.push(c);
-    commentsByPost.set(key, arr);
-  }
-
   return posts.map((p: any) => {
     const author = usersById.get(String(p.authorId));
-    const postComments = (commentsByPost.get(String(p._id)) ?? []).map((c: any) => {
-      const ca = usersById.get(String(c.authorId));
-      return {
-        id: String(c._id),
-        content: String(c.content),
-        createdAt: new Date(c.createdAt).toISOString(),
-        author: {
-          id: String(c.authorId),
-          name: displayName(ca),
-          handle: ca?.handle,
-        },
-      };
-    });
 
     return {
       id: String(p._id),
@@ -117,7 +90,6 @@ async function hydratePosts(db: Db, posts: any[], currentUserId?: string): Promi
       },
       likesCount: likeCountByPost.get(String(p._id)) ?? 0,
       likedByMe: likedSet.has(String(p._id)),
-      comments: postComments,
     };
   });
 }
@@ -172,6 +144,23 @@ export async function getCommentsByAuthor(authorId: string, limit = 50): Promise
     .limit(limit)
     .toArray();
 
+  return hydrateComments(db, comments);
+}
+
+export async function getRecentComments(limit = 50): Promise<ProfileComment[]> {
+  await ensureIndexes();
+  const db = await getDb();
+  const comments = await db
+    .collection("comments")
+    .find({})
+    .sort({ createdAt: -1 })
+    .limit(limit)
+    .toArray();
+
+  return hydrateComments(db, comments);
+}
+
+async function hydrateComments(db: Db, comments: any[]): Promise<ProfileComment[]> {
   if (comments.length === 0) return [];
 
   const postIds = Array.from(new Set(comments.map((c) => String(c.postId))))
@@ -186,7 +175,9 @@ export async function getCommentsByAuthor(authorId: string, limit = 50): Promise
         .toArray()
     : [];
 
-  const authorObjectIds = Array.from(new Set(posts.map((p) => String(p.authorId))))
+  const authorObjectIds = Array.from(
+    new Set([...posts.map((p) => String(p.authorId)), ...comments.map((c) => String(c.authorId))])
+  )
     .filter(ObjectId.isValid)
     .map((id) => new ObjectId(id));
 
@@ -209,11 +200,17 @@ export async function getCommentsByAuthor(authorId: string, limit = 50): Promise
   return comments.map((c: any) => {
     const post = postsById.get(String(c.postId));
     const postAuthor = post ? usersById.get(String(post.authorId)) : undefined;
+    const commentAuthor = usersById.get(String(c.authorId));
 
     return {
       id: String(c._id),
       content: String(c.content),
       createdAt: new Date(c.createdAt).toISOString(),
+      author: {
+        id: String(c.authorId),
+        name: displayName(commentAuthor),
+        handle: commentAuthor?.handle,
+      },
       post: post
         ? {
             id: String(post._id),

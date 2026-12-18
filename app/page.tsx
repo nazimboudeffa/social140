@@ -1,9 +1,11 @@
 import { auth } from "@/auth";
-import { getFeed } from "@/lib/feed";
+import { getFeed, getRecentComments } from "@/lib/feed";
+import { mergeProfileActivity } from "@/lib/profile-activity";
 import { canUserPostToday } from "@/lib/daily-limit";
 import { Header } from "@/components/header";
 import { PostComposer } from "@/components/post-composer";
 import { PostCard } from "@/components/post-card";
+import { ProfileCommentCard } from "@/components/profile-comment-card";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +13,11 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   const session = await auth();
   const userId = session?.user?.id;
-  const posts = await getFeed(userId).catch(() => []);
+  const [posts, comments] = await Promise.all([
+    getFeed(userId).catch(() => []),
+    getRecentComments().catch(() => []),
+  ]);
+  const feed = mergeProfileActivity(posts, comments, []).slice(0, 50);
   const signedIn = !!userId;
 
   const canPostToday = userId ? await canUserPostToday(userId) : false;
@@ -36,22 +42,31 @@ export default async function HomePage() {
         </Card>
 
         <div className="space-y-4">
-          {posts.length === 0 ? (
+          {feed.length === 0 ? (
             <Card>
               <CardContent className="p-6 text-sm text-[hsl(var(--muted-foreground))]">
                 Aucun message pour le moment. Soyez le premier à publier.
               </CardContent>
             </Card>
           ) : (
-            posts.map((post) => (
-              <PostCard
-                key={post.id}
-                post={post}
-                canInteract={signedIn}
-                canCommentToday={canPostToday}
-                currentUserId={userId}
-              />
-            ))
+            feed.map(({ kind, item }) =>
+              kind === "post" ? (
+                <PostCard
+                  key={`post-${item.id}`}
+                  post={item}
+                  canInteract={signedIn}
+                  canCommentToday={canPostToday}
+                  currentUserId={userId}
+                />
+              ) : (
+                <ProfileCommentCard
+                  key={`comment-${item.id}`}
+                  comment={item}
+                  showAuthor
+                  canDelete={signedIn && userId === item.author.id}
+                />
+              )
+            )
           )}
         </div>
       </main>

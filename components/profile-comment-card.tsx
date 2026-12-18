@@ -8,13 +8,28 @@ import type { ProfileComment } from "@/lib/feed";
 export function ProfileCommentCard({
   comment,
   canDelete = false,
+  showAuthor = false,
 }: {
   comment: ProfileComment;
   canDelete?: boolean;
+  showAuthor?: boolean;
 }) {
   return (
-    <Card>
+    <Card id={`comment-${comment.id}`} className="scroll-mt-4">
       <CardContent className="space-y-2 pt-5">
+        {showAuthor && (
+          <div className="flex items-center gap-2">
+            <Link
+              href={`/u/${encodeURIComponent(comment.author.handle || comment.author.id)}`}
+              className="truncate text-sm font-semibold hover:underline"
+            >
+              @{comment.author.name}
+            </Link>
+            <time className="shrink-0 text-[11px] text-[hsl(var(--muted-foreground))]">
+              {formatDate(comment.createdAt)}
+            </time>
+          </div>
+        )}
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs text-[hsl(var(--muted-foreground))]">
             {comment.post ? (
@@ -31,9 +46,11 @@ export function ProfileCommentCard({
               "Commentaire sur un post supprimé"
             )}
           </span>
-          <time className="shrink-0 text-xs text-[hsl(var(--muted-foreground))]">
-            {formatDate(comment.createdAt)}
-          </time>
+          {!showAuthor && (
+            <time className="shrink-0 text-xs text-[hsl(var(--muted-foreground))]">
+              {formatDate(comment.createdAt)}
+            </time>
+          )}
         </div>
 
         {comment.post && (

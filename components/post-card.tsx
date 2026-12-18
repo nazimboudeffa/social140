@@ -3,7 +3,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { LikeButton } from "@/components/like-button";
 import { CommentForm } from "@/components/comment-form";
 import { DeleteButton } from "@/components/delete-button";
-import { deleteCommentAction, deletePostAction } from "@/actions/social";
+import { deletePostAction } from "@/actions/social";
 import { formatDate } from "@/lib/utils";
 import type { FeedPost } from "@/lib/types";
 
@@ -66,43 +66,12 @@ export function PostCard({
       <CardContent className="space-y-4">
         <p className="whitespace-pre-wrap break-words text-[15px] leading-6">{post.content}</p>
 
-        {post.comments.length > 0 && (
-          <div className="space-y-3 rounded-lg bg-[hsl(var(--muted))] p-3">
-            {post.comments.map((comment) => (
-              <div key={comment.id} className="space-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <AuthorName
-                      name={comment.author.name}
-                      profileHref={`/u/${encodeURIComponent(comment.author.handle || comment.author.id)}`}
-                      className="text-xs font-medium"
-                    />
-                    <span className="text-[11px] text-[hsl(var(--muted-foreground))]">
-                      {formatDate(comment.createdAt)}
-                    </span>
-                  </div>
-                  {currentUserId === comment.author.id && (
-                    <DeleteButton
-                      action={deleteCommentAction}
-                      fieldName="commentId"
-                      id={comment.id}
-                      label=""
-                      confirmMessage="Supprimer ce commentaire ?"
-                    />
-                  )}
-                </div>
-                <p className="whitespace-pre-wrap break-words text-sm">{comment.content}</p>
-              </div>
-            ))}
-          </div>
-        )}
-
         {canInteract ? (
           <div className="pt-1">
             <CommentForm postId={post.id} disabled={!canCommentToday} />
             {!canCommentToday && (
               <p className="mt-2 text-xs text-amber-700">
-                Vous avez déjà utilisé votre message du jour ou atteint la limite de 140 messages.
+                Vous avez dÃ©jÃ  utilisÃ© votre message du jour ou atteint la limite de 140 messages.
               </p>
             )}
           </div>
