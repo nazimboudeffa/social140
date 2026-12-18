@@ -3,7 +3,8 @@
 import { isValidElement, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 
-const PAGE_SIZE = 10;
+/** Nombre d'éléments affichés à la fois, comme le nombre de profils suivis. */
+export const PAGE_SIZE = 7;
 
 export function ShowMore({ children, label }: { children: ReactNode[]; label: string }) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);

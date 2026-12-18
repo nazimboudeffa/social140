@@ -6,6 +6,7 @@ import { Header } from "@/components/header";
 import { PostComposer } from "@/components/post-composer";
 import { PostCard } from "@/components/post-card";
 import { ProfileCommentCard } from "@/components/profile-comment-card";
+import { ShowMore } from "@/components/show-more";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 export const dynamic = "force-dynamic";
@@ -50,23 +51,25 @@ export default async function HomePage() {
               </CardContent>
             </Card>
           ) : (
-            feed.map(({ kind, item }) =>
-              kind === "post" ? (
-                <PostCard
-                  key={`post-${item.id}`}
-                  post={item}
-                  canInteract={signedIn}
-                  canCommentToday={canPostToday}
-                  currentUserId={userId}
-                />
-              ) : (
-                <ProfileCommentCard
-                  key={`comment-${item.id}`}
-                  comment={item}
-                  canDelete={signedIn && userId === item.author.id}
-                />
-              )
-            )
+            <ShowMore label="messages du fil">
+              {feed.map(({ kind, item }) =>
+                kind === "post" ? (
+                  <PostCard
+                    key={`post-${item.id}`}
+                    post={item}
+                    canInteract={signedIn}
+                    canCommentToday={canPostToday}
+                    currentUserId={userId}
+                  />
+                ) : (
+                  <ProfileCommentCard
+                    key={`comment-${item.id}`}
+                    comment={item}
+                    canDelete={signedIn && userId === item.author.id}
+                  />
+                )
+              )}
+            </ShowMore>
           )}
         </div>
       </main>

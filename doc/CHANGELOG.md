@@ -12,6 +12,7 @@ Historique des changements notables de Social140. Le projet n'a pas encore de ve
 - Rétention du fil : capacité de 140 messages par utilisateur actif (activité sur les 30 derniers jours), avec suppression des messages les plus anciens au-delà du plafond.
 
 ### Modifié
+- Affichage par paquets de 7 : le fil et l'activité du profil montrent 7 éléments, le bouton « Afficher plus » en révèle 7 de plus à chaque clic.
 - Mise à jour des conditions d'utilisation pour refléter les règles de quota, de rétention et de visibilité.
 - Affichage de la raison de blocage de publication sur sa propre ligne dans le composeur.
 - Le bouton de suppression d'un commentaire est déplacé dans l'en-tête de la carte.

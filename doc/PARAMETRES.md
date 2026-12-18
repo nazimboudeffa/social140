@@ -15,7 +15,7 @@ Ce document indique où modifier les principaux paramètres de Social140 (limite
 | Capacité du fil global | `max(140, 140 * utilisateurs actifs)` | `lib/retention.ts` (`getFeedCapacity`) | `app/conditions/page.tsx`, `README.md` |
 | Nombre de posts récupérés pour le fil | 50 | `lib/feed.ts` (`getFeed`, `.limit(50)`) | `app/page.tsx` (`slice(0, 50)`) selon le rendu voulu |
 | Nombre d'éléments d'activité par catégorie (profil/mentions) | 50 | `lib/feed.ts` (valeurs par défaut `limit = 50`), `lib/following.ts` (`getFollowedPosts` limite 50), `lib/mentions.ts` (limite 50) | `README.md` (texte « 50 plus récents ») |
-| Pagination « Afficher plus » | 10 éléments par clic | `components/show-more.tsx` (`PAGE_SIZE`) | Texte du bouton/UX si besoin |
+| Pagination « Afficher plus » | 7 éléments affichés, +7 par clic (fil et profil) | `components/show-more.tsx` (`PAGE_SIZE`) | Texte du bouton/UX si besoin |
 | Nombre de profils « actifs » affichés | 140 | `lib/active-users.ts` (`$limit: 140`) | `app/u/page.tsx` (texte), `app/hashtag/page.tsx` par cohérence si souhaité |
 | Nombre de hashtags populaires affichés | 140 | `app/hashtag/page.tsx` (`getPopularHashtags(140)`) | `lib/feed.ts` (`getPopularHashtags` limite par défaut 140), texte de page |
 | Règles de pseudo | 2-20 caractères, `[a-zA-Z0-9_]`, minuscules | `lib/users.ts` (`normalizeHandle`) | `components/profile-form.tsx`, `lib/mentions.ts` (`mentionSearchPattern`), `README.md` |
@@ -98,7 +98,7 @@ Ces limites influencent le volume chargé/affiché (pas les règles métier de q
   - `getPopularHashtags()` : 140 par défaut.
 - `lib/following.ts` : `getFollowedPosts()` limite à 50.
 - `lib/mentions.ts` : 50 posts + 50 commentaires de mentions.
-- `components/show-more.tsx` : `PAGE_SIZE = 10` (affichage progressif côté client).
+- `components/show-more.tsx` : `PAGE_SIZE = 7` (affichage progressif côté client, utilisé sur le fil et l'activité du profil).
 - `app/u/page.tsx` + `lib/active-users.ts` : top 140 profils actifs.
 - `app/hashtag/page.tsx` : top 140 hashtags.
 
