@@ -1,12 +1,15 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import Link from "next/link";
+import { Info } from "lucide-react";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { createPostAction } from "@/actions/social";
 import { charCount, MAX_TEXT_LENGTH } from "@/lib/text";
 
-export function PostComposer({ disabled = false }: { disabled?: boolean }) {
+export function PostComposer({ limit }: { limit?: "daily-limit" | "total-limit" }) {
+  const disabled = !!limit;
   const [content, setContent] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -32,7 +35,18 @@ export function PostComposer({ disabled = false }: { disabled?: boolean }) {
     >
       {disabled && (
         <p className="text-sm text-amber-700">
-          Vous ne pouvez pas publier pour le moment : 1 message par jour (réinitialisé à minuit UTC) et 140 messages au total (posts et commentaires).
+          Vous ne pouvez pas publier (message ou commentaire) pour le moment
+          <Link
+            href="/conditions"
+            aria-label="Voir les conditions"
+            title="Voir les conditions"
+            className="mx-1 inline-flex translate-y-0.5 text-gray-400 hover:text-gray-600"
+          >
+            <Info className="h-4 w-4" />
+          </Link>
+          {limit === "total-limit"
+            ? "(limite de 140 messages au total atteinte)."
+            : "(limite de1 message par jour, réinitialisé à minuit UTC)."}
         </p>
       )}
       <Textarea

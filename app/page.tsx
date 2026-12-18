@@ -1,7 +1,7 @@
 import { auth } from "@/auth";
 import { getFeed, getRecentComments } from "@/lib/feed";
 import { mergeProfileActivity } from "@/lib/profile-activity";
-import { canUserPostToday } from "@/lib/daily-limit";
+import { getPostingStatus } from "@/lib/daily-limit";
 import { Header } from "@/components/header";
 import { PostComposer } from "@/components/post-composer";
 import { PostCard } from "@/components/post-card";
@@ -20,7 +20,8 @@ export default async function HomePage() {
   const feed = mergeProfileActivity(posts, comments, []).slice(0, 50);
   const signedIn = !!userId;
 
-  const canPostToday = userId ? await canUserPostToday(userId) : false;
+  const postingStatus = userId ? await getPostingStatus(userId) : "ok";
+  const canPostToday = !!userId && postingStatus === "ok";
 
   return (
     <div className="min-h-screen">
@@ -32,7 +33,7 @@ export default async function HomePage() {
           </CardHeader>
           <CardContent>
             {signedIn ? (
-              <PostComposer disabled={!canPostToday} />
+              <PostComposer limit={postingStatus === "ok" ? undefined : postingStatus} />
             ) : (
               <p className="text-sm text-[hsl(var(--muted-foreground))]">
                 Connectez-vous avec un lien magique pour publier, liker et commenter.

@@ -69,11 +69,6 @@ export function PostCard({
         {canInteract ? (
           <div className="pt-1">
             <CommentForm postId={post.id} disabled={!canCommentToday} />
-            {!canCommentToday && (
-              <p className="mt-2 text-xs text-amber-700">
-                Vous avez dÃ©jÃ  utilisÃ© votre message du jour ou atteint la limite de 140 messages.
-              </p>
-            )}
           </div>
         ) : (
           <p className="pt-1 text-xs text-[hsl(var(--muted-foreground))]">Connectez-vous pour commenter.</p>

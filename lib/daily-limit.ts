@@ -26,7 +26,7 @@ export async function hasReachedTotalLimit(db: Db, userId: string) {
 export class DailyLimitError extends Error {
   constructor() {
     super(
-      `Vous avez déjà publié votre message du jour (post ou commentaire). Limite : ${DAILY_MESSAGE_LIMIT} message par jour, réinitialisé à minuit UTC.`
+      `Vous avez déjà publié votre post du jour (message ou commentaire). Limite : ${DAILY_MESSAGE_LIMIT} message par jour, réinitialisé à minuit UTC.`
     );
     this.name = "DailyLimitError";
   }
@@ -96,13 +96,20 @@ export async function releaseDailyMessage(db: Db, userId: string, day: string) {
   await db.collection(COLLECTION).deleteOne({ userId, day });
 }
 
+export type PostingStatus = "ok" | "daily-limit" | "total-limit";
+
 /** État affiché dans l'UI ; l'action serveur reste toujours la source de vérité. */
-export async function canUserPostToday(userId: string) {
+export async function getPostingStatus(userId: string): Promise<PostingStatus> {
   try {
     const db = await getDb();
-    if (await hasReachedTotalLimit(db, userId)) return false;
-    return !(await hasUsedDailyMessage(db, userId));
+    if (await hasReachedTotalLimit(db, userId)) return "total-limit";
+    if (await hasUsedDailyMessage(db, userId)) return "daily-limit";
+    return "ok";
   } catch {
-    return true;
+    return "ok";
   }
+}
+
+export async function canUserPostToday(userId: string) {
+  return (await getPostingStatus(userId)) === "ok";
 }
