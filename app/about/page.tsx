@@ -4,7 +4,8 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 
 export const metadata = {
   title: "À propos · Social140",
-  description: "À propos de Social140.",
+  description:
+    "Social140, écrire court, écrire rarement : 140 caractères, un message par jour, 7 profils suivis, un fil qui oublie.",
 };
 
 export default function AboutPage() {
@@ -16,26 +17,80 @@ export default function AboutPage() {
           <CardHeader className="space-y-1">
             <h1 className="text-lg font-semibold">À propos</h1>
             <p className="text-sm text-[hsl(var(--muted-foreground))]">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+              Social140, écrire court, écrire rarement.
             </p>
           </CardHeader>
           <CardContent className="space-y-5 text-sm leading-6">
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-              do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-              Ut enim ad minim veniam, quis nostrud exercitation ullamco
-              laboris nisi ut aliquip ex ea commodo consequat.
-            </p>
-            <p>
-              Duis aute irure dolor in reprehenderit in voluptate velit esse
-              cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
-              cupidatat non proident, sunt in culpa qui officia deserunt
-              mollit anim id est laborum.
-            </p>
-            <p className="pt-2 text-xs text-[hsl(var(--muted-foreground))]">
+            <section className="space-y-2">
+              <p>
+                Social140 est un petit réseau social en texte seul. Pas
+                d’images, pas de vidéos, pas de flux infini : des messages de
+                140 caractères maximum, un par jour et par personne, post ou
+                commentaire confondus.
+              </p>
+              <p>
+                L’idée est simple : quand on ne peut publier qu’une fois par
+                jour, on choisit ses mots. Quand on ne peut garder que 140
+                messages présents, on choisit ce qui compte. Et quand on ne
+                suit que 7 profils, on choisit ses gens.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="font-semibold">Le fil oublie</h2>
+              <p>
+                Social140 n’est pas une archive. Le réseau conserve au maximum
+                140 messages par utilisateur actif — quelqu’un qui a publié
+                dans les 30 derniers jours. Au-delà, les messages les plus
+                anciens sont supprimés définitivement, avec leurs
+                commentaires et leurs likes.
+              </p>
+              <p>
+                Tant que vous publiez, vos messages restent. Si vous partez
+                longtemps, le fil finit par vous oublier. La mémoire du
+                réseau, ce sont les gens qui sont là.
+              </p>
+              <p>
+                Le fil affiche 7 messages à la fois, avec un bouton « Afficher
+                plus » pour dérouler la suite. On arrive, on lit sept
+                messages, on a fait le tour.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="font-semibold">Une expérience personnelle</h2>
+              <p>
+                Social140 est une expérience personnelle, développée et
+                hébergée par Nazim, sans publicité et sans algorithme de
+                recommandation. Le code est public sur GitHub, paramètres et
+                feuille de route compris.
+              </p>
+              <p>
+                Les règles complètes sont dans les{" "}
+                <Link href="/conditions" className="underline">
+                  conditions d’utilisation
+                </Link>
+                .
+              </p>
+              <p>Écrivez pour aujourd’hui, dites l’essentiel.</p>
+            </section>
+
+            <p className="flex flex-wrap gap-x-4 gap-y-1 pt-2 text-xs text-[hsl(var(--muted-foreground))]">
               <Link href="/" className="underline">
                 Retour au fil
               </Link>
+              <Link href="/conditions" className="underline">
+                Conditions d’utilisation
+              </Link>
+              <a
+                href="https://github.com/nazimboudeffa/social140"
+                className="underline"
+              >
+                Code source sur GitHub
+              </a>
+              <a href="https://codewithadu.de/#soutien" className="underline">
+                Soutenir mes projets
+              </a>
             </p>
           </CardContent>
         </Card>
