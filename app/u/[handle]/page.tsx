@@ -10,7 +10,7 @@ import { canUserPostToday } from "@/lib/daily-limit";
 import { getDb } from "@/lib/db";
 import { getFollowedProfiles, getFollowingIds } from "@/lib/following";
 import { MAX_FOLLOWING } from "@/lib/constants";
-import { getCurrentTheme, resolveAvatar, resolveBanner } from "@/lib/profile-visuals";
+import { DEFAULT_BANNER_ID, getCurrentTheme, resolveAvatar, resolveBanner } from "@/lib/profile-visuals";
 import { getPublicProfileByHandleOrId } from "@/lib/users";
 
 export const dynamic = "force-dynamic";
@@ -46,7 +46,7 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
   const bannerStyle = {
     backgroundImage: `url("${banner.src}")`,
     backgroundSize: "cover",
-    backgroundPosition: "center",
+    backgroundPosition: banner.id === DEFAULT_BANNER_ID ? "left center" : "center",
   };
   const avatarStyle = {
     backgroundImage: `url("${avatar.src}")`,

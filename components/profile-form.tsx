@@ -9,7 +9,7 @@ import { updateProfileAction } from "@/actions/profile";
 import { charCount } from "@/lib/text";
 import { HANDLE_MAX_LENGTH, MAX_BIO_LENGTH } from "@/lib/constants";
 import { isUsernameReserved } from "@/lib/reserved-usernames";
-import { resolveAvatar, resolveBanner } from "@/lib/profile-visuals";
+import { DEFAULT_BANNER_ID, resolveAvatar, resolveBanner } from "@/lib/profile-visuals";
 
 function previewStyle(src: string) {
   return {
@@ -68,7 +68,15 @@ export function ProfileForm({
       <div className="space-y-2">
         <p className="text-sm font-medium">Aperçu</p>
         <div className="overflow-hidden rounded-lg border">
-          <div className="h-20 sm:h-24" style={previewStyle(banner.src)} role="img" aria-label={`Bannière ${banner.label}`} />
+          <div
+            className="h-20 sm:h-24"
+            style={{
+              ...previewStyle(banner.src),
+              backgroundPosition: banner.id === DEFAULT_BANNER_ID ? "left center" : "center",
+            }}
+            role="img"
+            aria-label={`Bannière ${banner.label}`}
+          />
           <div className="flex items-center gap-3 px-3 pb-3">
             <div
               className="-mt-6 h-12 w-12 shrink-0 rounded-full border-4 border-white sm:h-14 sm:w-14"
