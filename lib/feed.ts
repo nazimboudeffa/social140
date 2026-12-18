@@ -2,7 +2,7 @@ import { ObjectId, type Db } from "mongodb";
 import { getDb } from "@/lib/db";
 import { ensureIndexes } from "@/lib/indexes";
 import { getFollowedPosts } from "@/lib/following";
-import { hashtagSearchPattern, isValidHashtag } from "@/lib/hashtags";
+import { hashtagSearchPattern, isValidHashtag, rankPopularHashtags } from "@/lib/hashtags";
 import type { FeedPost } from "@/lib/types";
 
 type UserRecord = {
@@ -141,6 +141,35 @@ export async function getPostsByHashtag(
     .toArray();
 
   return hydratePosts(db, posts, currentUserId);
+}
+
+export async function getPopularHashtags(limit = 140) {
+  await ensureIndexes();
+  const db = await getDb();
+  const counts = await db.collection("posts").aggregate<{ _id: string; count: number }>([
+    {
+      $project: {
+        hashtags: {
+          $regexFindAll: {
+            input: "$content",
+            regex: "#([\\p{L}\\p{N}_]+)",
+          },
+        },
+      },
+    },
+    { $unwind: "$hashtags" },
+    {
+      $group: {
+        _id: { $arrayElemAt: ["$hashtags.captures", 0] },
+        count: { $sum: 1 },
+      },
+    },
+  ]).toArray();
+
+  return rankPopularHashtags(
+    counts.map(({ _id, count }) => ({ tag: _id, count })),
+    limit
+  );
 }
 
 export async function getPostsByFollowing(userId: string, currentUserId?: string): Promise<FeedPost[]> {

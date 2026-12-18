@@ -1,6 +1,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { extractHashtags, hashtagSearchPattern, isValidHashtag } from "../lib/hashtags.ts";
+import {
+  extractHashtags,
+  hashtagSearchPattern,
+  isValidHashtag,
+  rankPopularHashtags,
+} from "../lib/hashtags.ts";
 
 test("extracts accented, numeric and underscored hashtags with their positions", () => {
   assert.deepEqual(
@@ -23,4 +28,15 @@ test("validates route hashtag values", () => {
   assert.equal(isValidHashtag("été_2026"), true);
   assert.equal(isValidHashtag("tag invalide"), false);
   assert.equal(isValidHashtag(""), false);
+});
+
+test("ranks popular hashtags, combines casing variants and limits results", () => {
+  assert.deepEqual(
+    rankPopularHashtags([
+      { tag: "Chat", count: 2 },
+      { tag: "chat", count: 3 },
+      { tag: "été", count: 4 },
+    ], 1),
+    [{ tag: "chat", count: 5 }]
+  );
 });
