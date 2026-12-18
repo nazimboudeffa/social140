@@ -60,8 +60,8 @@ export default function AboutPage() {
             <section className="space-y-2">
               <h2 className="font-semibold">Une expérience personnelle</h2>
               <p>
-                Social140 est une expérience personnelle, développée en open source et
-                hébergée sur un VPS OVH avec le PaaS DokPloy, sans publicité et sans algorithme de
+                Social140 est une expérience personnelle, développée et
+                hébergée par Nazim, sans publicité et sans algorithme de
                 recommandation. Le code est public sur GitHub, paramètres et
                 feuille de route compris.
               </p>
@@ -76,9 +76,24 @@ export default function AboutPage() {
             </section>
 
             <p className="flex flex-wrap gap-x-4 gap-y-1 pt-2 text-xs text-[hsl(var(--muted-foreground))]">
+              <Link href="/" className="underline">
+                Retour au fil
+              </Link>
               <Link href="/conditions" className="underline">
                 Conditions d’utilisation
               </Link>
+              <Link href="/confidentialite" className="underline">
+                Politique de confidentialité
+              </Link>
+              <a
+                href="https://github.com/nazimboudeffa/social140"
+                className="underline"
+              >
+                Code source sur GitHub
+              </a>
+              <a href="https://codewithadu.de/#soutien" className="underline">
+                Soutenir mes projets
+              </a>
             </p>
           </CardContent>
         </Card>

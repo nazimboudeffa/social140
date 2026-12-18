@@ -5,6 +5,7 @@ Historique des changements notables de Social140. Le projet n'a pas encore de ve
 ## 2026-12-18
 
 ### Ajouté
+- Page Politique de confidentialité (`/confidentialite`), lien en bas de la page À propos et sur l'écran de connexion.
 - Page À propos (`/about`) : présentation du concept, du fil qui oublie et de l'expérience personnelle.
 - Page « Mon réseau » (`/graphe`) : graphe des abonnements atteignables depuis son profil, de proche en proche, limité à 140 nœuds.
 - Page des personnes actives et affichage des mentions de pseudo sur le profil concerné (`@pseudo`) dans les posts/commentaires récents conservés.

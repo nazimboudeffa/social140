@@ -84,6 +84,14 @@ export default function LoginPage() {
             style={{ textDecoration: "underline" }}
           >
             conditions d&apos;utilisation
+          </Link>{" "}
+          et la{" "}
+          <Link
+            href="/confidentialite"
+            className="underline decoration-solid underline-offset-2"
+            style={{ textDecoration: "underline" }}
+          >
+            politique de confidentialité
           </Link>
           .
         </p>
