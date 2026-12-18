@@ -97,18 +97,18 @@ export function PostCard({
           </div>
         )}
 
-        <div className="pt-1">
-          <CommentForm postId={post.id} disabled={!canInteract || !canCommentToday} />
-          {!canInteract ? (
-            <p className="mt-2 text-xs text-[hsl(var(--muted-foreground))]">Connectez-vous pour commenter.</p>
-          ) : (
-            !canCommentToday && (
+        {canInteract ? (
+          <div className="pt-1">
+            <CommentForm postId={post.id} disabled={!canCommentToday} />
+            {!canCommentToday && (
               <p className="mt-2 text-xs text-amber-700">
                 Vous avez déjà utilisé votre message du jour (post ou commentaire).
               </p>
-            )
-          )}
-        </div>
+            )}
+          </div>
+        ) : (
+          <p className="pt-1 text-xs text-[hsl(var(--muted-foreground))]">Connectez-vous pour commenter.</p>
+        )}
       </CardContent>
       <CardFooter className="justify-between">
         <LikeButton postId={post.id} likedByMe={post.likedByMe} likesCount={post.likesCount} disabled={!canInteract} />
