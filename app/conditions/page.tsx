@@ -23,9 +23,9 @@ export default function ConditionsPage() {
             <section className="space-y-1">
               <h2 className="font-semibold">Minimum d'âge requis</h2>
               <p>
-                Vous devez avoir au moins 16 ans pour utiliser Social140. Si vous avez moins de 16 ans, vous n&apos;êtes pas autorisé à créer un compte.
-                Si vous avez moins de 16 ans, vous ne devez pas utiliser Social140.
-                Un contrôle d'age à la création de compte ne sert à rien car il est facile de le contourner.
+                Vous devez avoir au moins 16 ans pour utiliser Social140. Si vous avez moins de l'âge requis dans votre pays, vous n&apos;êtes pas autorisé à créer un compte.
+                Si vous avez moins de l'âge requis dans votre pays, vous ne devez pas utiliser Social140.
+                Un contrôle d'âge à la création de compte ne sert à rien car il est facile de le contourner.
               </p>
             </section>
             <section className="space-y-1">
