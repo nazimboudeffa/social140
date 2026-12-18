@@ -104,7 +104,11 @@ export default function ConditionsPage() {
                 Vous pouvez mettre un seul like par post et le retirer à tout
                 moment. Vous pouvez suivre jusqu’à 7 profils ; les messages
                 des profils que vous suivez ne sont visibles que sur votre
-                propre profil. Vous pouvez vous désabonner à tout moment.
+                propre profil. Les abonnements eux-mêmes sont visibles par
+                les membres connectés dans le graphe « Mon réseau », qui
+                montre les profils atteignables de proche en proche, dans la
+                limite de 140 profils. Vous pouvez vous désabonner à tout
+                moment.
               </p>
             </section>
 

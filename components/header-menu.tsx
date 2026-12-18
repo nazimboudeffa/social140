@@ -69,6 +69,11 @@ export function HeaderMenu({
               Personnes
             </Button>
           </Link>
+          <Link href="/graphe" onClick={() => setOpen(false)}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              Mon réseau
+            </Button>
+          </Link>
           <Link href="/profile" onClick={() => setOpen(false)}>
             <Button variant="ghost" size="sm" className="w-full justify-start">
               Modifier mon profil

@@ -33,6 +33,9 @@ export const FEED_LIMIT = 50;
 /** Entrées affichées dans les classements (hashtags, profils actifs). */
 export const TOP_LIMIT = 140;
 
+/** Nœuds maximum dans le graphe des abonnements. */
+export const GRAPH_MAX_NODES = 140;
+
 /** Longueur du pseudo : minimum et maximum, en caractères. */
 export const HANDLE_MIN_LENGTH = 2;
 export const HANDLE_MAX_LENGTH = 20;

@@ -5,6 +5,7 @@ Historique des changements notables de Social140. Le projet n'a pas encore de ve
 ## 2026-12-18
 
 ### Ajouté
+- Page « Mon réseau » (`/graphe`) : graphe des abonnements atteignables depuis son profil, de proche en proche, limité à 140 nœuds.
 - Page des personnes actives et affichage des mentions de pseudo sur le profil concerné (`@pseudo`) dans les posts/commentaires récents conservés.
 - Pages hashtags : consultation des messages par hashtag (`/hashtag/[tag]`) et classement des hashtags populaires (`/hashtag`).
 - Limite totale de 140 messages par utilisateur (posts et commentaires confondus), avec distinction claire entre limite quotidienne et limite totale dans l'interface.

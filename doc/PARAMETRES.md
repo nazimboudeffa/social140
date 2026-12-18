@@ -19,6 +19,7 @@ Ce document indique où modifier les principaux paramètres de Social140 (limite
 | Nombre de profils « actifs » affichés | 140 | `lib/constants.ts` (`TOP_LIMIT`), appliquée par `lib/active-users.ts` | `app/u/page.tsx` (texte), `app/hashtag/page.tsx` par cohérence si souhaité |
 | Nombre de hashtags populaires affichés | 140 | `lib/constants.ts` (`TOP_LIMIT`), appliquée par `app/hashtag/page.tsx` | `lib/feed.ts` (`getPopularHashtags`, limite par défaut `TOP_LIMIT`), texte de page |
 | Règles de pseudo | 2-20 caractères, `[a-zA-Z0-9_]`, minuscules | `lib/constants.ts` (`HANDLE_MIN_LENGTH`/`HANDLE_MAX_LENGTH`), appliquées par `lib/users.ts` (`normalizeHandle`) | `components/profile-form.tsx`, `lib/mentions.ts` (`mentionSearchPattern`), `README.md` |
+| Nœuds max du graphe des abonnements | 140 | `lib/constants.ts` (`GRAPH_MAX_NODES`), appliquée par `lib/graph.ts` | `app/graphe/page.tsx`, `app/conditions/page.tsx` |
 | Pseudos réservés | liste statique | `lib/reserved-usernames.ts` (`RESERVED_USERNAMES`) | `app/conditions/page.tsx` (exemples) |
 
 ## Détails par paramètre
