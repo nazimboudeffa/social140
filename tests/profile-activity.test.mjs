@@ -25,3 +25,21 @@ test("gère une activité vide et départage les dates identiques", () => {
     ["a", "b"]
   );
 });
+
+test("intègre les mentions sans dupliquer les posts suivis ou ses propres commentaires", () => {
+  const date = "2026-12-18T12:00:00.000Z";
+  const ownPost = { id: "own", createdAt: date };
+  const followedPost = { id: "followed", createdAt: date };
+  const ownComment = { id: "own-comment", createdAt: date };
+  const mention = { id: "mention", createdAt: "2026-12-19T12:00:00.000Z" };
+  assert.deepEqual(
+    mergeProfileActivity(
+      [ownPost],
+      [ownComment],
+      [followedPost],
+      [ownPost, followedPost, mention],
+      [ownComment]
+    ).map(({ item }) => item.id),
+    ["mention", "followed", "own", "own-comment"]
+  );
+});

@@ -96,6 +96,7 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
         <ProfileActivity
           userId={userId}
           currentUserId={currentUserId}
+          handle={typeof user.handle === "string" && user.handle ? user.handle : undefined}
           canInteract={!!currentUserId}
           canCommentToday={canCommentToday}
         />

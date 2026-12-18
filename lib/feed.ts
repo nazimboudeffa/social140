@@ -3,6 +3,7 @@ import { getDb } from "@/lib/db";
 import { ensureIndexes } from "@/lib/indexes";
 import { getFollowedPosts } from "@/lib/following";
 import { hashtagSearchPattern, isValidHashtag, rankPopularHashtags } from "@/lib/hashtags";
+import { getMentionedMessages } from "@/lib/mentions";
 import type { FeedPost } from "@/lib/types";
 
 type UserRecord = {
@@ -179,6 +180,21 @@ export async function getPostsByFollowing(userId: string, currentUserId?: string
   const db = await getDb();
   const posts = await getFollowedPosts(db, userId, currentUserId);
   return hydratePosts(db, posts, currentUserId);
+}
+
+export async function getProfileMentions(userId: string, currentUserId: string | undefined, handle: string) {
+  if (!currentUserId || currentUserId !== userId) {
+    throw new Error("Accès aux mentions non autorisé.");
+  }
+
+  await ensureIndexes();
+  const db = await getDb();
+  const { posts, comments } = await getMentionedMessages(db, userId, currentUserId, handle);
+  const [feedPosts, profileComments] = await Promise.all([
+    hydratePosts(db, posts, currentUserId),
+    hydrateComments(db, comments),
+  ]);
+  return { posts: feedPosts, comments: profileComments };
 }
 
 export async function getCommentsByAuthor(authorId: string, limit = 50): Promise<ProfileComment[]> {

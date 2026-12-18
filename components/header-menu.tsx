@@ -64,6 +64,11 @@ export function HeaderMenu({
               Hashtags
             </Button>
           </Link>
+          <Link href="/u" onClick={() => setOpen(false)}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              Personnes
+            </Button>
+          </Link>
           <Link href="/profile" onClick={() => setOpen(false)}>
             <Button variant="ghost" size="sm" className="w-full justify-start">
               Modifier mon profil

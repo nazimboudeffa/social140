@@ -2,28 +2,32 @@ import { Card, CardContent } from "@/components/ui/card";
 import { PostCard } from "@/components/post-card";
 import { ProfileCommentCard } from "@/components/profile-comment-card";
 import { ShowMore } from "@/components/show-more";
-import { getCommentsByAuthor, getPostsByAuthor, getPostsByFollowing } from "@/lib/feed";
+import { getCommentsByAuthor, getPostsByAuthor, getPostsByFollowing, getProfileMentions } from "@/lib/feed";
 import { mergeProfileActivity } from "@/lib/profile-activity";
 
 export async function ProfileActivity({
   userId,
   currentUserId,
+  handle,
   canInteract,
   canCommentToday,
 }: {
   userId: string;
   currentUserId?: string;
+  handle?: string;
   canInteract: boolean;
   canCommentToday: boolean;
 }) {
   const isOwnProfile = !!currentUserId && currentUserId === userId;
-  const [posts, comments, followedPosts] = await Promise.all([
+  const [posts, comments, followedPosts, mentions] = await Promise.all([
     getPostsByAuthor(userId, currentUserId).catch(() => []),
     getCommentsByAuthor(userId).catch(() => []),
     isOwnProfile ? getPostsByFollowing(userId, currentUserId) : Promise.resolve([]),
+    isOwnProfile && handle
+      ? getProfileMentions(userId, currentUserId, handle)
+      : Promise.resolve({ posts: [], comments: [] }),
   ]);
-  const canDelete = canInteract && currentUserId === userId;
-  const activity = mergeProfileActivity(posts, comments, followedPosts);
+  const activity = mergeProfileActivity(posts, comments, followedPosts, mentions.posts, mentions.comments);
 
   return (
     <section className="space-y-3">
@@ -49,7 +53,11 @@ export async function ProfileActivity({
                 currentUserId={currentUserId}
               />
             ) : (
-              <ProfileCommentCard key={`comment-${item.id}`} comment={item} canDelete={canDelete} />
+              <ProfileCommentCard
+                key={`comment-${item.id}`}
+                comment={item}
+                canDelete={!!currentUserId && item.author.id === currentUserId}
+              />
             )
           )}
         </ShowMore>
