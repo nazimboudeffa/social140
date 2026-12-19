@@ -74,10 +74,11 @@ export default function AboutPage() {
             <section className="space-y-2">
               <h2 className="font-semibold">Une expérience personnelle</h2>
               <p>
-                Social140 est une expérience personnelle, développée et
-                hébergée par Nazim, sans publicité et sans algorithme de
-                recommandation. Le code est public sur GitHub, paramètres et
-                feuille de route compris.
+                Social140 est une expérience personnelle de{" "}
+                <a href="https://codewithadu.de/#soutien" className="underline">
+                  codewithadu.de
+                </a>
+                , sans publicité et sans algorithme de recommandation.
               </p>
               <p>
                 Les règles complètes sont dans les{" "}
@@ -93,20 +94,17 @@ export default function AboutPage() {
               <Link href="/" className="underline">
                 Retour au fil
               </Link>
+              <Link href="/about" className="underline">
+                À propos
+              </Link>
               <Link href="/conditions" className="underline">
                 Conditions d’utilisation
               </Link>
               <Link href="/confidentialite" className="underline">
                 Politique de confidentialité
               </Link>
-              <a
-                href="https://github.com/nazimboudeffa/social140"
-                className="underline"
-              >
-                Code source sur GitHub
-              </a>
               <a href="https://codewithadu.de/#soutien" className="underline">
-                Soutenir mes projets
+                codewithadu.de
               </a>
             </p>
           </CardContent>

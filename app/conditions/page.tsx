@@ -130,6 +130,24 @@ export default function ConditionsPage() {
                 appartenant à autrui.
               </p>
             </section>
+
+            <p className="flex flex-wrap gap-x-4 gap-y-1 pt-2 text-xs text-[hsl(var(--muted-foreground))]">
+              <Link href="/" className="underline">
+                Retour au fil
+              </Link>
+              <Link href="/about" className="underline">
+                À propos
+              </Link>
+              <Link href="/conditions" className="underline">
+                Conditions d’utilisation
+              </Link>
+              <Link href="/confidentialite" className="underline">
+                Politique de confidentialité
+              </Link>
+              <a href="https://codewithadu.de/#soutien" className="underline">
+                codewithadu.de
+              </a>
+            </p>
           </CardContent>
         </Card>
       </main>
