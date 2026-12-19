@@ -5,6 +5,7 @@ Historique des changements notables de Social140. Le projet n'a pas encore de ve
 ## 2026-12-18
 
 ### Ajouté
+- Calculateur de taille de la base de données sur la page À propos, selon le nombre d'utilisateurs actifs et de messages présents.
 - Page Politique de confidentialité (`/confidentialite`), lien en bas de la page À propos et sur l'écran de connexion.
 - Page À propos (`/about`) : présentation du concept, du fil qui oublie et de l'expérience personnelle.
 - Page « Mon réseau » (`/graphe`) : graphe des abonnements atteignables depuis son profil, de proche en proche, limité à 140 nœuds.

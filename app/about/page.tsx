@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { DbSizeCalculator } from "@/components/db-size-calculator";
 
 export const metadata = {
   title: "À propos · Social140",
@@ -58,10 +59,24 @@ export default function AboutPage() {
             </section>
 
             <section className="space-y-2">
+              <h2 className="font-semibold">
+                Combien de place prend le réseau ?
+              </h2>
+              <p>
+                Les paramètres bornent la base de données : 140 caractères par
+                message, 140 messages présents par personne, un fil limité à
+                140 messages par utilisateur actif. Déplacez les curseurs pour
+                voir la taille maximale selon le nombre d’utilisateurs actifs.
+              </p>
+              <DbSizeCalculator />
+            </section>
+
+            <section className="space-y-2">
               <h2 className="font-semibold">Une expérience personnelle</h2>
               <p>
-                Social140 est une expérience personnelle développée en open source et hébergée
-                sur un VPS OVH. Le code est public sur GitHub, paramètres et
+                Social140 est une expérience personnelle, développée et
+                hébergée par Nazim, sans publicité et sans algorithme de
+                recommandation. Le code est public sur GitHub, paramètres et
                 feuille de route compris.
               </p>
               <p>
@@ -75,12 +90,24 @@ export default function AboutPage() {
             </section>
 
             <p className="flex flex-wrap gap-x-4 gap-y-1 pt-2 text-xs text-[hsl(var(--muted-foreground))]">
+              <Link href="/" className="underline">
+                Retour au fil
+              </Link>
               <Link href="/conditions" className="underline">
                 Conditions d’utilisation
               </Link>
               <Link href="/confidentialite" className="underline">
                 Politique de confidentialité
               </Link>
+              <a
+                href="https://github.com/nazimboudeffa/social140"
+                className="underline"
+              >
+                Code source sur GitHub
+              </a>
+              <a href="https://codewithadu.de/#soutien" className="underline">
+                Soutenir mes projets
+              </a>
             </p>
           </CardContent>
         </Card>
