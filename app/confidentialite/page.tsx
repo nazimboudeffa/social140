@@ -26,8 +26,8 @@ export default function PrivacyPage() {
             <section className="space-y-2">
               <h2 className="font-semibold">Qui est responsable</h2>
               <p>
-                Social140 est une expérience personnelle développée et hébergée
-                par Nazim. Pour toute question sur vos données, vous pouvez le
+                Social140 est une expérience personnelle développée en open source et hébergée
+                sur un VPS OVH. Pour toute question sur vos données, vous pouvez nous
                 contacter via{" "}
                 <a href="https://codewithadu.de/#soutien" className="underline">
                   codewithadu.de
@@ -140,18 +140,6 @@ export default function PrivacyPage() {
                 changements importants seront signalés sur le site.
               </p>
             </section>
-
-            <p className="flex flex-wrap gap-x-4 gap-y-1 pt-2 text-xs text-[hsl(var(--muted-foreground))]">
-              <Link href="/" className="underline">
-                Retour au fil
-              </Link>
-              <Link href="/about" className="underline">
-                À propos
-              </Link>
-              <Link href="/conditions" className="underline">
-                Conditions d’utilisation
-              </Link>
-            </p>
           </CardContent>
         </Card>
       </main>
