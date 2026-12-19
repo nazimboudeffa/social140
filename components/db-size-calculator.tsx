@@ -7,23 +7,9 @@ import {
   PAGE_SIZE,
   TOTAL_MESSAGE_LIMIT,
 } from "@/lib/constants";
+import { estimateDbSize, formatSize } from "@/lib/db-size";
 
-// Estimations tout compris, index MongoDB inclus (voir l'article Substack).
-const BYTES_PER_MESSAGE = 500;
-const BYTES_PER_PROFILE = 1024;
-const BYTES_PER_LIKE = 150;
 const LIKES_PER_ACTIVE_USER = 100;
-
-function formatSize(bytes: number): string {
-  if (bytes < 1024) return `${Math.round(bytes)} o`;
-  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} Ko`;
-  if (bytes < 1024 * 1024 * 1024) {
-    const mo = bytes / (1024 * 1024);
-    return `${mo < 10 ? mo.toFixed(1).replace(".", ",") : Math.round(mo)} Mo`;
-  }
-  const go = bytes / (1024 * 1024 * 1024);
-  return `${go < 10 ? go.toFixed(1).replace(".", ",") : Math.round(go)} Go`;
-}
 
 const PRESETS = [10, 100, 1000, 10000, 100000, 1000000];
 
@@ -31,10 +17,11 @@ export function DbSizeCalculator() {
   const [activeUsers, setActiveUsers] = useState(1000);
   const [messagesPerUser, setMessagesPerUser] = useState(TOTAL_MESSAGE_LIMIT);
 
-  const messagesBytes = activeUsers * messagesPerUser * BYTES_PER_MESSAGE;
-  const profilesBytes = activeUsers * BYTES_PER_PROFILE;
-  const likesBytes = activeUsers * LIKES_PER_ACTIVE_USER * BYTES_PER_LIKE;
-  const totalBytes = messagesBytes + profilesBytes + likesBytes;
+  const { messages: messagesBytes, profiles: profilesBytes, likes: likesBytes, total: totalBytes } = estimateDbSize({
+    profiles: activeUsers,
+    messages: activeUsers * messagesPerUser,
+    likes: activeUsers * LIKES_PER_ACTIVE_USER,
+  });
   const perUserBytes = totalBytes / Math.max(activeUsers, 1);
   const weeklyBackupsBytes = totalBytes * 4;
 

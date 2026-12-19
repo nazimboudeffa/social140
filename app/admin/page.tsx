@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { getDb } from "@/lib/db";
 import { getRecentAdminUsers, hasAdminAccess, updateBlock } from "@/lib/admin";
 import { ACTIVE_WINDOW_DAYS } from "@/lib/constants";
+import { estimateDbSize, formatSize } from "@/lib/db-size";
 
 export const dynamic = "force-dynamic";
 
@@ -100,6 +101,12 @@ export default async function AdminPage() {
     ["Likes", likeCount],
   ];
 
+  const estimatedSize = estimateDbSize({
+    profiles: userCount,
+    messages: postCount + commentCount,
+    likes: likeCount,
+  });
+
   const messageRow = (kind: "post" | "comment", message: any) => (
     <li key={`${kind}-${message._id}`} className="flex items-start justify-between gap-3 border-t py-2 first:border-t-0">
       <div className="min-w-0 text-sm">
@@ -139,6 +146,33 @@ export default async function AdminPage() {
                 </div>
               ))}
             </dl>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <h2 className="font-semibold">Taille estimée de la base de données</h2>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <dl className="space-y-2 text-sm">
+              <div className="flex justify-between gap-3">
+                <dt>Profils</dt><dd>{formatSize(estimatedSize.profiles)}</dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt>Messages et commentaires</dt><dd>{formatSize(estimatedSize.messages)}</dd>
+              </div>
+              <div className="flex justify-between gap-3">
+                <dt>Likes</dt><dd>{formatSize(estimatedSize.likes)}</dd>
+              </div>
+              <div className="flex justify-between gap-3 border-t pt-2 font-semibold">
+                <dt>Total estimé</dt><dd>{formatSize(estimatedSize.total)}</dd>
+              </div>
+            </dl>
+            <p className="text-xs text-[hsl(var(--muted-foreground))]">
+              Estimation basée sur les nombres actuels de profils, messages, commentaires et likes,
+              avec une approximation des index. Les autres données et les sauvegardes ne sont pas incluses ;
+              la taille réelle peut différer.
+            </p>
           </CardContent>
         </Card>
 
