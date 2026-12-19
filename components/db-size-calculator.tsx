@@ -25,7 +25,7 @@ function formatSize(bytes: number): string {
   return `${go < 10 ? go.toFixed(1).replace(".", ",") : Math.round(go)} Go`;
 }
 
-const PRESETS = [10, 100, 1000, 10000, 100000];
+const PRESETS = [10, 100, 1000, 10000, 100000, 1000000];
 
 export function DbSizeCalculator() {
   const [activeUsers, setActiveUsers] = useState(1000);
