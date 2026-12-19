@@ -17,7 +17,8 @@ export default async function UsersPage() {
         <div>
           <h1 className="text-xl font-semibold">Personnes les plus actives</h1>
           <p className="mt-1 text-sm text-[hsl(var(--muted-foreground))]">
-            Les {TOP_LIMIT} profils ayant publié le plus de messages encore disponibles.
+            Classement des {TOP_LIMIT} profils, du plus actif au moins actif, selon le nombre de
+            messages encore disponibles.
           </p>
         </div>
         {users.length === 0 ? (
@@ -27,7 +28,7 @@ export default async function UsersPage() {
             </CardContent>
           </Card>
         ) : (
-          <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <ol className="grid grid-cols-1 gap-3">
             {users.map((user, index) => (
               <li key={user.id}>
                 <Link
@@ -35,7 +36,9 @@ export default async function UsersPage() {
                   className="flex h-full items-center justify-between gap-3 rounded-xl border bg-[hsl(var(--card))] p-4 shadow-sm hover:border-blue-300 hover:bg-blue-50"
                 >
                   <span className="flex min-w-0 items-center gap-3">
-                    <span className="text-xs text-[hsl(var(--muted-foreground))]">{index + 1}.</span>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[hsl(var(--muted))] text-sm font-semibold text-[hsl(var(--foreground))]">
+                      {index + 1}
+                    </span>
                     <span className="truncate font-medium text-blue-600">
                       @{user.handle || user.name || "profil"}
                     </span>
