@@ -1,13 +1,34 @@
-/**
- * Super-admins, comme sur Roll6 : définis par la variable d'environnement
- * SUPER_ADMIN_EMAIL (un email, ou plusieurs séparés par des virgules),
- * hors base de données. Aucun champ du profil ne peut donner cet accès.
- */
-export function isSuperAdminEmail(email?: string | null): boolean {
-  if (!email) return false;
-  const allowed = (process.env.SUPER_ADMIN_EMAIL ?? "")
-    .split(",")
-    .map((value) => value.trim().toLowerCase())
-    .filter(Boolean);
-  return allowed.includes(email.trim().toLowerCase());
+import { ObjectId, type Db } from "mongodb";
+import { isSuperAdminEmail } from "./super-admin.ts";
+
+export async function hasAdminAccess(db: Db, userId: string, email?: string | null): Promise<boolean> {
+  if (!ObjectId.isValid(userId)) return false;
+  if (isSuperAdminEmail(email)) return true;
+  const role = await db.collection("adminRoles").findOne(
+    { _id: new ObjectId(userId) },
+    { projection: { _id: 1 } }
+  );
+  return role !== null;
+}
+
+export async function updateAdminRole(db: Db, id: FormDataEntryValue | null, action: FormDataEntryValue | null) {
+  if (typeof id !== "string" || !ObjectId.isValid(id) || (action !== "grant" && action !== "revoke")) {
+    throw new Error("Demande de modification du rôle invalide.");
+  }
+
+  const userId = new ObjectId(id);
+  const user = await db.collection("users").findOne({ _id: userId }, { projection: { email: 1 } });
+  if (!user || isSuperAdminEmail(user.email)) {
+    throw new Error("Impossible de modifier le rôle de cet utilisateur.");
+  }
+
+  if (action === "grant") {
+    await db.collection("adminRoles").updateOne(
+      { _id: userId },
+      { $setOnInsert: { _id: userId } },
+      { upsert: true }
+    );
+  } else {
+    await db.collection("adminRoles").deleteOne({ _id: userId });
+  }
 }

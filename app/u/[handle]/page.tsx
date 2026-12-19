@@ -12,7 +12,8 @@ import { getFollowedProfiles, getFollowingIds } from "@/lib/following";
 import { MAX_FOLLOWING } from "@/lib/constants";
 import { DEFAULT_BANNER_ID, getCurrentTheme, resolveAvatar, resolveBanner } from "@/lib/profile-visuals";
 import { getPublicProfileByHandleOrId } from "@/lib/users";
-import { isSuperAdminEmail } from "@/lib/admin";
+import { isSuperAdminEmail } from "@/lib/super-admin";
+import { hasAdminAccess } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -26,12 +27,13 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
   const userId = (user as any)._id?.toString() ?? "";
   const isOwnProfile = currentUserId === userId;
   const db = await getDb();
-  const [canCommentToday, isFollowing, following] = await Promise.all([
+  const [canCommentToday, isFollowing, following, isAdmin] = await Promise.all([
     currentUserId ? canUserPostToday(currentUserId) : Promise.resolve(false),
     currentUserId && !isOwnProfile
       ? getFollowingIds(db, currentUserId).then((ids) => ids.includes(userId))
       : Promise.resolve(false),
     getFollowedProfiles(db, userId),
+    currentUserId ? hasAdminAccess(db, currentUserId, session?.user?.email) : Promise.resolve(false),
   ]);
 
   const displayHandle =
@@ -60,11 +62,6 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
       <Link href="/profile" className="inline-flex w-full sm:w-auto">
         <Button size="sm" variant="outline" className="w-full sm:w-auto">Modifier</Button>
       </Link>
-      {isSuperAdminEmail(session?.user?.email) && (
-        <Link href="/admin" className="inline-flex w-full sm:w-auto">
-          <Button size="sm" className="w-full sm:w-auto">Dashboard</Button>
-        </Link>
-      )}
     </div>
   ) : currentUserId ? (
     <FollowButton userId={userId} following={isFollowing} className="w-full sm:w-auto" />
@@ -79,6 +76,18 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
       <Header />
       <main className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-4 sm:py-6">
         <Card className="overflow-hidden">
+          {isAdmin && (
+            <div className="flex flex-col gap-2 p-3 sm:flex-row">
+              <Link href="/admin" className="inline-flex w-full sm:w-auto">
+                <Button size="sm" className="w-full sm:w-auto">Admin Dashboard</Button>
+              </Link>
+              {isSuperAdminEmail(session?.user?.email) && (
+                <Link href="/super-admin" className="inline-flex w-full sm:w-auto">
+                  <Button size="sm" className="w-full sm:w-auto">Super Admin Dashboard</Button>
+                </Link>
+              )}
+            </div>
+          )}
           <div
             className="h-24 rounded-t-xl sm:h-32"
             style={bannerStyle}

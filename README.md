@@ -25,6 +25,8 @@ Mini réseau social **texte uniquement** (140 caractères max), avec commentaire
 - Conditions d’utilisation consultables sur `/conditions`
 - Politique de confidentialité consultable sur `/confidentialite`
 - Page À propos consultable sur `/about`
+- Dashboard `/admin` : statistiques et modération, accessible aux admins et super-admins
+- Gestion des rôles admin sur `/super-admin`, réservée aux super-admins
 
 ## Prérequis
 
@@ -48,10 +50,13 @@ AUTH_SECRET=une-longue-chaine-aleatoire
 EMAIL_SERVER=smtp://user:pass@smtp.example.com:587
 EMAIL_FROM="Social140 <no-reply@example.com>"
 AUTH_URL=http://localhost:3000
+SUPER_ADMIN_EMAIL=admin@example.com
 
 ```
 
 > `AUTH_SECRET` doit être une valeur aléatoire longue en production.
+
+`SUPER_ADMIN_EMAIL` accepte une ou plusieurs adresses séparées par des virgules. Les super-admins peuvent attribuer ou retirer le rôle admin depuis `/super-admin` ; ces rôles sont enregistrés dans MongoDB et contrôlés à chaque accès.
 
 ## Lancer en dev
 

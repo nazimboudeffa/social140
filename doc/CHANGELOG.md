@@ -2,6 +2,11 @@
 
 Historique des changements notables de Social140. Le projet n'a pas encore de version publiée ; les entrées sont regroupées par date à partir de l'historique Git.
 
+## 2026-12-19
+
+### Modifié
+- Le dashboard de modération `/admin` est accessible aux admins nommés par un super-admin ; `/super-admin` permet d'attribuer ou retirer ces rôles.
+
 ## 2026-12-18
 
 ### Ajouté

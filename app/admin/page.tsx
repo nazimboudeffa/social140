@@ -7,21 +7,22 @@ import { Header } from "@/components/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { getDb } from "@/lib/db";
-import { isSuperAdminEmail } from "@/lib/admin";
+import { hasAdminAccess } from "@/lib/admin";
 import { ACTIVE_WINDOW_DAYS } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
-async function requireSuperAdmin() {
+async function requireAdmin() {
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
-  if (!isSuperAdminEmail(session.user.email)) notFound();
+  const db = await getDb();
+  if (!(await hasAdminAccess(db, session.user.id, session.user.email))) notFound();
   return session;
 }
 
 async function deleteMessage(formData: FormData) {
   "use server";
-  await requireSuperAdmin();
+  await requireAdmin();
   const kind = String(formData.get("kind") ?? "");
   const id = String(formData.get("id") ?? "");
   if (!ObjectId.isValid(id)) return;
@@ -40,7 +41,7 @@ async function deleteMessage(formData: FormData) {
 }
 
 export default async function AdminPage() {
-  await requireSuperAdmin();
+  await requireAdmin();
   const db = await getDb();
   const since = new Date(Date.now() - ACTIVE_WINDOW_DAYS * 24 * 60 * 60 * 1000);
 
@@ -120,7 +121,7 @@ export default async function AdminPage() {
           <CardHeader className="pb-3">
             <h1 className="text-lg font-semibold">Dashboard</h1>
             <p className="text-sm text-[hsl(var(--muted-foreground))]">
-              Réservé aux super-admins définis par SUPER_ADMIN_EMAIL.
+              Réservé aux administrateurs et aux super-admins.
             </p>
           </CardHeader>
           <CardContent>
