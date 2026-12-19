@@ -13,7 +13,7 @@ test("reconnaît une mention complète sans confondre pseudo plus long ou adress
   assert.throws(() => mentionSearchPattern("ali.*"), /Pseudo invalide/);
 });
 
-test("charge les mentions des posts et commentaires uniquement pour le propriétaire", async () => {
+test("charge les mentions des posts et commentaires publiquement", async () => {
   const data = {
     posts: Array.from({ length: 55 }, (_, i) => ({
       content: i === 54 ? "@alice2" : "@ALICE",
@@ -47,11 +47,7 @@ test("charge les mentions des posts et commentaires uniquement pour le propriét
     },
   };
 
-  await assert.rejects(getMentionedMessages(db, "owner", undefined, "alice"), /non autorisé/);
-  await assert.rejects(getMentionedMessages(db, "owner", "visitor", "alice"), /non autorisé/);
-  assert.deepEqual(requested, []);
-
-  const result = await getMentionedMessages(db, "owner", "owner", "alice");
+  const result = await getMentionedMessages(db, "alice");
   assert.deepEqual(requested, ["posts", "comments"]);
   assert.equal(result.posts.length, 50);
   assert.equal(result.posts[0].createdAt.getTime(), 53000);

@@ -183,14 +183,10 @@ export async function getPostsByFollowing(userId: string, currentUserId?: string
   return hydratePosts(db, posts, currentUserId);
 }
 
-export async function getProfileMentions(userId: string, currentUserId: string | undefined, handle: string) {
-  if (!currentUserId || currentUserId !== userId) {
-    throw new Error("Accès aux mentions non autorisé.");
-  }
-
+export async function getProfileMentions(handle: string, currentUserId?: string) {
   await ensureIndexes();
   const db = await getDb();
-  const { posts, comments } = await getMentionedMessages(db, userId, currentUserId, handle);
+  const { posts, comments } = await getMentionedMessages(db, handle);
   const [feedPosts, profileComments] = await Promise.all([
     hydratePosts(db, posts, currentUserId),
     hydrateComments(db, comments),
@@ -206,6 +202,29 @@ export async function getCommentsByAuthor(authorId: string, limit = FEED_LIMIT):
   const comments = await db
     .collection("comments")
     .find({ authorId })
+    .sort({ createdAt: -1 })
+    .limit(limit)
+    .toArray();
+
+  return hydrateComments(db, comments);
+}
+
+export async function getCommentsOnPostsByAuthor(authorId: string, limit = FEED_LIMIT): Promise<ProfileComment[]> {
+  if (!ObjectId.isValid(authorId)) return [];
+
+  await ensureIndexes();
+  const db = await getDb();
+  const posts = await db
+    .collection("posts")
+    .find({ authorId })
+    .project({ _id: 1 })
+    .toArray();
+  const postIds = posts.map((p) => p._id as ObjectId);
+  if (postIds.length === 0) return [];
+
+  const comments = await db
+    .collection("comments")
+    .find({ postId: { $in: postIds } })
     .sort({ createdAt: -1 })
     .limit(limit)
     .toArray();

@@ -13,8 +13,8 @@ Mini réseau social **texte uniquement** (140 caractères max), avec commentaire
 - Classement sur `/u` des 140 profils ayant le plus de posts encore disponibles (les commentaires ne sont pas comptés)
 - Abonnement à 7 profils maximum, avec gestion des abonnements depuis la page de modification du profil
 - Les 50 derniers messages des profils suivis sont visibles uniquement sur son propre profil
-- L'activité de son propre profil inclut aussi les mentions de son pseudo actuel (`@pseudo`) dans les 50 posts et 50 commentaires correspondants les plus récents encore conservés ; elles ne sont pas ajoutées à l'activité visible par les autres et n'ont pas de suivi lu/non lu
-- Les profils regroupent chronologiquement messages et commentaires, ainsi que les messages des abonnements pour leur propriétaire ; l'activité s'affiche par 10 éléments, parmi les 50 plus récents de chaque catégorie
+- L'activité d'un profil public inclut les posts, les commentaires et les mentions du pseudo (`@pseudo`) trouvées dans les 50 posts et 50 commentaires correspondants les plus récents encore conservés, sans règle privée
+- Les profils regroupent chronologiquement messages, commentaires et mentions ; sur son propre profil, l'activité inclut aussi les messages des abonnements. L'activité s'affiche par 10 éléments, parmi les 50 plus récents de chaque catégorie
 - Pseudos réservés interdits (liste dans `lib/reserved-usernames.ts`, contrôlée côté client et serveur)
 - Avatar et bannière prédéfinis, regroupés par thème (default, chats, saisons), avec choix « Auto » selon la saison
 - Publier un message texte (max 140 caractères, compteur en graphèmes)

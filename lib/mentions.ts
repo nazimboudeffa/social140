@@ -10,16 +10,7 @@ export function mentionSearchPattern(handle: string): RegExp {
   return new RegExp(`(^|[^\\p{L}\\p{N}_@.+-])@${handle}(?![\\p{L}\\p{N}_])`, "iu");
 }
 
-export async function getMentionedMessages(
-  db: Db,
-  userId: string,
-  currentUserId: string | undefined,
-  handle: string
-) {
-  if (!currentUserId || currentUserId !== userId) {
-    throw new Error("Accès aux mentions non autorisé.");
-  }
-
+export async function getMentionedMessages(db: Db, handle: string) {
   const pattern = mentionSearchPattern(handle);
   const [posts, comments] = await Promise.all([
     db.collection<PostDoc>("posts").find({ content: { $regex: pattern } })

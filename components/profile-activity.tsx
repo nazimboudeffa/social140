@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { PostCard } from "@/components/post-card";
 import { ProfileCommentCard } from "@/components/profile-comment-card";
 import { ShowMore } from "@/components/show-more";
-import { getCommentsByAuthor, getPostsByAuthor, getPostsByFollowing, getProfileMentions } from "@/lib/feed";
+import { getCommentsByAuthor, getCommentsOnPostsByAuthor, getPostsByAuthor, getPostsByFollowing, getProfileMentions } from "@/lib/feed";
 import { mergeProfileActivity } from "@/lib/profile-activity";
 
 export async function ProfileActivity({
@@ -19,15 +19,14 @@ export async function ProfileActivity({
   canCommentToday: boolean;
 }) {
   const isOwnProfile = !!currentUserId && currentUserId === userId;
-  const [posts, comments, followedPosts, mentions] = await Promise.all([
+  const [posts, comments, receivedComments, followedPosts, mentions] = await Promise.all([
     getPostsByAuthor(userId, currentUserId).catch(() => []),
     getCommentsByAuthor(userId).catch(() => []),
+    getCommentsOnPostsByAuthor(userId).catch(() => []),
     isOwnProfile ? getPostsByFollowing(userId, currentUserId) : Promise.resolve([]),
-    isOwnProfile && handle
-      ? getProfileMentions(userId, currentUserId, handle)
-      : Promise.resolve({ posts: [], comments: [] }),
+    handle ? getProfileMentions(handle, currentUserId).catch(() => ({ posts: [], comments: [] })) : Promise.resolve({ posts: [], comments: [] }),
   ]);
-  const activity = mergeProfileActivity(posts, comments, followedPosts, mentions.posts, mentions.comments);
+  const activity = mergeProfileActivity(posts, [...comments, ...receivedComments], followedPosts, mentions.posts, mentions.comments);
 
   return (
     <section className="space-y-3">
