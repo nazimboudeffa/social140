@@ -55,10 +55,15 @@ export function HeaderMenu({
           {profileHref && (
             <Link href={profileHref} onClick={() => setOpen(false)}>
               <Button variant="ghost" size="sm" className="w-full justify-start">
-                Voir mon profil
+                Mon profil
               </Button>
             </Link>
           )}
+          <Link href="/graphe" onClick={() => setOpen(false)}>
+            <Button variant="ghost" size="sm" className="w-full justify-start">
+              Mon réseau
+            </Button>
+          </Link>
           <Link href="/hashtag" onClick={() => setOpen(false)}>
             <Button variant="ghost" size="sm" className="w-full justify-start">
               Hashtags
@@ -67,11 +72,6 @@ export function HeaderMenu({
           <Link href="/u" onClick={() => setOpen(false)}>
             <Button variant="ghost" size="sm" className="w-full justify-start">
               Personnes
-            </Button>
-          </Link>
-          <Link href="/graphe" onClick={() => setOpen(false)}>
-            <Button variant="ghost" size="sm" className="w-full justify-start">
-              Mon réseau
             </Button>
           </Link>
           <Link href="/about" onClick={() => setOpen(false)}>
