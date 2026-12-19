@@ -48,7 +48,7 @@ export function DbSizeCalculator() {
           id="active-users"
           type="range"
           min={1}
-          max={100000}
+          max={1000000}
           step={1}
           value={activeUsers}
           onChange={(event) => setActiveUsers(Number(event.target.value))}
