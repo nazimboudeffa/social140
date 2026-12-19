@@ -25,7 +25,7 @@ Mini réseau social **texte uniquement** (140 caractères max), avec commentaire
 - Conditions d’utilisation consultables sur `/conditions`
 - Politique de confidentialité consultable sur `/confidentialite`
 - Page À propos consultable sur `/about`
-- Dashboard `/admin` : statistiques et modération, accessible aux admins et super-admins
+- Dashboard `/admin` : statistiques et modération, accessible aux admins et super-admins ; les super-admins apparaissent sans action de blocage
 - Gestion des rôles admin sur `/super-admin`, réservée aux super-admins
 
 ## Prérequis

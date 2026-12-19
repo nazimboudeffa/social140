@@ -1,6 +1,15 @@
 import { ObjectId, type Db } from "mongodb";
 import { isSuperAdminEmail } from "./super-admin.ts";
 
+export async function getRecentAdminUsers(db: Db) {
+  const users = await db.collection<{ _id: ObjectId; handle?: string; email?: string | null }>("users")
+    .find({}, { projection: { handle: 1, name: 1, email: 1 } })
+    .sort({ _id: -1 })
+    .limit(20)
+    .toArray();
+  return users.map(({ email, ...user }) => ({ ...user, isSuperAdmin: isSuperAdminEmail(email) }));
+}
+
 export async function hasAdminAccess(db: Db, userId: string, email?: string | null): Promise<boolean> {
   if (!ObjectId.isValid(userId)) return false;
   if (isSuperAdminEmail(email)) return true;

@@ -7,7 +7,7 @@ import { Header } from "@/components/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { getDb } from "@/lib/db";
-import { hasAdminAccess, updateBlock } from "@/lib/admin";
+import { getRecentAdminUsers, hasAdminAccess, updateBlock } from "@/lib/admin";
 import { ACTIVE_WINDOW_DAYS } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
@@ -68,12 +68,7 @@ export default async function AdminPage() {
             .distinct("authorId", { createdAt: { $gte: since } });
           return new Set([...postAuthors, ...commentAuthors].map(String)).size;
         }),
-      db
-        .collection("users")
-        .find({}, { projection: { handle: 1, name: 1 } })
-        .sort({ _id: -1 })
-        .limit(20)
-        .toArray(),
+      getRecentAdminUsers(db),
       db.collection("posts").find({}).sort({ createdAt: -1 }).limit(20).toArray(),
       db.collection("comments").find({}).sort({ createdAt: -1 }).limit(20).toArray(),
     ]);
@@ -153,7 +148,7 @@ export default async function AdminPage() {
           </CardHeader>
           <CardContent>
             <ul>
-              {recentUsers.map((user: any) => {
+              {recentUsers.map((user) => {
                 const isUserBlocked = blockedIds.has(String(user._id));
                 return (
                   <li key={String(user._id)} className="flex items-center justify-between gap-3 border-t py-2 text-sm first:border-t-0">
@@ -161,16 +156,22 @@ export default async function AdminPage() {
                       @{user.handle ?? "?"}
                     </Link>
                     <span className="flex items-center gap-2">
-                      {isUserBlocked && (
-                        <span className="text-xs text-[hsl(var(--muted-foreground))]">Bloqué</span>
+                      {user.isSuperAdmin ? (
+                        <span className="text-xs text-[hsl(var(--muted-foreground))]">Super-admin</span>
+                      ) : (
+                        <>
+                          {isUserBlocked && (
+                            <span className="text-xs text-[hsl(var(--muted-foreground))]">Bloqué</span>
+                          )}
+                          <form action={changeBlock}>
+                            <input type="hidden" name="id" value={String(user._id)} />
+                            <input type="hidden" name="action" value={isUserBlocked ? "unblock" : "block"} />
+                            <Button type="submit" size="sm" variant="outline">
+                              {isUserBlocked ? "Débloquer" : "Bloquer"}
+                            </Button>
+                          </form>
+                        </>
                       )}
-                      <form action={changeBlock}>
-                        <input type="hidden" name="id" value={String(user._id)} />
-                        <input type="hidden" name="action" value={isUserBlocked ? "unblock" : "block"} />
-                        <Button type="submit" size="sm" variant="outline">
-                          {isUserBlocked ? "Débloquer" : "Bloquer"}
-                        </Button>
-                      </form>
                     </span>
                   </li>
                 );

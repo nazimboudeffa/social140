@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { isSuperAdminEmail } from "../lib/super-admin.ts";
-import { hasAdminAccess, updateAdminRole } from "../lib/admin.ts";
+import { getRecentAdminUsers, hasAdminAccess, updateAdminRole, updateBlock } from "../lib/admin.ts";
 import { ObjectId } from "mongodb";
 
 test("super-admins come from SUPER_ADMIN_EMAIL only", () => {
@@ -14,6 +14,66 @@ test("super-admins come from SUPER_ADMIN_EMAIL only", () => {
   assert.equal(isSuperAdminEmail(undefined), false);
   delete process.env.SUPER_ADMIN_EMAIL;
   assert.equal(isSuperAdminEmail("boss@example.com"), false);
+});
+
+test("recent admin users include and identify super-admins", async () => {
+  const entries = [
+    { _id: new ObjectId(), email: " BOSS@example.com " },
+    { _id: new ObjectId(), email: "second@example.com" },
+    ...Array.from({ length: 22 }, (_, index) => ({
+      _id: new ObjectId(),
+      handle: `user${index}`,
+      email: index === 1 ? null : `user${index}@example.com`,
+    })),
+  ];
+  const db = {
+    collection(name) {
+      assert.equal(name, "users");
+      return {
+        find(_filter, options) {
+          assert.equal(options.projection.email, 1);
+          return {
+            sort(order) {
+              assert.deepEqual(order, { _id: -1 });
+              return {
+                limit(count) {
+                  assert.equal(count, 20);
+                  return { async toArray() { return entries.slice(0, count); } };
+                },
+              };
+            },
+          };
+        },
+      };
+    },
+  };
+  process.env.SUPER_ADMIN_EMAIL = "boss@example.com, second@example.com";
+  try {
+    const users = await getRecentAdminUsers(db);
+    assert.equal(users.length, 20);
+    assert.deepEqual(users.map((user) => user._id), entries.slice(0, 20).map((user) => user._id));
+    assert.deepEqual(users.map((user) => user.isSuperAdmin), [true, true, ...Array(18).fill(false)]);
+    assert.equal("email" in users[0], false);
+  } finally {
+    delete process.env.SUPER_ADMIN_EMAIL;
+  }
+});
+
+test("super-admins cannot be blocked or unblocked through a forged request", async () => {
+  const id = new ObjectId().toString();
+  const db = {
+    collection(name) {
+      assert.equal(name, "users");
+      return { async findOne() { return { email: "boss@example.com" }; } };
+    },
+  };
+  process.env.SUPER_ADMIN_EMAIL = "boss@example.com";
+  try {
+    await assert.rejects(updateBlock(db, id, "block"), /Impossible de bloquer/);
+    await assert.rejects(updateBlock(db, id, "unblock"), /Impossible de bloquer/);
+  } finally {
+    delete process.env.SUPER_ADMIN_EMAIL;
+  }
 });
 
 test("admin roles can be granted and revoked only for existing non-super-admin users", async () => {
