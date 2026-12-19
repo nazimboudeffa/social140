@@ -39,9 +39,9 @@ export function DbSizeCalculator() {
   const weeklyBackupsBytes = totalBytes * 4;
 
   return (
-    <div className="space-y-4 rounded-lg border p-4">
+    <div className="w-full min-w-0 space-y-4 rounded-lg border p-3 sm:p-4">
       <div className="space-y-2">
-        <label htmlFor="active-users" className="text-sm font-medium">
+        <label htmlFor="active-users" className="block text-sm font-medium leading-5">
           Utilisateurs actifs : {activeUsers.toLocaleString("fr-FR")}
         </label>
         <input
@@ -54,13 +54,13 @@ export function DbSizeCalculator() {
           onChange={(event) => setActiveUsers(Number(event.target.value))}
           className="w-full"
         />
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
           {PRESETS.map((preset) => (
             <button
               key={preset}
               type="button"
               onClick={() => setActiveUsers(preset)}
-              className={`rounded-full border px-3 py-1 text-xs ${
+              className={`min-h-10 rounded-full border px-2 py-1 text-xs sm:px-3 ${
                 activeUsers === preset ? "bg-[hsl(var(--primary))] text-white" : ""
               }`}
             >
@@ -71,7 +71,7 @@ export function DbSizeCalculator() {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="messages-per-user" className="text-sm font-medium">
+        <label htmlFor="messages-per-user" className="block text-sm font-medium leading-5">
           Messages présents par utilisateur : {messagesPerUser} /{" "}
           {TOTAL_MESSAGE_LIMIT}
         </label>
@@ -92,21 +92,21 @@ export function DbSizeCalculator() {
         </p>
       </div>
 
-      <dl className="space-y-1 text-sm">
-        <div className="flex justify-between">
-          <dt>Messages ({MAX_TEXT_LENGTH} caractères max, ~0,5 Ko tout compris)</dt>
+      <dl className="space-y-3 text-sm sm:space-y-1">
+        <div className="grid min-w-0 grid-cols-1 gap-1 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4">
+          <dt className="break-words">Messages ({MAX_TEXT_LENGTH} caractères max, ~0,5 Ko tout compris)</dt>
           <dd className="font-medium">{formatSize(messagesBytes)}</dd>
         </div>
-        <div className="flex justify-between">
-          <dt>Profils (bio, avatar, {MAX_FOLLOWING} abonnements max)</dt>
+        <div className="grid min-w-0 grid-cols-1 gap-1 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4">
+          <dt className="break-words">Profils (bio, avatar, {MAX_FOLLOWING} abonnements max)</dt>
           <dd className="font-medium">{formatSize(profilesBytes)}</dd>
         </div>
-        <div className="flex justify-between">
-          <dt>Likes (~{LIKES_PER_ACTIVE_USER} présents par actif)</dt>
+        <div className="grid min-w-0 grid-cols-1 gap-1 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4">
+          <dt className="break-words">Likes (~{LIKES_PER_ACTIVE_USER} présents par actif)</dt>
           <dd className="font-medium">{formatSize(likesBytes)}</dd>
         </div>
-        <div className="flex justify-between border-t pt-2 text-base">
-          <dt className="font-semibold">Base de données, au maximum</dt>
+        <div className="grid min-w-0 grid-cols-1 gap-1 border-t pt-2 text-base sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4">
+          <dt className="break-words font-semibold">Base de données, au maximum</dt>
           <dd className="font-semibold">{formatSize(totalBytes)}</dd>
         </div>
       </dl>
