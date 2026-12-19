@@ -44,7 +44,6 @@ export default async function SuperAdminPage() {
             <p className="text-sm text-[hsl(var(--muted-foreground))]">
               Vous pouvez gérer les administrateurs ici.
             </p>
-            <Link href="/admin" className="text-sm underline">Dashboard admin</Link>
           </CardHeader>
           <CardContent>
             <ul>
