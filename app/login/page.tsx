@@ -30,7 +30,7 @@ export default function LoginPage() {
     }
 
     setStatus("sent");
-    setMessage("Lien magique envoyé. Vérifiez votre boîte mail (spams).");
+    setMessage("Lien magique envoyé. Vérifiez votre boîte mail (votre dossier spams).");
   }
 
   return (
