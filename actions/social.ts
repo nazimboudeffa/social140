@@ -8,6 +8,7 @@ import { ensureIndexes } from "@/lib/indexes";
 import { validateText } from "@/lib/text";
 import { pruneOldMessages } from "@/lib/retention";
 import { releaseDailyMessage, reserveDailyMessage } from "@/lib/daily-limit";
+import { isBlocked } from "@/lib/admin";
 
 async function requireUserId() {
   const session = await auth();
@@ -18,8 +19,16 @@ async function requireUserId() {
   return userId;
 }
 
+async function requireNotBlocked(userId: string) {
+  const db = await getDb();
+  if (await isBlocked(db, userId)) {
+    throw new Error("Votre compte est bloqué par la modération.");
+  }
+}
+
 export async function createPostAction(formData: FormData) {
   const userId = await requireUserId();
+  await requireNotBlocked(userId);
   const content = validateText(formData.get("content"));
 
   await ensureIndexes();
@@ -50,6 +59,7 @@ export async function createPostAction(formData: FormData) {
 
 export async function toggleLikeAction(formData: FormData) {
   const userId = await requireUserId();
+  await requireNotBlocked(userId);
   const postIdRaw = String(formData.get("postId") || "");
   if (!ObjectId.isValid(postIdRaw)) throw new Error("Post invalide.");
 
@@ -74,6 +84,7 @@ export async function toggleLikeAction(formData: FormData) {
 
 export async function createCommentAction(formData: FormData) {
   const userId = await requireUserId();
+  await requireNotBlocked(userId);
   const postIdRaw = String(formData.get("postId") || "");
   if (!ObjectId.isValid(postIdRaw)) throw new Error("Post invalide.");
 

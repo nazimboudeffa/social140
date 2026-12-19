@@ -7,7 +7,7 @@ import { Header } from "@/components/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { getDb } from "@/lib/db";
-import { hasAdminAccess } from "@/lib/admin";
+import { hasAdminAccess, updateBlock } from "@/lib/admin";
 import { ACTIVE_WINDOW_DAYS } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
@@ -40,6 +40,14 @@ async function deleteMessage(formData: FormData) {
   revalidatePath("/");
 }
 
+async function changeBlock(formData: FormData) {
+  "use server";
+  await requireAdmin();
+  const db = await getDb();
+  await updateBlock(db, formData.get("id"), formData.get("action"));
+  revalidatePath("/admin");
+}
+
 export default async function AdminPage() {
   await requireAdmin();
   const db = await getDb();
@@ -62,13 +70,16 @@ export default async function AdminPage() {
         }),
       db
         .collection("users")
-        .find({}, { projection: { handle: 1, name: 1, email: 1 } })
+        .find({}, { projection: { handle: 1, name: 1 } })
         .sort({ _id: -1 })
         .limit(20)
         .toArray(),
       db.collection("posts").find({}).sort({ createdAt: -1 }).limit(20).toArray(),
       db.collection("comments").find({}).sort({ createdAt: -1 }).limit(20).toArray(),
     ]);
+
+  const blocked = await db.collection("blockedUsers").find({}, { projection: { _id: 1 } }).toArray();
+  const blockedIds = new Set(blocked.map((entry) => entry._id.toString()));
 
   const authorIds = [
     ...new Set(
@@ -142,14 +153,28 @@ export default async function AdminPage() {
           </CardHeader>
           <CardContent>
             <ul>
-              {recentUsers.map((user: any) => (
-                <li key={String(user._id)} className="flex items-center justify-between gap-3 border-t py-2 text-sm first:border-t-0">
-                  <Link href={`/u/${encodeURIComponent(user.handle ?? String(user._id))}`} className="underline">
-                    @{user.handle ?? "?"}
-                  </Link>
-                  <span className="truncate text-xs text-[hsl(var(--muted-foreground))]">{user.email}</span>
-                </li>
-              ))}
+              {recentUsers.map((user: any) => {
+                const isUserBlocked = blockedIds.has(String(user._id));
+                return (
+                  <li key={String(user._id)} className="flex items-center justify-between gap-3 border-t py-2 text-sm first:border-t-0">
+                    <Link href={`/u/${encodeURIComponent(user.handle ?? String(user._id))}`} className="underline">
+                      @{user.handle ?? "?"}
+                    </Link>
+                    <span className="flex items-center gap-2">
+                      {isUserBlocked && (
+                        <span className="text-xs text-[hsl(var(--muted-foreground))]">Bloqué</span>
+                      )}
+                      <form action={changeBlock}>
+                        <input type="hidden" name="id" value={String(user._id)} />
+                        <input type="hidden" name="action" value={isUserBlocked ? "unblock" : "block"} />
+                        <Button type="submit" size="sm" variant="outline">
+                          {isUserBlocked ? "Débloquer" : "Bloquer"}
+                        </Button>
+                      </form>
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
           </CardContent>
         </Card>
