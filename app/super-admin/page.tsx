@@ -42,7 +42,7 @@ export default async function SuperAdminPage() {
           <CardHeader className="pb-3">
             <h1 className="text-lg font-semibold">Gestion des administrateurs</h1>
             <p className="text-sm text-[hsl(var(--muted-foreground))]">
-              Les super-admins sont définis par SUPER_ADMIN_EMAIL.
+              Vous pouvez gérer les administrateurs ici.
             </p>
             <Link href="/admin" className="text-sm underline">Dashboard admin</Link>
           </CardHeader>
