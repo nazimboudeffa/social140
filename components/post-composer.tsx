@@ -35,21 +35,29 @@ export function PostComposer({ limit }: { limit?: "daily-limit" | "total-limit" 
       className="space-y-3"
     >
       {disabled && (
-        <p className="text-sm text-amber-700">
-          Vous ne pouvez pas publier (message ou commentaire) pour le moment
+        <div
+          role="status"
+          className="flex items-start justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-3 text-sm text-amber-900"
+        >
+          <div className="min-w-0">
+            <p className="font-medium">
+              Vous ne pouvez pas publier (message ou commentaire) pour le moment.
+            </p>
+            <p className="mt-1 text-amber-800">
+              {limit === "total-limit"
+                ? "Limite de 140 posts au total atteinte."
+                : "Limite de 1 post par jour, réinitialisé à minuit UTC."}
+            </p>
+          </div>
           <Link
             href="/conditions"
             aria-label="Voir les conditions"
             title="Voir les conditions"
-            className="mx-1 inline-flex translate-y-0.5 text-gray-400 hover:text-gray-600"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-amber-300 bg-white text-amber-700 transition-colors hover:bg-amber-100 hover:text-amber-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
           >
-            <Info className="h-4 w-4" />
+            <Info aria-hidden="true" className="h-4 w-4" />
           </Link>
-          <br />
-          {limit === "total-limit"
-            ? "Limite de 140 messages au total atteinte."
-            : "Limite de 1 message par jour, réinitialisé à minuit UTC."}
-        </p>
+        </div>
       )}
       <Textarea
         name="content"
