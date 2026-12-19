@@ -1,0 +1,176 @@
+import { notFound, redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { ObjectId } from "mongodb";
+import Link from "next/link";
+import { auth } from "@/auth";
+import { Header } from "@/components/header";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { getDb } from "@/lib/db";
+import { isSuperAdminEmail } from "@/lib/admin";
+import { ACTIVE_WINDOW_DAYS } from "@/lib/constants";
+
+export const dynamic = "force-dynamic";
+
+async function requireSuperAdmin() {
+  const session = await auth();
+  if (!session?.user?.id) redirect("/login");
+  if (!isSuperAdminEmail(session.user.email)) notFound();
+  return session;
+}
+
+async function deleteMessage(formData: FormData) {
+  "use server";
+  await requireSuperAdmin();
+  const kind = String(formData.get("kind") ?? "");
+  const id = String(formData.get("id") ?? "");
+  if (!ObjectId.isValid(id)) return;
+  const db = await getDb();
+  if (kind === "post") {
+    await Promise.all([
+      db.collection("comments").deleteMany({ postId: new ObjectId(id) }),
+      db.collection("likes").deleteMany({ postId: new ObjectId(id) }),
+    ]);
+    await db.collection("posts").deleteOne({ _id: new ObjectId(id) });
+  } else if (kind === "comment") {
+    await db.collection("comments").deleteOne({ _id: new ObjectId(id) });
+  }
+  revalidatePath("/admin");
+  revalidatePath("/");
+}
+
+export default async function AdminPage() {
+  await requireSuperAdmin();
+  const db = await getDb();
+  const since = new Date(Date.now() - ACTIVE_WINDOW_DAYS * 24 * 60 * 60 * 1000);
+
+  const [userCount, postCount, commentCount, likeCount, activeAuthors, recentUsers, recentPosts, recentComments] =
+    await Promise.all([
+      db.collection("users").countDocuments(),
+      db.collection("posts").countDocuments(),
+      db.collection("comments").countDocuments(),
+      db.collection("likes").countDocuments(),
+      db
+        .collection("posts")
+        .distinct("authorId", { createdAt: { $gte: since } })
+        .then(async (postAuthors) => {
+          const commentAuthors = await db
+            .collection("comments")
+            .distinct("authorId", { createdAt: { $gte: since } });
+          return new Set([...postAuthors, ...commentAuthors].map(String)).size;
+        }),
+      db
+        .collection("users")
+        .find({}, { projection: { handle: 1, name: 1, email: 1 } })
+        .sort({ _id: -1 })
+        .limit(20)
+        .toArray(),
+      db.collection("posts").find({}).sort({ createdAt: -1 }).limit(20).toArray(),
+      db.collection("comments").find({}).sort({ createdAt: -1 }).limit(20).toArray(),
+    ]);
+
+  const authorIds = [
+    ...new Set(
+      [...recentPosts, ...recentComments]
+        .map((message) => String(message.authorId))
+        .filter((id) => ObjectId.isValid(id))
+    ),
+  ];
+  const authors = await db
+    .collection("users")
+    .find(
+      { _id: { $in: authorIds.map((id) => new ObjectId(id)) } },
+      { projection: { handle: 1 } }
+    )
+    .toArray();
+  const handleById = new Map(authors.map((author) => [author._id.toString(), author.handle]));
+
+  const stats: Array<[string, number]> = [
+    ["Utilisateurs", userCount],
+    [`Actifs (${ACTIVE_WINDOW_DAYS} jours)`, activeAuthors],
+    ["Messages", postCount],
+    ["Commentaires", commentCount],
+    ["Likes", likeCount],
+  ];
+
+  const messageRow = (kind: "post" | "comment", message: any) => (
+    <li key={`${kind}-${message._id}`} className="flex items-start justify-between gap-3 border-t py-2 first:border-t-0">
+      <div className="min-w-0 text-sm">
+        <p className="break-words">{String(message.content ?? "")}</p>
+        <p className="text-xs text-[hsl(var(--muted-foreground))]">
+          @{handleById.get(String(message.authorId)) ?? "?"} ·{" "}
+          {new Date(message.createdAt).toLocaleString("fr-FR")}
+        </p>
+      </div>
+      <form action={deleteMessage}>
+        <input type="hidden" name="kind" value={kind} />
+        <input type="hidden" name="id" value={String(message._id)} />
+        <Button type="submit" size="sm" variant="outline">
+          Supprimer
+        </Button>
+      </form>
+    </li>
+  );
+
+  return (
+    <div className="min-h-screen">
+      <Header />
+      <main className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-6">
+        <Card>
+          <CardHeader className="pb-3">
+            <h1 className="text-lg font-semibold">Dashboard</h1>
+            <p className="text-sm text-[hsl(var(--muted-foreground))]">
+              Réservé aux super-admins définis par SUPER_ADMIN_EMAIL.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <dl className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+              {stats.map(([label, value]) => (
+                <div key={label} className="rounded-lg border p-3 text-center">
+                  <dd className="text-xl font-semibold">{value.toLocaleString("fr-FR")}</dd>
+                  <dt className="text-xs text-[hsl(var(--muted-foreground))]">{label}</dt>
+                </div>
+              ))}
+            </dl>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <h2 className="font-semibold">Derniers utilisateurs</h2>
+          </CardHeader>
+          <CardContent>
+            <ul>
+              {recentUsers.map((user: any) => (
+                <li key={String(user._id)} className="flex items-center justify-between gap-3 border-t py-2 text-sm first:border-t-0">
+                  <Link href={`/u/${encodeURIComponent(user.handle ?? String(user._id))}`} className="underline">
+                    @{user.handle ?? "?"}
+                  </Link>
+                  <span className="truncate text-xs text-[hsl(var(--muted-foreground))]">{user.email}</span>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <h2 className="font-semibold">Derniers messages</h2>
+          </CardHeader>
+          <CardContent>
+            <ul>{recentPosts.map((post) => messageRow("post", post))}</ul>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-3">
+            <h2 className="font-semibold">Derniers commentaires</h2>
+          </CardHeader>
+          <CardContent>
+            <ul>{recentComments.map((comment) => messageRow("comment", comment))}</ul>
+          </CardContent>
+        </Card>
+      </main>
+    </div>
+  );
+}

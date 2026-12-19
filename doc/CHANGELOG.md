@@ -5,6 +5,7 @@ Historique des changements notables de Social140. Le projet n'a pas encore de ve
 ## 2026-12-18
 
 ### Ajouté
+- Dashboard super-admin (`/admin`) : statistiques, derniers utilisateurs et messages, suppression de messages. Accès par la variable d'environnement `SUPER_ADMIN_EMAIL`, bouton Dashboard à côté de Modifier sur son profil public.
 - Calculateur de taille de la base de données sur la page À propos, selon le nombre d'utilisateurs actifs et de messages présents.
 - Page Politique de confidentialité (`/confidentialite`), lien en bas de la page À propos et sur l'écran de connexion.
 - Page À propos (`/about`) : présentation du concept, du fil qui oublie et de l'expérience personnelle.

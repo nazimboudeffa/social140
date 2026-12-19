@@ -12,6 +12,7 @@ import { getFollowedProfiles, getFollowingIds } from "@/lib/following";
 import { MAX_FOLLOWING } from "@/lib/constants";
 import { DEFAULT_BANNER_ID, getCurrentTheme, resolveAvatar, resolveBanner } from "@/lib/profile-visuals";
 import { getPublicProfileByHandleOrId } from "@/lib/users";
+import { isSuperAdminEmail } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -55,9 +56,16 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
   };
 
   const action = isOwnProfile ? (
-    <Link href="/profile" className="inline-flex w-full sm:w-auto">
-      <Button size="sm" variant="outline" className="w-full sm:w-auto">Modifier</Button>
-    </Link>
+    <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+      <Link href="/profile" className="inline-flex w-full sm:w-auto">
+        <Button size="sm" variant="outline" className="w-full sm:w-auto">Modifier</Button>
+      </Link>
+      {isSuperAdminEmail(session?.user?.email) && (
+        <Link href="/admin" className="inline-flex w-full sm:w-auto">
+          <Button size="sm" className="w-full sm:w-auto">Dashboard</Button>
+        </Link>
+      )}
+    </div>
   ) : currentUserId ? (
     <FollowButton userId={userId} following={isFollowing} className="w-full sm:w-auto" />
   ) : (
