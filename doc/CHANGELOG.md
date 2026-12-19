@@ -4,6 +4,9 @@ Historique des changements notables de Social140. Le projet n'a pas encore de ve
 
 ## 2026-12-19
 
+### Ajouté
+- Logo SVG « 140 et points » en favicon (`app/icon.svg`), pas dans l'en-tête.
+
 ### Modifié
 - Le dashboard `/admin` n'affiche plus les emails des utilisateurs, seulement leur pseudo, et permet de bloquer ou débloquer un compte : un compte bloqué ne peut plus publier, commenter, liker ni s'abonner.
 - Le dashboard de modération `/admin` est accessible aux admins nommés par un super-admin ; `/super-admin` permet d'attribuer ou retirer ces rôles.
