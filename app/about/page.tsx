@@ -2,11 +2,12 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { DbSizeCalculator } from "@/components/db-size-calculator";
+import { DAILY_MESSAGE_LIMIT } from "@/lib/constants";
 
 export const metadata = {
   title: "À propos · Social140",
   description:
-    "Social140, écrire court, écrire rarement : 140 caractères, un message par jour, 7 profils suivis, un fil qui oublie.",
+    `Social140, écrire court, écrire rarement : 140 caractères, ${DAILY_MESSAGE_LIMIT} message(s) par jour, 7 profils suivis, un fil qui oublie.`,
 };
 
 export default function AboutPage() {
@@ -26,11 +27,11 @@ export default function AboutPage() {
               <p>
                 Social140 est un petit réseau social en texte seul. Pas
                 d’images, pas de vidéos, pas de flux infini : des messages de
-                140 caractères maximum, un par jour et par personne, post ou
+                140 caractères maximum, {DAILY_MESSAGE_LIMIT} message(s) par jour et par personne, post ou
                 commentaire confondus.
               </p>
               <p>
-                L’idée est simple : quand on ne peut publier qu’une fois par
+                L’idée est simple : quand on ne peut publier que rarement chaque
                 jour, on choisit ses mots. Quand on ne peut garder que 140
                 messages présents, on choisit ce qui compte. Et quand on ne
                 suit que 7 profils, on choisit ses gens.

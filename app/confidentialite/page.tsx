@@ -62,8 +62,8 @@ export default function PrivacyPage() {
                   de 7 ;
                 </li>
                 <li>
-                  un marqueur par jour de publication, pour appliquer la limite
-                  d’un message par jour ;
+                  un compteur par jour de publication, pour appliquer le quota
+                  quotidien de messages ;
                 </li>
                 <li>
                   les jetons techniques de connexion : lien magique valable 10

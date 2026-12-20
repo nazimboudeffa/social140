@@ -50,9 +50,10 @@ Le serveur et le formulaire partagent donc une seule source de vérité.
 - **Constante** : `lib/constants.ts`, `DAILY_MESSAGE_LIMIT = 1`, appliquée par `lib/daily-limit.ts`.
 - **Logique** :
   - `getUtcDayKey()` calcule la clé de jour en UTC (`YYYY-MM-DD`).
-  - `reserveDailyMessage()` vérifie le total puis le quota quotidien, puis insère un marqueur dans la collection `dailyMessages`.
-  - L'index unique `{ userId, day }` sur `dailyMessages` (défini dans `lib/indexes.ts`) protège contre les doublons concurrents.
-  - `releaseDailyMessage()` libère la réservation si l'insertion du post/commentaire échoue.
+  - `reserveDailyMessage()` vérifie le total, puis incrémente atomiquement un compteur dans `dailyMessages` sans dépasser `DAILY_MESSAGE_LIMIT`.
+  - L'index unique `{ userId, day }` sur `dailyMessages` (défini dans `lib/indexes.ts`) garantit un seul compteur par utilisateur et par jour.
+  - Les anciens marqueurs et messages sont pris en compte lors de l'initialisation du compteur. Un marqueur existant représente au moins une publication, même si celle-ci a été supprimée.
+  - `releaseDailyMessage()` décrémente le compteur si l'insertion du post/commentaire échoue ; supprimer une publication réussie ne libère pas le quota quotidien.
 - **Application** : `actions/social.ts` appelle `reserveDailyMessage()` avant la création d'un post ou d'un commentaire.
 - **UI** : `components/post-composer.tsx` affiche le message de blocage ; `app/page.tsx` calcule le statut via `getPostingStatus()`.
 

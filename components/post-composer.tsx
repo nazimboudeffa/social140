@@ -50,7 +50,7 @@ export function PostComposer({ limit }: { limit?: "daily-limit" | "total-limit" 
             <p className="mt-1 text-amber-800">
               {limit === "total-limit"
                 ? `Limite de ${TOTAL_MESSAGE_LIMIT} posts au total atteinte.`
-                : `Limite de ${DAILY_MESSAGE_LIMIT} post(s) par jour, réinitialisé à minuit UTC.`}
+                : `Limite de ${DAILY_MESSAGE_LIMIT} message(s) par jour (posts et commentaires), réinitialisée à minuit UTC.`}
             </p>
           </div>
           <Link

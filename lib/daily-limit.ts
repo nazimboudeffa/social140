@@ -24,7 +24,7 @@ export async function hasReachedTotalLimit(db: Db, userId: string) {
 export class DailyLimitError extends Error {
   constructor() {
     super(
-      `Vous avez déjà publié votre post du jour (message ou commentaire). Limite : ${DAILY_MESSAGE_LIMIT} message par jour, réinitialisé à minuit UTC.`
+      `Vous avez atteint la limite de ${DAILY_MESSAGE_LIMIT} message(s) par jour (posts et commentaires confondus), réinitialisée à minuit UTC.`
     );
     this.name = "DailyLimitError";
   }
@@ -49,49 +49,62 @@ function isDuplicateKeyError(error: unknown) {
   );
 }
 
-/** Vrai si l'utilisateur a déjà utilisé son message du jour (UTC). */
-export async function hasUsedDailyMessage(db: Db, userId: string, now = new Date()) {
-  const day = getUtcDayKey(now);
-  const marker = await db.collection(COLLECTION).findOne({ userId, day }, { projection: { _id: 1 } });
-  if (marker) return true;
+async function getDailyMessageCount(db: Db, userId: string, day: string) {
+  const marker = await db.collection(COLLECTION).findOne({ userId, day });
+  if (typeof marker?.count === "number") return marker.count;
 
-  // Compatibilité avec les messages créés avant l'activation de la limite.
+  // Les anciens marqueurs ne contiennent pas de compteur.
   const { start, end } = dayBounds(day);
   const createdAt = { $gte: start, $lt: end };
-  const [post, comment] = await Promise.all([
-    db.collection("posts").findOne({ authorId: userId, createdAt }, { projection: { _id: 1 } }),
-    db.collection("comments").findOne({ authorId: userId, createdAt }, { projection: { _id: 1 } }),
+  const [posts, comments] = await Promise.all([
+    db.collection("posts").countDocuments({ authorId: userId, createdAt }),
+    db.collection("comments").countDocuments({ authorId: userId, createdAt }),
   ]);
 
-  return Boolean(post || comment);
+  return Math.max(marker ? 1 : 0, posts + comments);
+}
+
+/** Vrai si l'utilisateur a atteint son quota quotidien (UTC). */
+export async function hasUsedDailyMessage(db: Db, userId: string, now = new Date()) {
+  return (await getDailyMessageCount(db, userId, getUtcDayKey(now))) >= DAILY_MESSAGE_LIMIT;
 }
 
 /**
- * Réserve le message quotidien de l'utilisateur. L'index unique sur
- * { userId, day } empêche deux publications concurrentes le même jour.
+ * Réserve une place dans le quota quotidien avec un incrément atomique.
+ * L'index unique sur { userId, day } garantit un seul compteur par jour.
  */
 export async function reserveDailyMessage(db: Db, userId: string, now = new Date()) {
   if (await hasReachedTotalLimit(db, userId)) {
     throw new TotalLimitError();
   }
-  if (await hasUsedDailyMessage(db, userId, now)) {
-    throw new DailyLimitError();
+  const day = getUtcDayKey(now);
+  const count = await getDailyMessageCount(db, userId, day);
+  const counters = db.collection(COLLECTION);
+  try {
+    await counters.updateOne(
+      { userId, day },
+      [{ $set: { count: { $ifNull: ["$count", count] }, createdAt: { $ifNull: ["$createdAt", now] } } }],
+      { upsert: true }
+    );
+  } catch (error) {
+    if (!isDuplicateKeyError(error)) throw error;
   }
 
-  const day = getUtcDayKey(now);
-  try {
-    await db.collection(COLLECTION).insertOne({ userId, day, createdAt: now });
-  } catch (error) {
-    if (isDuplicateKeyError(error)) throw new DailyLimitError();
-    throw error;
-  }
+  const result = await counters.updateOne(
+    { userId, day, count: { $lt: DAILY_MESSAGE_LIMIT } },
+    { $inc: { count: 1 } }
+  );
+  if (result.modifiedCount !== 1) throw new DailyLimitError();
 
   return day;
 }
 
 /** Libère la réservation si l'insertion du post/commentaire a échoué. */
 export async function releaseDailyMessage(db: Db, userId: string, day: string) {
-  await db.collection(COLLECTION).deleteOne({ userId, day });
+  await db.collection(COLLECTION).updateOne(
+    { userId, day, count: { $gt: 0 } },
+    { $inc: { count: -1 } }
+  );
 }
 
 export type PostingStatus = "ok" | "daily-limit" | "total-limit";

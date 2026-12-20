@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Header } from "@/components/header";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { DAILY_MESSAGE_LIMIT } from "@/lib/constants";
 
 export const metadata = {
   title: "Conditions d'utilisation · Social140",
@@ -17,7 +18,7 @@ export default function ConditionsPage() {
             <h1 className="text-lg font-semibold">Conditions d’utilisation</h1>
             <p className="text-sm text-[hsl(var(--muted-foreground))]">
               Social140 est un petit réseau de messages courts : 140 caractères,
-              un seul message par jour, et un fil qui oublie. En utilisant
+              {DAILY_MESSAGE_LIMIT} message(s) par jour, et un fil qui oublie. En utilisant
               Social140, vous acceptez les règles ci-dessous.
             </p>
           </CardHeader>
@@ -47,19 +48,17 @@ export default function ConditionsPage() {
             </section>
 
             <section className="space-y-1">
-              <h2 className="font-semibold">Un seul message par jour</h2>
+              <h2 className="font-semibold">Quota quotidien</h2>
               <p>
                 Chaque utilisateur peut publier{" "}
-                <strong>un seul message par jour</strong>, qu’il s’agisse d’un
-                post ou d’un commentaire. Les deux partagent le même quota :
-                après avoir publié un post, vous ne pouvez pas commenter le
-                même jour, et inversement.
+                <strong>{DAILY_MESSAGE_LIMIT} message(s) par jour</strong>, qu’il
+                s’agisse de posts ou de commentaires. Les deux partagent le même quota.
               </p>
               <p className="text-[hsl(var(--muted-foreground))]">
                 Le quota se remet à zéro à minuit UTC, un seul horaire pour
                 tout le monde — soit 1 h du matin en France l’hiver et 2 h
-                l’été. Supprimer votre message du jour ne vous rend pas un
-                nouveau message : il faudra attendre la remise à zéro.
+                l’été. Supprimer un message ne libère pas de place dans le
+                quota quotidien.
               </p>
             </section>
 
