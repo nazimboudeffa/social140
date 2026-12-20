@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { signIn } from "next-auth/react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,6 +11,13 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "sent" | "error">("idle");
   const [message, setMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has("error")) {
+      setStatus("error");
+      setMessage("Connexion impossible. Les inscriptions sont peut-être complètes ou le lien a expiré.");
+    }
+  }, []);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -25,7 +32,7 @@ export default function LoginPage() {
 
     if (res?.error) {
       setStatus("error");
-      setMessage("Impossible d'envoyer le lien. Vérifiez l'email et la configuration SMTP.");
+      setMessage("Impossible d'envoyer le lien. Les inscriptions sont peut-être complètes ou le service indisponible.");
       return;
     }
 

@@ -8,6 +8,7 @@ Mini réseau social **texte uniquement** (140 caractères max), avec commentaire
 ## Fonctionnalités
 
 - Connexion par **lien magique** (Auth.js / provider email)
+- Jusqu'à **10 000 comptes** (`MAX_USERS` dans `lib/constants.ts`) ; une fois cette limite atteinte, seuls les comptes existants peuvent se connecter
 - Profil utilisateur (pseudo + bio) avec ses messages et ses commentaires
 - Profils publics consultables sur `/u/<pseudo>`
 - Classement sur `/u` des 140 profils ayant le plus de posts encore disponibles (les commentaires ne sont pas comptés)

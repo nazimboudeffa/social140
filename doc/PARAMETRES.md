@@ -6,6 +6,7 @@ Ce document indique où modifier les principaux paramètres de Social140 (limite
 
 | Paramètre | Valeur actuelle | Fichier(s) principal(aux) | À mettre à jour aussi |
 |---|---:|---|---|
+| Nombre max de comptes | 10 000 | `lib/constants.ts` (`MAX_USERS`), appliquée par `auth.ts` et `lib/user-limit.ts` | `README.md` |
 | Longueur max d'un post/commentaire | 140 caractères (graphèmes) | `lib/constants.ts` (`MAX_TEXT_LENGTH`), appliquée par `lib/text.ts` | `components/post-composer.tsx` (texte/garde-fou), `components/comment-form.tsx`, `app/conditions/page.tsx`, `README.md` |
 | Longueur max de la bio | 140 caractères (graphèmes) | `lib/constants.ts` (`MAX_BIO_LENGTH`), appliquée par `lib/users.ts` (`normalizeBio`) | `components/profile-form.tsx` (compteur utilise `MAX_BIO_LENGTH`), `app/conditions/page.tsx` si mentionné |
 | Messages par jour (post ou commentaire) | 1 / jour / utilisateur | `lib/constants.ts` (`DAILY_MESSAGE_LIMIT`), appliquée par `lib/daily-limit.ts` | `app/conditions/page.tsx`, `components/post-composer.tsx` (message), `README.md` |
@@ -23,6 +24,12 @@ Ce document indique où modifier les principaux paramètres de Social140 (limite
 | Pseudos réservés | liste statique | `lib/reserved-usernames.ts` (`RESERVED_USERNAMES`) | `app/conditions/page.tsx` (exemples) |
 
 ## Détails par paramètre
+
+### Nombre maximal de comptes
+
+- **Constante** : `MAX_USERS` dans `lib/constants.ts`.
+- Les comptes existants peuvent toujours se connecter lorsque le plafond est atteint ; les nouvelles inscriptions sont refusées.
+- Le nombre comprend les comptes déjà présents. Un index unique sur `users.registrationSlot` empêche les créations simultanées de dépasser le plafond. La suppression de comptes n'est pas proposée par l'application.
 
 ### 1. Longueur des messages (posts et commentaires)
 

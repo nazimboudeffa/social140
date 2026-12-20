@@ -18,6 +18,9 @@ export const DAILY_MESSAGE_LIMIT = 1;
 /** Messages présents maximum par utilisateur, posts et commentaires confondus. */
 export const TOTAL_MESSAGE_LIMIT = 140;
 
+/** Nombre maximum de comptes inscrits. */
+export const MAX_USERS = 10000;
+
 /** Nombre maximum de profils suivis. */
 export const MAX_FOLLOWING = 7;
 
