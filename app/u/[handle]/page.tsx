@@ -78,12 +78,12 @@ export default async function UserProfilePage({ params }: { params: Promise<{ ha
         <Card className="overflow-hidden">
           {isAdmin && (
             <div className="flex flex-col gap-2 p-3 sm:flex-row">
-              <Link href="/admin" className="inline-flex w-full sm:w-auto">
-                <Button size="sm" className="w-full sm:w-auto">Admin Dashboard</Button>
+              <Link href="/admin" className="inline-flex w-full sm:flex-1">
+                <Button size="sm" className="w-full">Admin Dashboard</Button>
               </Link>
               {isSuperAdminEmail(session?.user?.email) && (
-                <Link href="/super-admin" className="inline-flex w-full sm:w-auto">
-                  <Button size="sm" className="w-full sm:w-auto">Super Admin Dashboard</Button>
+                <Link href="/super-admin" className="inline-flex w-full sm:flex-1">
+                  <Button size="sm" className="w-full">Super Admin Dashboard</Button>
                 </Link>
               )}
             </div>
