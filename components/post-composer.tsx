@@ -7,7 +7,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { createPostAction } from "@/actions/social";
 import { charCount } from "@/lib/text";
-import { MAX_TEXT_LENGTH } from "@/lib/constants";
+import {
+  DAILY_MESSAGE_LIMIT,
+  MAX_TEXT_LENGTH,
+  TOTAL_MESSAGE_LIMIT,
+} from "@/lib/constants";
 
 export function PostComposer({ limit }: { limit?: "daily-limit" | "total-limit" }) {
   const disabled = !!limit;
@@ -45,8 +49,8 @@ export function PostComposer({ limit }: { limit?: "daily-limit" | "total-limit" 
             </p>
             <p className="mt-1 text-amber-800">
               {limit === "total-limit"
-                ? "Limite de 140 posts au total atteinte."
-                : "Limite de 1 post par jour, réinitialisé à minuit UTC."}
+                ? `Limite de ${TOTAL_MESSAGE_LIMIT} posts au total atteinte.`
+                : `Limite de ${DAILY_MESSAGE_LIMIT} post(s) par jour, réinitialisé à minuit UTC.`}
             </p>
           </div>
           <Link

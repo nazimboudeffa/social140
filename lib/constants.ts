@@ -13,7 +13,7 @@ export const MAX_TEXT_LENGTH = 140;
 export const MAX_BIO_LENGTH = 140;
 
 /** Messages par jour et par utilisateur, post ou commentaire confondus. */
-export const DAILY_MESSAGE_LIMIT = 1;
+export const DAILY_MESSAGE_LIMIT = 7;
 
 /** Messages présents maximum par utilisateur, posts et commentaires confondus. */
 export const TOTAL_MESSAGE_LIMIT = 140;
