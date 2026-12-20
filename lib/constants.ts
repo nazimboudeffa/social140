@@ -22,13 +22,13 @@ export const TOTAL_MESSAGE_LIMIT = 140;
 export const MAX_FOLLOWING = 7;
 
 /** Fenêtre d'activité, en jours, pour la rétention du fil. */
-export const ACTIVE_WINDOW_DAYS = 30;
+export const ACTIVE_WINDOW_DAYS = 28;
 
 /** Éléments affichés à la fois, comme le nombre de profils suivis. */
 export const PAGE_SIZE = 7;
 
 /** Éléments récupérés pour le fil, l'activité et les mentions. */
-export const FEED_LIMIT = 50;
+export const FEED_LIMIT = 21;
 
 /** Entrées affichées dans les classements (hashtags, profils actifs). */
 export const TOP_LIMIT = 140;
