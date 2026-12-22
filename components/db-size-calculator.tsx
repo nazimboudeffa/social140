@@ -14,7 +14,7 @@ const LIKES_PER_ACTIVE_USER = 100;
 const PRESETS = [10, 100, 1000, 10000, 100000, 1000000];
 
 export function DbSizeCalculator() {
-  const [activeUsers, setActiveUsers] = useState(1000);
+  const [activeUsers, setActiveUsers] = useState(10000);
   const [messagesPerUser, setMessagesPerUser] = useState(TOTAL_MESSAGE_LIMIT);
 
   const { messages: messagesBytes, profiles: profilesBytes, likes: likesBytes, total: totalBytes } = estimateDbSize({
