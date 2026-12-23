@@ -2,6 +2,11 @@
 
 Historique des changements notables de Social140. Le projet n'a pas encore de version publiée ; les entrées sont regroupées par date à partir de l'historique Git.
 
+## 2026-12-23
+
+### Ajouté
+- Mesure d’audience avec Plausible (`next/script` en `defer` sur `plausible.codewithadu.de`, domaine `social140.com`), sans cookie ; politique de confidentialité mise à jour.
+
 ## 2026-12-19
 
 ### Ajouté

@@ -19,7 +19,7 @@ export default function PrivacyPage() {
               Politique de confidentialité
             </h1>
             <p className="text-sm text-[hsl(var(--muted-foreground))]">
-              Dernière mise à jour : 19 décembre 2026.
+              Dernière mise à jour : 23 décembre 2026.
             </p>
           </CardHeader>
           <CardContent className="space-y-5 text-sm leading-6">
@@ -72,9 +72,10 @@ export default function PrivacyPage() {
               </ul>
               <p>
                 Social140 ne collecte ni numéro de téléphone, ni localisation,
-                ni contacts, et ne dépose aucun cookie publicitaire ou de
-                mesure d’audience. Le seul cookie utilisé est celui de votre
-                session de connexion.
+                ni contacts, et ne dépose aucun cookie publicitaire. Le seul
+                cookie utilisé est celui de votre session de connexion. La
+                mesure d’audience est assurée par Plausible, sans cookie ni
+                données personnelles.
               </p>
             </section>
 
@@ -115,8 +116,9 @@ export default function PrivacyPage() {
                 Vos données ne sont ni vendues, ni cédées, ni utilisées à des
                 fins publicitaires. Elles transitent uniquement par les
                 prestataires techniques nécessaires au fonctionnement du
-                service : l’hébergement du site, la base de données et l’envoi
-                des emails de connexion.
+                service : l’hébergement du site, la base de données, l’envoi
+                des emails de connexion et la mesure d’audience anonyme
+                (Plausible).
               </p>
             </section>
 
